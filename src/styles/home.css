@@ -31,7 +31,6 @@ html.js .hs-card, html.js .hs-chip { opacity: 1; }
 }
 
 /* Selected work filter */
-.sw[data-filter="all"] .sw-item:not([data-top]),
 .sw[data-filter="web"] .sw-item:not([data-cat="web"]),
 .sw[data-filter="ecommerce"] .sw-item:not([data-cat="ecommerce"]),
 .sw[data-filter="ai"] .sw-item:not([data-cat="ai"]),

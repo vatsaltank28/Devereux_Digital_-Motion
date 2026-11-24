@@ -4,14 +4,13 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { WorkFilter } from "./WorkFilter";
 
-const TOP = new Set(["reloop", "apparelnbags", "seamless-ai", "law-firm-brand-identity", "clip", "anhem"]);
 const CATEGORIES: PortfolioCategory[] = ["web", "ecommerce", "ai", "branding"];
 const filters = [
-  { id: "all", label: "All", count: TOP.size },
+  { id: "all", label: "All", count: featuredProjects.length },
   ...CATEGORIES.map((id) => ({ id, label: categoryLabel(id), count: featuredProjects.filter((p) => p.category === id).length })),
 ];
 
-/** Selected work with a light filter. "All" shows the strongest six; a category shows all of its featured work. */
+/** Selected work with a light filter. The visible count always matches the cards shown. */
 export function FeaturedWork() {
   return (
     <section id="selected-work" aria-labelledby="featured-work-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
@@ -26,7 +25,7 @@ export function FeaturedWork() {
         <WorkFilter filters={filters}>
           <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((p) => (
-              <li key={p.slug} className="sw-item flex" data-cat={p.category} data-top={TOP.has(p.slug) || undefined}>
+              <li key={p.slug} className="sw-item flex" data-cat={p.category}>
                 <ProjectCard project={p} className="w-full" />
               </li>
             ))}
