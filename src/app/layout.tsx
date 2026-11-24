@@ -52,6 +52,7 @@ export const viewport: Viewport = {
 import { JsFlag } from "@/components/layout/JsFlag";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { DeferredUI } from "@/components/layout/DeferredUI";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { desktopNavData } from "@/data/navMenu";
 
 /** Marks the document as JS-enabled before first paint so motion pre-states only apply when JS can resolve them. */
@@ -105,6 +106,8 @@ gtag('config', 'G-7BM1XJJ4K6');
         <Script id="js-flag" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body suppressHydrationWarning>
+        <span id="top" aria-hidden="true" />
+        <div className="site-progress" aria-hidden="true" />
         <JsFlag />
         <a href="#main" className="skip-link">
           Skip to content
@@ -116,6 +119,7 @@ gtag('config', 'G-7BM1XJJ4K6');
             </main>
             <SiteFooter />
           </div>
+        <BackToTop />
         <WhatsAppButton />
         <DeferredUI />
         <script

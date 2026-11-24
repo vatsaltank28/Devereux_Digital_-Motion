@@ -1,0 +1,47 @@
+/* Site-wide micro-interactions. CSS first; the spotlight variables come from Spotlight.tsx (idle loaded). */
+
+/* Reading progress bar along the top edge (scroll-driven, no JS). */
+.site-progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-bright)); }
+@supports (animation-timeline: scroll()) { .site-progress { animation: site-progress linear both; animation-timeline: scroll(root); } }
+@supports not (animation-timeline: scroll()) { .site-progress { display: none; } }
+@keyframes site-progress { to { transform: scaleX(1); } }
+
+/* Back to top: fades in once the visitor has scrolled. */
+.to-top { position: fixed; left: 50%; margin-left: -1.45rem; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 40; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 999px;
+  border: 1px solid var(--color-border-strong); background: color-mix(in srgb, var(--color-surface) 88%, transparent); color: var(--color-text);
+  backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgb(0 0 0 / .12); opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: border-color .2s, color .2s, transform .2s var(--ease-out); }
+.to-top:hover { border-color: var(--color-accent-bright); color: var(--color-accent-bright); }
+.to-top:hover svg { transform: translateY(-2px); }
+.to-top svg { transition: transform .2s var(--ease-out); }
+.to-top:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; opacity: 1; visibility: visible; }
+@supports (animation-timeline: scroll()) { .to-top { animation: to-top-in linear both; animation-timeline: scroll(root); animation-range: 0 900px; } }
+@keyframes to-top-in { 0%, 60% { opacity: 0; visibility: hidden; transform: translateY(10px); } 100% { opacity: 1; visibility: visible; transform: none; } }
+@media (min-width: 768px) { .to-top { bottom: 1.5rem; } }
+
+/* Tactile press feedback on every button and pill. */
+.btn, .chat-proof-btn, .link-arrow, .wa-fab, .to-top { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn:active, .chat-proof-btn:active, .to-top:active { transform: scale(.96); transition-duration: .08s; }
+
+/* Cursor spotlight + lift on cards. */
+.project-card { transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s; }
+@media (hover: hover) {
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgb(0 0 0 / .35); }
+  .project-card::before, .mk-tile::before, .mk-card::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--color-accent-bright) 14%, transparent), transparent 60%); }
+  .project-card:hover::before, .mk-tile:hover::before, .mk-card:hover::before { opacity: 1; }
+  .mk-tile, .mk-card { position: relative; }
+}
+
+/* Animated underline on inline text links inside content. */
+main p a:not([class]) { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .3s var(--ease-out); }
+main p a:not([class]):hover { background-size: 0 1px; background-position: 100% 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-progress, .to-top { animation: none; }
+  .to-top { opacity: 1; visibility: visible; transform: none; }
+}
+@media print { .site-progress, .to-top { display: none; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 767px) { .consent-open .to-top { opacity: 0 !important; pointer-events: none; } }

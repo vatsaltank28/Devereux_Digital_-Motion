@@ -14,7 +14,7 @@ import { AlertIcon, CheckIcon } from "@/components/ui/Icons";
  * If submission fails, the visitor's details stay in the form with a clear error and a direct email link.
  */
 
-const BUDGETS = ["Under $500", "$500–$1,499", "$1,500–$4,999", "$5,000+", "Not sure yet"];
+const BUDGETS = ["$200–$499", "$500–$999", "$1,000–$2,499", "$2,500–$4,999", "$5,000+", "Not sure yet"];
 const TIMELINES = ["Immediately", "Within 2 weeks", "Within 1 month", "1–3 months", "Flexible"];
 const CONTACT_PREFS = ["Email", "Phone call", "WhatsApp"];
 const REFERRALS = ["Google Search", "Instagram", "Facebook", "TikTok", "LinkedIn", "Discord", "Referral", "Advertisement", "Other"];

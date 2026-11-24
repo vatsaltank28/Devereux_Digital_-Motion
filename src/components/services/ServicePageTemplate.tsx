@@ -17,7 +17,6 @@ import { WhatToExpect } from "./WhatToExpect";
 import { ServiceExtras } from "./ServiceExtras";
 import { ToolLogos } from "./ToolLogos";
 import { ServiceCaseStudies } from "./ServiceCaseStudies";
-import { MarketingShowcase } from "@/components/work/MarketingShowcase";
 import { projectsForService } from "@/data/portfolio";
 import { ServicePricing } from "./ServicePricing";
 import { getPricing } from "@/data/pricing";
@@ -33,7 +32,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
   const reviews = getReviews(service.slug);
   const work = serviceWork[service.slug] ?? [];
   // Services with live case studies lead with them; their feature image moves underneath.
-  const hasLiveWork = projectsForService(service.slug).some((p) => p.caseStudy);
+  const hasLiveWork = service.slug === "digital-marketing" || projectsForService(service.slug).some((p) => p.caseStudy);
   // Editing is delivered by Devereux Edits: per the client, show only what's included, reviews and the link.
   const isEditing = service.slug === "video-content";
   const faqs = getFaqs(service.slug);
@@ -59,7 +58,6 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         workHref={hasLiveWork ? "#case-studies" : "#work"}
       />
       <ServiceCaseStudies slug={service.slug} serviceTitle={service.shortTitle} spotlight={hasLiveWork ? work[0] : undefined} />
-      {service.slug === "digital-marketing" && <MarketingShowcase />}
       <IncludedList items={included[service.slug] ?? []} />
       <ServiceExtras slug={service.slug} />
       <ToolLogos slug={service.slug} />

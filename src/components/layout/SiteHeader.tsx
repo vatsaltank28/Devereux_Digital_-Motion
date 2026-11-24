@@ -13,7 +13,8 @@ import { DesktopNav } from "./DesktopNav";
 import type { DesktopNavData } from "@/data/navMenu";
 
 // The full screen menu is only needed after "Menu" is tapped: keep it out of the initial bundle.
-const NavigationOverlay = dynamic(() => import("./NavigationOverlay").then((m) => m.NavigationOverlay), { ssr: false });
+const loadOverlay = () => import("./NavigationOverlay");
+const NavigationOverlay = dynamic(() => loadOverlay().then((m) => m.NavigationOverlay), { ssr: false });
 
 /**
  * Fixed header: transparent over the hero, opaque + blurred after scroll (DESIGN.md §4.1).
@@ -39,6 +40,10 @@ export function SiteHeader({ navData }: { navData: DesktopNavData }) {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
+    // Fetch the menu code as soon as the browser is idle so the first tap opens it instantly.
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(() => void loadOverlay());
+    else setTimeout(() => void loadOverlay(), 1200);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -75,8 +80,11 @@ export function SiteHeader({ navData }: { navData: DesktopNavData }) {
               aria-haspopup="dialog"
               aria-expanded={open}
               aria-controls="site-menu"
+              onPointerEnter={() => void loadOverlay()}
+              onTouchStart={() => void loadOverlay()}
+              onFocus={() => void loadOverlay()}
               onClick={() => setOpenedOn(pathname)}
-              className="flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-full border lg:hidden border-line-strong px-4 text-sm font-semibold transition-colors hover:border-[var(--color-text)]"
+              className="flex min-h-11 min-w-11 items-center justify-center gap-3 rounded-full border lg:hidden border-line-strong px-4 text-sm font-semibold transition-[border-color,transform] duration-150 [touch-action:manipulation] hover:border-[var(--color-text)] active:scale-95"
             >
               <span>Menu</span>
               <span aria-hidden="true" className="flex flex-col gap-[5px]">

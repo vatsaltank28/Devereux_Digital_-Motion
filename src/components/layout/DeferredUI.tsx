@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
+const Spotlight = dynamic(() => import("./Spotlight").then((m) => m.Spotlight), { ssr: false });
 const CookieConsent = dynamic(() => import("./CookieConsent").then((m) => m.CookieConsent), { ssr: false });
 
 /**
@@ -31,5 +32,10 @@ export function DeferredUI() {
     const t = setTimeout(() => setReady(true), 800);
     return () => clearTimeout(t);
   }, []);
-  return ready ? <CookieConsent openSettings={openSettings} /> : null;
+  return ready ? (
+    <>
+      <CookieConsent openSettings={openSettings} />
+      <Spotlight />
+    </>
+  ) : null;
 }

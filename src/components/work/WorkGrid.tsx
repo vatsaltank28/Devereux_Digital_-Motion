@@ -2,7 +2,11 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
-import { activeCategories, realProjects as portfolio, type PortfolioCategory } from "@/data/portfolio";
+import { activeCategories, demoProjects, realProjects, type PortfolioCategory } from "@/data/portfolio";
+
+// Client marketing campaigns sit in "Marketing & Advertising" (listed first there) and at the end of All.
+const portfolio = [...realProjects, ...demoProjects];
+const marketingFirst = [...demoProjects, ...realProjects];
 import { track } from "@/lib/analytics";
 import { ProjectCard } from "./ProjectCard";
 
@@ -16,7 +20,7 @@ const isFilter = (v: string | null): v is Filter => !!v && tabs.some((t) => t.id
 
 /** Pure grid + filter tabs. */
 export function WorkGridView({ filter, onSelect }: { filter: Filter; onSelect?: (f: Filter) => void }) {
-  const list = useMemo(() => (filter === "all" ? portfolio : portfolio.filter((p) => p.category === filter)), [filter]);
+  const list = useMemo(() => (filter === "all" ? portfolio : (filter === "marketing" ? marketingFirst : portfolio).filter((p) => p.category === filter)), [filter]);
   return (
     <>
       <div role="toolbar" aria-label="Filter projects by category" className="work-filters">

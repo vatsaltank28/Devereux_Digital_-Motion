@@ -183,7 +183,8 @@
 .svc-cs > li { scroll-snap-align: start; min-width: 0; }
 .svc-cs:has(> li:only-child) { grid-auto-columns: 100%; }
 @media (min-width: 640px) { .svc-cs { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 0; gap: 1rem; } }
-@media (min-width: 1024px) { .svc-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
+@media (min-width: 1024px) { .svc-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } .svc-cs-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .svc-cs-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Testimonial card: proof button inside the card (client revision) */
 .ft-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); }

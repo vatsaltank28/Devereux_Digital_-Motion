@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { MediaImage } from "@/data/media";
-import { projectsForService } from "@/data/portfolio";
+import { demoProjects, projectsForService } from "@/data/portfolio";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ProjectCard } from "@/components/work/ProjectCard";
@@ -12,7 +12,8 @@ import { ProjectCard } from "@/components/work/ProjectCard";
  * Renders nothing for services without case studies.
  */
 export function ServiceCaseStudies({ slug, serviceTitle, spotlight }: { slug: string; serviceTitle: string; spotlight?: MediaImage }) {
-  const studies = projectsForService(slug).filter((p) => p.caseStudy);
+  // Digital marketing leads with its four client campaigns, in the same card style as other services.
+  const studies = slug === "digital-marketing" ? demoProjects : projectsForService(slug).filter((p) => p.caseStudy);
   if (studies.length === 0) return null;
   const cat = studies[0]!.category;
   return (
@@ -29,7 +30,7 @@ export function ServiceCaseStudies({ slug, serviceTitle, spotlight }: { slug: st
             All {studies.length > 1 ? `${studies.length} ` : ""}case studies
           </Link>
         </div>
-        <ul className="svc-cs">
+        <ul className={studies.length === 4 ? "svc-cs svc-cs-4" : "svc-cs"}>
           {studies.map((p) => (
             <li key={p.slug} className="flex">
               <ProjectCard project={p} className="w-full" />
