@@ -14,3 +14,10 @@
   .dnav-link { padding: 0 .55rem; font-size: .88rem; }
   .dnav-link.is-active::after { left: .55rem; right: .55rem; }
 }
+
+/* Eight nav items: keep every label on one line and tighten spacing on small desktops. */
+.dnav-link { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .dnav-link { padding: 0 .4rem; font-size: .82rem; }
+  .dnav-link.is-active::after { left: .4rem; right: .4rem; }
+}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ContactIcons } from "@/components/ui/ContactLinks";
-import { site, legalNav } from "@/lib/site";
+import { site, legalNav, ctaLabels } from "@/lib/site";
+import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import { publishedServices } from "@/data/services";
 import { serviceGroups, workLinks } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
@@ -10,6 +11,8 @@ import { CookieSettingsLink } from "./CookieSettingsLink";
 const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Insights & Guides", href: "/insights" },
+  { label: "Careers", href: "/careers" },
+  { label: "Partners", href: "/partners" },
   { label: "Talk to us", href: "/contact" },
 ];
 
@@ -47,7 +50,10 @@ export function SiteFooter() {
               </a>
             ) : null}
             <ContactIcons className="mt-5" />
-            <Link href="/contact" className="btn btn-primary btn-sm sf-cta">Start a project</Link>
+            <div className="sf-cta flex flex-wrap gap-3">
+              <Link href="/contact" className="btn btn-primary btn-sm">Start a project</Link>
+              <BookAuditLink className="btn btn-secondary btn-sm" location="footer">{ctaLabels.audit}</BookAuditLink>
+            </div>
           </div>
 
           <nav aria-label="Footer" className="sf-nav">
@@ -95,6 +101,16 @@ export function SiteFooter() {
                 Company
               </h2>
               <ul className="sf-list">
+                <li className="sf-location">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" strokeLinejoin="round" />
+                    <circle cx="12" cy="9.5" r="2.5" />
+                  </svg>
+                  <span>
+                    <span className="sr-only">Location: </span>
+                    {site.location}
+                  </span>
+                </li>
                 {companyLinks.map((l) => (
                   <li key={l.href}>
                     <Link className="sf-link link-quiet" href={l.href}>

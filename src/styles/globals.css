@@ -1185,3 +1185,12 @@ html.js .stats-grid.is-in .stat-cell dd { opacity: 1; transform: none;
 @media (min-width: 768px) { .client-track { gap: 1.75rem; padding-right: 1.75rem; } .client-logo { width: 10.5rem; height: 4.75rem; } }
 @keyframes client-scroll { to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .client-row { animation: none; } }
+
+/* Coming soon loading bar */
+.soon-bar { position: relative; width: min(18rem, 80%); height: 4px; border-radius: 999px; background: var(--color-line-strong, rgba(255,255,255,.12)); overflow: hidden; }
+.soon-bar > span { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: var(--color-accent-bright, #4f8cff); animation: soon-load 1.6s ease-in-out infinite; }
+@keyframes soon-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+@media (prefers-reduced-motion: reduce) { .soon-bar > span { animation: none; width: 60%; } }
+.dnav-audit { color: var(--color-accent-bright, #4f8cff); }
+.sf-location { display: flex; align-items: center; gap: .5rem; color: var(--color-text, #fff); font-weight: 500; padding-bottom: .65rem; margin-bottom: .35rem; border-bottom: 1px solid var(--color-line, rgba(255,255,255,.08)); }
+.sf-location svg { flex-shrink: 0; color: var(--color-accent-bright, #4f8cff); }

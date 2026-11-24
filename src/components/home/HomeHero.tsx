@@ -1,3 +1,4 @@
+import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import Link from "next/link";
 import { homeStage } from "@/data/stage";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -30,6 +31,7 @@ export function HomeHero() {
             <Link href="/work" className="btn btn-secondary">
               Explore our work
             </Link>
+            <BookAuditLink className="btn btn-secondary" location="hero">Book a Free Audit</BookAuditLink>
           </div>
         </div>
 

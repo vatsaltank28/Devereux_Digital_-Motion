@@ -29,6 +29,13 @@ export const site = {
     /** Only publish a postal address once the client approves one. */
     address: "347 5th Ave, Suite 1402, New York, NY 10016, USA" as string | null,
   },
+  /**
+   * Single source for every "Book a Free Audit" button. Paste the Calendly event link into
+   * NEXT_PUBLIC_CALENDLY_URL. Until it is set, the buttons fall back to /contact.
+   */
+  bookingUrl: clean(process.env.NEXT_PUBLIC_CALENDLY_URL) ?? "https://calendly.com/devereuxdigitals1/free-business-audit",
+  /** Shown in the footer. */
+  location: "New York, United States",
   social: [
     { label: "Facebook", href: clean(process.env.NEXT_PUBLIC_FACEBOOK_URL) ?? "https://www.facebook.com/share/1M8XFMZTkR/?mibextid=wwXIfr" },
     { label: "TikTok", href: clean(process.env.NEXT_PUBLIC_TIKTOK_URL) ?? "https://www.tiktok.com/@devereux_digital_hub" },
@@ -51,6 +58,8 @@ export const primaryNav: NavItem[] = [
   { label: "Work", href: "/work" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "About Us", href: "/about" },
+  { label: "Careers", href: "/careers" },
+  { label: "Partners", href: "/partners" },
   { label: "Talk to us", href: "/contact" },
 ];
 
@@ -64,4 +73,5 @@ export const ctaLabels = {
   discuss: "Let’s Discuss Your Project",
   talk: "Let’s Talk",
   explore: "Explore Our Services",
+  audit: "Book a Free Audit",
 } as const;

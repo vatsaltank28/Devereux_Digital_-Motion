@@ -1,4 +1,5 @@
 "use client";
+import { BookAuditLink } from "@/components/ui/BookAuditLink";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type RefObject } from "react";
@@ -189,6 +190,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
             <LinkButton href="/contact" arrow onClick={onClose} location="menu" className="w-full sm:w-auto">
               {ctaLabels.discuss}
             </LinkButton>
+            <BookAuditLink className="btn btn-secondary w-full sm:w-auto" location="menu">{ctaLabels.audit}</BookAuditLink>
             <AppIcons className="justify-center sm:justify-end" />
           </div>
         </div>

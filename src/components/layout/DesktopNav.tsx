@@ -1,4 +1,5 @@
 "use client";
+import { BookAuditLink } from "@/components/ui/BookAuditLink";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -172,6 +173,8 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
         {[
           { label: "Insights & Guides", href: "/insights" },
           { label: "About Us", href: "/about" },
+          { label: "Careers", href: "/careers" },
+          { label: "Partners", href: "/partners" },
           { label: "Talk to us", href: "/contact" },
         ].map((l) => (
           <li key={l.href}>
@@ -180,6 +183,9 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
             </Link>
           </li>
         ))}
+        <li>
+          <BookAuditLink className="dnav-link dnav-audit" location="nav">Book a Free Audit</BookAuditLink>
+        </li>
       </ul>
     </nav>
   );
