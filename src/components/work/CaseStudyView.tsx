@@ -8,6 +8,7 @@ import { Lightbox } from "@/components/ui/Lightbox";
 import { LinkButton } from "@/components/ui/Button";
 import { ToolMark } from "@/components/services/ToolLogos";
 import { LazyVideo } from "./LazyVideo";
+import { LivePreview } from "./LivePreview";
 
 function Label({ children }: { children: React.ReactNode }) {
   return <p className="cs-label">{children}</p>;
@@ -85,6 +86,19 @@ export function CaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: 
             </div>
             <LazyVideo src={cs.video.file} poster={cs.video.poster} label={cs.video.label} />
           </div>
+          <div className="cs-embed-note">
+            {cs.embeddable ? (
+              <>
+                <span>Recorded walkthrough. The real, interactive website is embedded further down this page.</span>
+                <a href="#live-preview" className="link-arrow text-sm">Jump to live preview</a>
+              </>
+            ) : (
+              <>
+                <span>Recorded walkthrough. {cs.domain} does not allow other sites to embed it, so explore the live site in a new tab.</span>
+                <External href={cs.liveUrl} className="link-arrow text-sm">Open {cs.domain}</External>
+              </>
+            )}
+          </div>
         </div>
       </section>
 
@@ -140,6 +154,35 @@ export function CaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: 
           </ul>
         </div>
       </section>
+
+      {cs.embeddable && (
+        <>
+          <section id="live-preview" aria-labelledby="live-title" className="cs-section scroll-mt-[var(--header-h)] border-t border-line">
+            <div className="wrap-wide">
+              <div className="cs-live-head">
+                <div>
+                  <Label>Live website</Label>
+                  <h2 id="live-title" className="t-h3 mt-3">Explore the real {p.title} site.</h2>
+                </div>
+                <p>Not a recording: this is the live website running inside the page. Scroll it, click through it, or switch to the mobile view.</p>
+              </div>
+              <LivePreview url={cs.liveUrl} domain={cs.domain} title={p.title} />
+            </div>
+          </section>
+          <section aria-labelledby="phone-title" className="cs-phone-section">
+            <div className="wrap-wide cs-phone-grid">
+              <div>
+                <Label>Mobile experience</Label>
+                <h2 id="phone-title" className="t-h3 mt-3">The real mobile site, in your hand.</h2>
+                <p className="t-body mt-3 max-w-[40ch]">
+                  The site loads at a true phone width, so you see its actual mobile layout. Scroll inside the phone; once you reach its end, the page carries on. Use expand for a full screen view.
+                </p>
+              </div>
+              <LivePreview url={cs.liveUrl} domain={cs.domain} title={`${p.title} mobile`} phoneOnly />
+            </div>
+          </section>
+        </>
+      )}
 
       <section aria-labelledby="delivered-title" className="cs-section border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-12">

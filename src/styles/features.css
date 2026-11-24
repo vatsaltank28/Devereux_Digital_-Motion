@@ -400,3 +400,67 @@
 
 /* Home hero: keep the rotating phrase on its own line so changing words never shift the layout. */
 @media (max-width: 1279px) { .home-rotator { flex-basis: 100%; white-space: nowrap; } }
+
+/* Live website preview (LivePreview.tsx): real iframe, own scroll area, desktop/phone, expandable. */
+.lp { position: relative; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); overflow: hidden;
+  box-shadow: 0 30px 80px -40px color-mix(in srgb, var(--color-accent) 55%, transparent); }
+.lp-bar { display: flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .45rem .6rem .45rem .9rem; border-bottom: 1px solid var(--color-border); background: var(--color-surface-2); }
+.lp-dots { display: none; gap: 6px; }
+.lp-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--color-border-strong); }
+@media (min-width: 640px) { .lp-dots { display: inline-flex; margin-right: .35rem; } }
+.lp-url { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; flex: 1; padding: .35rem .75rem; border-radius: 999px; background: var(--color-bg);
+  font-size: .8rem; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lp-live { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--color-success); background: color-mix(in srgb, var(--color-success) 14%, transparent); }
+.lp-live span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: lp-pulse 1.6s ease-in-out infinite; }
+@keyframes lp-pulse { 50% { opacity: .35; } }
+.lp-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-bg); }
+.lp-switch button { min-height: 2rem; padding: 0 .7rem; border-radius: 999px; font-size: .76rem; font-weight: 600; color: var(--color-text-muted); transition: background-color .2s, color .2s; }
+.lp-switch button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-on-accent); }
+.lp-icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; color: var(--color-text-muted); transition: background-color .2s, color .2s; }
+.lp-icon:hover, .lp-switch button:hover:not([aria-pressed="true"]) { color: var(--color-text); background: var(--color-hover, var(--color-surface-3)); }
+.lp :is(button, a):focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; }
+@media (max-width: 519px) { .lp-live { display: none; } .lp-bar { flex-wrap: wrap; } .lp-url { order: 5; flex-basis: 100%; } .lp-switch { margin-right: auto; } }
+
+.lp-stage { display: flex; justify-content: center; background: var(--color-bg); }
+.lp-viewport { position: relative; width: 100%; height: clamp(520px, 78vh, 880px); background: #fff; }
+.lp-viewport iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+/* Phone: a true 390px viewport so the site serves its real mobile layout. */
+.lp[data-device="mobile"] .lp-stage { padding: clamp(1.25rem, 1rem + 2vw, 3rem) 1rem;
+  background: radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 70%), var(--color-bg); }
+.lp[data-device="mobile"] .lp-viewport { width: min(390px, 100%); height: min(844px, 82vh); min-height: 560px; border-radius: 2.6rem; overflow: hidden;
+  border: 10px solid #0b0d12; box-shadow: 0 0 0 1px var(--color-border-strong), 0 40px 80px -30px rgb(0 0 0 / .45); }
+.lp[data-device="mobile"] .lp-viewport::before { content: ""; position: absolute; z-index: 2; top: 8px; left: 50%; width: 90px; height: 24px; margin-left: -45px; border-radius: 999px; background: #0b0d12; pointer-events: none; }
+.lp-state { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: .9rem; padding: 1.5rem; text-align: center; font-size: .92rem;
+  color: var(--color-text-muted); background: var(--color-surface); }
+.lp-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--color-border); border-top-color: var(--color-accent-bright); animation: lp-spin .8s linear infinite; }
+@keyframes lp-spin { to { transform: rotate(360deg); } }
+.lp-hint { padding: .6rem 1rem; border-top: 1px solid var(--color-border); font-size: .8rem; color: var(--color-text-muted); text-align: center; }
+
+.lp-full { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; border-radius: 0; border: 0; }
+.lp-full .lp-stage { flex: 1; min-height: 0; }
+.lp-full .lp-viewport { height: 100%; }
+.lp-full[data-device="mobile"] .lp-viewport { height: min(844px, 100%); min-height: 0; }
+.lp-full .lp-hint { display: none; }
+
+/* Case study live-preview sections */
+.cs-live-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .75rem 2rem; margin-bottom: 1.25rem; }
+.cs-live-head p { max-width: 36rem; color: var(--color-text-muted); }
+.cs-phone-section { padding-block: clamp(3rem, 2rem + 4vw, 6rem); border-top: 1px solid var(--color-border); }
+.cs-phone-grid { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 1024px) { .cs-phone-grid { grid-template-columns: 5fr 7fr; gap: 4rem; } }
+.cs-phone-section .lp { max-width: 560px; margin-inline: auto; width: 100%; }
+.cs-embed-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: .9rem; padding: .9rem 1.1rem;
+  border: 1px dashed var(--color-border-strong); border-radius: var(--radius-card); font-size: .88rem; color: var(--color-text-muted); }
+@media (prefers-reduced-motion: reduce) { .lp-live span, .lp-spinner { animation: none; } }
+.lp-slow { position: absolute; z-index: 3; left: 50%; bottom: .9rem; transform: translateX(-50%); max-width: calc(100% - 1.5rem); padding: .5rem .9rem; border-radius: 999px;
+  font-size: .8rem; color: var(--color-text); background: color-mix(in srgb, var(--color-surface) 92%, transparent); border: 1px solid var(--color-border-strong); box-shadow: 0 8px 24px rgb(0 0 0 / .18); white-space: nowrap; }
+.lp-slow a { font-weight: 600; color: var(--color-accent-bright); }
+/* Small phones: slimmer bezel so the embedded site gets a real ~340px viewport, never below 320px. */
+@media (max-width: 479px) {
+  .lp[data-device="mobile"] .lp-stage { padding: .75rem .25rem; }
+  .lp[data-device="mobile"] .lp-viewport { border-width: 5px; border-radius: 1.6rem; height: min(760px, 78vh); }
+  .lp[data-device="mobile"] .lp-viewport::before { display: none; }
+  .cs-phone-section .wrap-wide { padding-inline: .5rem; }
+}
+@media (max-width: 479px) { .cs-phone-section .lp { width: calc(100% + 1.5rem); max-width: none; margin-inline: -.75rem; } }

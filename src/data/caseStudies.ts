@@ -36,6 +36,8 @@ export interface CaseStudy {
   /** Omitted when no genuine phone screenshot is available (never faked). */
   mobileShot?: { file: string; alt: string; w: number; h: number };
   video: { file: string; poster: string; label: string };
+  /** True only when the live site permits framing (no X-Frame-Options / frame-ancestors block). Checked 24 Nov 2026: only reloop.so and systemaops.com allow it. */
+  embeddable?: boolean;
 }
 
 const D = { w: 1920, h: 1200 };
@@ -48,6 +50,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     badge: "Website",
     tags: ["Next.js", "React", "Railway"],
     liveUrl: "https://reloop.so/",
+    embeddable: true,
     domain: "reloop.so",
     facts: [
       { label: "Service", value: "Website design & development" },
@@ -201,6 +204,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     badge: "Ecommerce",
     tags: ["OXID eShop", "jQuery", "Swiper"],
     liveUrl: "https://www.zinff.com/",
+    // Not embeddable: zinff.com reload-loops when framed (anti-framing script), checked 24 Nov 2026.
     domain: "zinff.com",
     facts: [
       { label: "Service", value: "Ecommerce store & growth" },
@@ -354,6 +358,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     badge: "AI Automation",
     tags: ["React", "Vite", "n8n & Odoo"],
     liveUrl: "https://www.systemaops.com/",
+    embeddable: true,
     domain: "systemaops.com",
     facts: [
       { label: "Service", value: "Website & brand for an AI agency" },
