@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SectionLabel } from "./SectionLabel";
+import { WaitlistForm } from "./WaitlistForm";
 
 /** Placeholder page with an animated loading bar for sections still being prepared. */
 export function ComingSoon({ label, title, description }: { label: string; title: string; description: string }) {
@@ -16,8 +17,8 @@ export function ComingSoon({ label, title, description }: { label: string; title
           <span />
         </div>
         <p className="mt-4 text-sm uppercase tracking-[0.2em] text-subtle">Coming soon</p>
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link href="/contact" className="btn btn-primary">Talk to us</Link>
+        <div className="mt-10 flex flex-col items-center justify-center gap-3">
+          <WaitlistForm list={label === "Partners" ? "Partners" : "Careers"} />
           <Link href="/" className="btn btn-secondary">Back to home</Link>
         </div>
       </div>
