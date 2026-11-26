@@ -4,7 +4,7 @@ import { publishedServices } from "@/data/services";
 import { portfolio } from "@/data/portfolio";
 import { articles } from "@/data/insights";
 
-/** Indexable routes only (legal drafts are noindex). Coming-soon has no page, so it is not listed. */
+/** Indexable routes only. Careers and Partners are coming-soon pages (noindex), so they are not listed. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const entry = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
@@ -23,5 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articles.map((a) => entry(`/insights/${a.slug}`, 0.6)),
     entry("/about", 0.7),
     entry("/contact", 0.9),
+    entry("/privacy", 0.3),
+    entry("/terms", 0.3),
   ];
 }

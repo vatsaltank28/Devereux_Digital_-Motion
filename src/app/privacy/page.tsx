@@ -8,7 +8,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy",
   description: "How Devereux Digitals collects, uses, stores, shares and protects the information you share with us.",
   path: "/privacy",
-  noindex: true,
 });
 
 const EFFECTIVE_DATE = "November 22, 2026";

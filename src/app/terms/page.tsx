@@ -8,7 +8,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Terms & Conditions",
   description: "Terms for using the Devereux Digitals website and engaging our services.",
   path: "/terms",
-  noindex: true,
 });
 
 const EFFECTIVE_DATE = "November 22, 2026";
