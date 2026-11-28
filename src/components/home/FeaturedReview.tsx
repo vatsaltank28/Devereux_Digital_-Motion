@@ -53,7 +53,7 @@ export function FeaturedReview() {
                 caption="Original client chat (names blurred for privacy)"
                 className="chat-pill"
               >
-                <span aria-hidden="true" className="chat-pill-dot" />
+                <svg aria-hidden="true" className="chat-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
                 See Chat <span aria-hidden="true">→</span>
               </Lightbox>
             </figcaption>
@@ -72,7 +72,7 @@ export function FeaturedReview() {
                   </span>
                   {r.chat && (
                     <Lightbox image={r.chat} label={`See chat from ${r.name}, ${r.service}`} caption="Original client chat (names blurred for privacy)" className="chat-pill">
-                      <span aria-hidden="true" className="chat-pill-dot" />
+                      <svg aria-hidden="true" className="chat-pill-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H9l-5 4z" /></svg>
                       See Chat
                     </Lightbox>
                   )}

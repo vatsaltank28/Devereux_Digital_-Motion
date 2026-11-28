@@ -13,7 +13,7 @@ export function EditsCard({ compact = false }: { compact?: boolean }) {
       <span className={`relative flex flex-col gap-8 ${compact ? "" : "lg:flex-row lg:items-end lg:justify-between"}`}>
         <span className="max-w-[40rem]">
           <span className="edits-promo-tag">
-            <span className="edits-rec" aria-hidden="true" /> Our editing agency
+            Our editing agency
           </span>
           <span id="edits-title" className={`mt-6 block font-display ${compact ? "text-[clamp(2rem,1.4rem+2vw,3rem)]" : "text-[clamp(2.4rem,1.4rem+4vw,5rem)]"} font-semibold leading-[0.98] tracking-[-0.04em]`}>
             Meet {editsSite.name}.

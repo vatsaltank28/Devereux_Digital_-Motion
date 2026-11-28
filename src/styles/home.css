@@ -69,7 +69,7 @@ main > section:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-si
 .hs-stack { transform-style: flat; }
 .hs-chip { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(10,10,14,.94); }
 .home-ticker { -webkit-mask-image: none; mask-image: none; }
-html.js:not(.motion-ready) :is(.home-ticker-track, .client-row, .home-eyebrow-dot, .wa-ring) { animation-play-state: paused; }
+html.js:not(.motion-ready) :is(.home-ticker-track, .client-row, .wa-ring) { animation-play-state: paused; }
 /* Restored from interactions.css: spotlight defaults + reduced motion for cards and buttons. */
 .project-card, .mk-tile, .mk-card { --mx: 50%; --my: 50%; }
 @media (prefers-reduced-motion: reduce) {

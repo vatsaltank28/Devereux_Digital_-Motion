@@ -15,7 +15,9 @@ export function HomeHero() {
       <div className="wrap-wide grid items-center gap-10 pb-14 pt-[calc(var(--header-h)+2.5rem)] lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-[calc(var(--header-h)+4rem)]">
         <div className="lg:col-span-6">
           <p className="home-eyebrow">
-            <span aria-hidden="true" className="home-eyebrow-dot" /> DEVEREUX DIGITALS — DIGITAL SOLUTIONS AGENCY
+            <span className="home-eyebrow-brand">Devereux Digitals</span>
+            <span aria-hidden="true" className="home-eyebrow-sep" />
+            <span>Digital Solutions Agency</span>
           </p>
           <h1 id="hero-title" className="mt-6 max-w-[17ch] font-display text-[clamp(2.35rem,1.35rem+3.4vw,4.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
             Your next big move deserves more than an <span className="home-accent-text">ordinary digital agency.</span>

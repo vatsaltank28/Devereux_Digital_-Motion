@@ -137,7 +137,7 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
               ))}
             </div>
             <div className="mega-cta">
-              <p className="mega-cta-k"><span aria-hidden="true" className="mega-dot" /> Free, no obligation</p>
+              <p className="mega-cta-k">Free, no obligation</p>
               <p className="mega-cta-t">Not sure where to start?</p>
               <p className="mega-cta-d">Tell us about your business and we will suggest the services that will move the needle first.</p>
               <Link href="/contact" onClick={close} className="mega-cta-btn">Get a free consultation <span aria-hidden="true">→</span></Link>
@@ -162,7 +162,7 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
               </ul>
             </div>
             <div className="mega-cta">
-              <p className="mega-cta-k"><span aria-hidden="true" className="mega-dot" /> Case studies</p>
+              <p className="mega-cta-k">Case studies</p>
               <p className="mega-cta-t">Real projects, real results</p>
               <p className="mega-cta-d">Walkthrough videos, the stack we used and what changed for each client.</p>
               <Link href="/work" onClick={close} className="mega-cta-btn">View all case studies <span aria-hidden="true">→</span></Link>

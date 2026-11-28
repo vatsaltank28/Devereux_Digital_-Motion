@@ -60,7 +60,7 @@ const jsFlag = `document.documentElement.classList.add('js');try{var t=localStor
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.locale} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang={site.locale} data-scroll-behavior="smooth" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         {/* Google tag (gtag.js) */}
         <Script id="ga4-init" strategy="afterInteractive">
