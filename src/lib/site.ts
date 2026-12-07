@@ -24,7 +24,7 @@ export const site = {
   contact: {
     email: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "contact@devereuxdigitals.com",
     phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+1 716 363 9707",
-    whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL) ?? "https://wa.me/16827938815",
+    whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL) ?? "https://wa.me/17163639707",
     discord: clean(process.env.NEXT_PUBLIC_DISCORD_URL) ?? "https://discord.com/users/1323213896240205845",
     /** Only publish a postal address once the client approves one. */
     address: "347 5th Ave, Suite 1402, New York, NY 10016, USA" as string | null,
