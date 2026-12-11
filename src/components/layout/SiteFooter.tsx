@@ -11,8 +11,7 @@ import { CookieSettingsLink } from "./CookieSettingsLink";
 const companyLinks = [
   { label: "About Us", href: "/about" },
   { label: "Insights & Guides", href: "/insights" },
-  { label: "Careers", href: "/careers" },
-  { label: "Partners", href: "/partners" },
+  { label: "Careers & Partners", href: "/careers" },
   { label: "Talk to us", href: "/contact" },
 ];
 

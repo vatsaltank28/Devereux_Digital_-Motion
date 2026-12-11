@@ -2,7 +2,6 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { ClientMarquee } from "@/components/home/ClientMarquee";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
-import { CaseStudySpotlight } from "@/components/home/CaseStudySpotlight";
 import { CapabilityStats } from "@/components/home/CapabilityStats";
 import { WhyDevereux } from "@/components/home/WhyDevereux";
 import { ProcessSteps } from "@/components/services/ProcessSteps";
@@ -21,7 +20,6 @@ export default function HomePage() {
       <ServicesGrid />
       <BookAudit />
       <FeaturedWork />
-      <CaseStudySpotlight />
       <CapabilityStats />
       <WhyDevereux />
       <ProcessSteps steps={howWeWork.steps} label="How we work" title="From first conversation to launch." />
