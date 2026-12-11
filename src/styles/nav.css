@@ -21,3 +21,9 @@
   .dnav-link { padding: 0 .4rem; font-size: .82rem; }
   .dnav-link.is-active::after { left: .4rem; right: .4rem; }
 }
+
+/* Holiday snowfall (components/layout/Snowfall.tsx): above page content, below header (z 50) and dialogs. */
+.snowfall { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; color: #ffffff; }
+:root[data-theme="light"] .snowfall { color: #8fa9c9; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .snowfall { color: #8fa9c9; } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }

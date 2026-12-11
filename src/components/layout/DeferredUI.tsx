@@ -2,8 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { FESTIVE } from "@/lib/seasonal";
 
 const Spotlight = dynamic(() => import("./Spotlight").then((m) => m.Spotlight), { ssr: false });
+const Snowfall = dynamic(() => import("./Snowfall").then((m) => m.Snowfall), { ssr: false });
 const CookieConsent = dynamic(() => import("./CookieConsent").then((m) => m.CookieConsent), { ssr: false });
 
 /**
@@ -36,6 +38,7 @@ export function DeferredUI() {
     <>
       <CookieConsent openSettings={openSettings} />
       <Spotlight />
+      {FESTIVE && <Snowfall />}
     </>
   ) : null;
 }
