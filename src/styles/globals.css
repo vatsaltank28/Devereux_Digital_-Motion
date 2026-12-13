@@ -8,6 +8,7 @@
 @import "./ezcater.css";
 @import "./home.css";
 @import "./interactions.css";
+@import "./assistant.css";
 
 /* Expose tokens to Tailwind utilities (bg-surface-2, text-muted, border-line …) */
 @theme inline {

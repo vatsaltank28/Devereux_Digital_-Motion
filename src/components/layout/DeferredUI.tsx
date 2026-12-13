@@ -7,6 +7,7 @@ import { FESTIVE } from "@/lib/seasonal";
 const Spotlight = dynamic(() => import("./Spotlight").then((m) => m.Spotlight), { ssr: false });
 const Snowfall = dynamic(() => import("./Snowfall").then((m) => m.Snowfall), { ssr: false });
 const CookieConsent = dynamic(() => import("./CookieConsent").then((m) => m.CookieConsent), { ssr: false });
+const Assistant = dynamic(() => import("@/components/assistant/Assistant").then((m) => m.Assistant), { ssr: false });
 
 /**
  * Non critical, below the fold UI mounted once the browser is idle after first paint, so it never
@@ -37,6 +38,7 @@ export function DeferredUI() {
   return ready ? (
     <>
       <CookieConsent openSettings={openSettings} />
+      <Assistant />
       <Spotlight />
       {FESTIVE && <Snowfall />}
     </>
