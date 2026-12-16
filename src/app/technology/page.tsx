@@ -51,7 +51,18 @@ export default function TechnologyPage() {
               <ul className="tech-grid" aria-label={`${c.title} tools`}>
                 {c.tools.map((t) => (
                   <li key={t.name} className="tech-tile">
-                    <span aria-hidden="true" className="tech-mark">{t.abbr}</span>
+                    <span aria-hidden="true" className="tech-mark">
+                      {t.logo ? (
+                        t.mono ? (
+                          <span className="tech-logo" style={{ WebkitMaskImage: `url(${t.logo})`, maskImage: `url(${t.logo})` }} />
+                        ) : (
+                          // eslint-disable-next-line @next/next/no-img-element -- tiny static brand marks, no optimisation needed
+                          <img src={t.logo} alt="" width={22} height={22} className="tech-img" loading="lazy" />
+                        )
+                      ) : (
+                        t.abbr
+                      )}
+                    </span>
                     <span className="min-w-0">
                       <span className="block font-display font-semibold">{t.name}</span>
                       <span className="block text-sm text-muted">{t.note}</span>
