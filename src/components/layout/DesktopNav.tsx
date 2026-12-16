@@ -171,13 +171,14 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
         </Dropdown>
 
         {[
+          { label: "Technology", href: "/technology" },
           { label: "Insights & Guides", href: "/insights" },
           { label: "About Us", href: "/about" },
           { label: "Reviews", href: "/reviews" },
           { label: "Careers & Partners", href: "/careers" },
-          { label: "Talk to us", href: "/contact" },
+          { label: "Talk With Us", href: "/contact" },
         ].map((l) => (
-          <li key={l.href}>
+          <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" || l.href === "/careers" ? "max-xl:hidden" : undefined}>
             <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>
               {l.label}
             </Link>

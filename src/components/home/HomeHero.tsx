@@ -27,7 +27,7 @@ export function HomeHero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/contact" className="btn btn-primary">
-              <span>Start a project</span>
+              <span>Talk With Us</span>
               <ArrowRight />
             </Link>
             <Link href="/work" className="btn btn-secondary">

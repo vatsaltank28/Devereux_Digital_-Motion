@@ -8,20 +8,27 @@ import { Reveal } from "@/components/motion/Reveal";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { publishedServices } from "@/data/services";
 import { serviceGroups } from "@/data/nav";
+import { howWeWork } from "@/data/home";
+import { ProcessSteps } from "@/components/services/ProcessSteps";
+import { LinkButton } from "@/components/ui/Button";
+import { ctaLabels } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us",
+  title: "About Devereux Digitals | Digital Solutions Agency",
   description:
-    "Devereux Digitals is a digital agency founded by Lorenzo Devereux. What we believe, the standards we hold and the services we deliver.",
+    "Devereux Digitals is a digital solutions agency founded by Lorenzo Devereux, bringing creativity, technology and strategy together for businesses, brands and creators.",
   path: "/about",
 });
 
 /* Condensed from the client document "About Devereux Digitals". Facts are unchanged. */
 
-const beliefs = [
-  "Design should do more than decorate.",
-  "Technology should solve a real problem.",
-  "Creativity should move an idea forward.",
+const whoWeAre = [
+  { title: "Creative & visual identity", body: "Brands, design systems and creative that make a business recognisable." },
+  { title: "Websites & digital experiences", body: "Fast, accessible websites and stores built to convert." },
+  { title: "Marketing & audience growth", body: "Campaigns, paid ads and content that bring the right people in." },
+  { title: "AI & business automation", body: "Practical tools that remove repetitive work from how a team operates." },
+  { title: "Video & digital content", body: "Video and content that tell the story across every channel." },
+  { title: "Technology-driven solutions", body: "Integrations and systems that connect the tools a business relies on." },
 ];
 
 const founder = {
@@ -36,12 +43,11 @@ const founderPoints = [
   { title: "Built to last", body: "Work that is clear to manage, measurable and ready to grow with you." },
 ];
 
-const standards = [
-  { title: "Purpose", body: "Understand the business before proposing the work." },
-  { title: "Clarity", body: "Open communication and honest expectations." },
-  { title: "Craft", body: "Precision in the details nobody asks about." },
-  { title: "Accountability", body: "We own our work, our timelines and our mistakes." },
-  { title: "Progress", body: "Keep learning as the tools and the industry change." },
+const principles = [
+  { title: "Purpose over complexity", body: "Digital solutions should solve real problems rather than introduce unnecessary complexity." },
+  { title: "Quality in every detail", body: "Every touchpoint, interaction and deliverable contributes to the overall experience." },
+  { title: "Transparency throughout collaboration", body: "Clear communication, honest expectations and structured collaboration matter." },
+  { title: "Continuous improvement", body: "Digital experiences should evolve as businesses, technologies and customer expectations change." },
 ];
 
 const capabilities = serviceGroups.map((g) => ({
@@ -54,20 +60,37 @@ export default function AboutPage() {
     <>
       <PageHero
         label="About us"
-        title="Good digital work has a purpose."
-        description="Devereux Digitals is a digital agency where strategy, design and technology work as one discipline."
+        title="More than digital services. A partner in what’s next."
+        description="Devereux Digitals is a digital solutions agency bringing together creativity, technology and strategy to help businesses, brands and creators build stronger digital experiences and move forward with confidence."
         trail={[{ name: "Home", href: "/" }, { name: "About Us" }]}
-      />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <LinkButton href="/contact" arrow location="about-hero" className="max-sm:w-full">{ctaLabels.startProject}</LinkButton>
+          <LinkButton href="/work" variant="secondary" location="about-hero-work" className="max-sm:w-full">Explore Our Work</LinkButton>
+        </div>
+      </PageHero>
 
-      <section aria-label="What we believe" className="section-tight border-t border-line">
-        <div className="wrap-wide">
-          <Reveal>
-            <ul className="about-beliefs">
-              {beliefs.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
-          </Reveal>
+      <section aria-labelledby="who-title" className="section-tight border-t border-line">
+        <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionLabel>Who we are</SectionLabel>
+            <SplitHeading id="who-title" className="t-h2 mt-5 max-w-[16ch]">
+              Where creativity meets technology and strategy.
+            </SplitHeading>
+            <Reveal>
+              <p className="mt-6 max-w-[32rem] text-muted">
+                We are a multidisciplinary agency. Each capability works on its own when that is all you need, and they work together when a project calls for more, under one team and one standard of delivery.
+              </p>
+            </Reveal>
+          </div>
+          <dl className="about-standards-list about-who lg:col-span-7">
+            {whoWeAre.map((w) => (
+              <div key={w.title}>
+                <dt>{w.title}</dt>
+                <dd>{w.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -115,16 +138,37 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="mission-title" className="section-tight border-t border-line">
+        <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionLabel>Our mission</SectionLabel>
+            <SplitHeading id="mission-title" className="t-h2 mt-5 max-w-[14ch]">
+              Making digital progress more accessible.
+            </SplitHeading>
+          </div>
+          <Reveal className="lg:col-span-7">
+            <p className="t-lead">
+              Good digital tools should not be reserved for companies with large in-house teams.
+            </p>
+            <p className="mt-5 max-w-[40rem] text-muted">
+              Our aim is to help businesses, brands and creators use technology, design and marketing more effectively: explaining options in plain language, recommending only what serves the goal, and building work that a team can understand, manage and grow with.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      <ProcessSteps steps={howWeWork.steps} label="Our approach" title="Understand first. Build with purpose." />
+
       <section aria-labelledby="standards-title" className="about-standards section-tight border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionLabel>Our standards</SectionLabel>
+            <SectionLabel>What we believe in</SectionLabel>
             <SplitHeading id="standards-title" className="t-h2 mt-5 max-w-[12ch]">
-              What we hold ourselves to.
+              The principles behind the work.
             </SplitHeading>
           </div>
           <dl className="about-standards-list lg:col-span-8">
-            {standards.map((s) => (
+            {principles.map((s) => (
               <div key={s.title}>
                 <dt>{s.title}</dt>
                 <dd>{s.body}</dd>
@@ -137,9 +181,9 @@ export default function AboutPage() {
       <section aria-labelledby="services-title" className="section-tight border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4">
-            <SectionLabel>What we do</SectionLabel>
+            <SectionLabel>Our capabilities</SectionLabel>
             <SplitHeading id="services-title" className="t-h2 mt-5 max-w-[14ch]">
-              Everything in one place.
+              Seven services, one team.
             </SplitHeading>
             <Link href="/services" className="link-arrow mt-6 inline-flex min-h-11 items-center text-sm">
               View all services
@@ -166,9 +210,10 @@ export default function AboutPage() {
       </section>
 
       <FinalCTA
-        heading="Have something worth building?"
-        description="Tell us where it stands today."
-        primaryLabel="Start a conversation"
+        heading="Have something in mind? Let’s build what’s next."
+        description="Whether you’re starting something new or looking to improve what already exists, we’d love to understand your vision."
+        primaryLabel={ctaLabels.startProject}
+        secondary={{ label: "Explore Our Work", href: "/work" }}
         location="about-final-cta"
       />
     </>

@@ -28,10 +28,10 @@ export default function HomePage() {
       <FeaturedReview />
       <HomeFAQ />
       <FinalCTA
-        heading="Have an idea worth building?"
-        description="Let’s turn your vision into something real."
-        primaryLabel="Start your project"
-        secondary={{ label: "Explore our services", href: "/services" }}
+        heading="Let’s create something meaningful."
+        description="Have a project in mind, a challenge to solve or an idea worth exploring? Let’s talk about how Devereux Digitals can help move it forward."
+        primaryLabel="Talk With Us"
+        secondary={{ label: "Explore Our Work", href: "/work" }}
         location="home-final-cta"
       />
     </>

@@ -12,10 +12,11 @@ import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/Trustpil
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
+  { label: "Technology", href: "/technology" },
   { label: "Reviews", href: "/reviews" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "Careers & Partners", href: "/careers" },
-  { label: "Talk to us", href: "/contact" },
+  { label: "Talk With Us", href: "/contact" },
 ];
 
 type Service = (typeof publishedServices)[number];

@@ -54,7 +54,7 @@ export function ServiceHero({
             <div className="hero-rise mt-7 flex md:mt-9 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animationDelay: "0.62s" }}>
               <Magnet padding={70} magnetStrength={3.5} maxOffset={12} wrapperClassName="max-sm:block max-sm:w-full">
                 <LinkButton href={`/contact?service=${service.slug}`} arrow location={`service-hero:${service.slug}`} className="max-sm:w-full">
-                  Start Your Project
+                  Talk With Us
                 </LinkButton>
               </Magnet>
               {(cover || !showVisual) && (

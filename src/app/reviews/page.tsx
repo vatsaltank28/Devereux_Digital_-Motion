@@ -60,7 +60,7 @@ export default function ReviewsPage() {
       <FinalCTA
         heading="Have an idea worth building?"
         description="Let’s turn your vision into something real."
-        primaryLabel="Start your project"
+        primaryLabel="Talk With Us"
         secondary={{ label: "See our work", href: "/work" }}
         location="reviews-final-cta"
       />

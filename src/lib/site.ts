@@ -56,11 +56,12 @@ export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
+  { label: "Technology", href: "/technology" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "About Us", href: "/about" },
   { label: "Reviews", href: "/reviews" },
   { label: "Careers & Partners", href: "/careers" },
-  { label: "Talk to us", href: "/contact" },
+  { label: "Talk With Us", href: "/contact" },
 ];
 
 export const legalNav: NavItem[] = [
@@ -69,7 +70,7 @@ export const legalNav: NavItem[] = [
 ];
 
 export const ctaLabels = {
-  startProject: "Start Your Project",
+  startProject: "Talk With Us",
   discuss: "Let’s Discuss Your Project",
   talk: "Let’s Talk",
   explore: "Explore Our Services",
