@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { primaryNav, site, ctaLabels } from "@/lib/site";
 import { getService } from "@/data/services";
-import { serviceGroups, workLinks } from "@/data/nav";
+import { navDesc, serviceGroups, workLinks } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
 import { NavItem } from "./NavItem";
 import { LinkButton } from "@/components/ui/Button";
@@ -88,7 +88,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
               if (!sv) return null;
               return (
                 <li key={slug}>
-                  <NavItem href={`/services/${slug}`} onClick={onClose} title={sv.title} desc={sv.bestFor ?? sv.shortDescription} glyph={slug} />
+                  <NavItem href={`/services/${slug}`} onClick={onClose} title={sv.title} desc={navDesc[slug] ?? sv.bestFor ?? sv.shortDescription} glyph={slug} />
                 </li>
               );
             })}
