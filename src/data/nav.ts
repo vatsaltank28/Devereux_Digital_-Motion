@@ -2,8 +2,8 @@ import { activeCategories, realProjects as portfolio, type PortfolioCategory } f
 
 /** Service groups shared by the desktop mega menu and the mobile menu. */
 export const serviceGroups: { title: string; slugs: string[] }[] = [
-  { title: "Win customers online", slugs: ["web-design-development", "ecommerce-solutions", "ai-business-solutions"] },
-  { title: "Get more leads", slugs: ["digital-marketing", "paid-advertising"] },
+  { title: "Win customers online", slugs: ["ai-business-solutions", "web-design-development", "ecommerce-solutions"] },
+  { title: "Get more Leads, Sales and Bookings", slugs: ["digital-marketing", "paid-advertising"] },
   { title: "Grow your brand", slugs: ["branding-creative-design", "video-content"] },
 ];
 

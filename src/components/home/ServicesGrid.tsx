@@ -4,7 +4,9 @@ import { projectsForService } from "@/data/portfolio";
 import { ServiceExplorer } from "./ServiceExplorer";
 
 /** Only the fields the explorer needs reach the client bundle. */
-const items = publishedServices.map((s) => ({
+const items = [...publishedServices]
+  .sort((a, b) => Number(b.slug === "ai-business-solutions") - Number(a.slug === "ai-business-solutions"))
+  .map((s) => ({
   slug: s.slug,
   title: s.title,
   description: s.shortDescription,

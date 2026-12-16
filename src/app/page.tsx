@@ -24,8 +24,8 @@ export default function HomePage() {
       <CapabilityStats />
       <WhyDevereux />
       <ProcessSteps steps={howWeWork.steps} label="How we work" title="From first conversation to launch." />
-      <FeaturedReview />
       <TrustpilotReviews />
+      <FeaturedReview />
       <HomeFAQ />
       <FinalCTA
         heading="Have an idea worth building?"

@@ -64,7 +64,8 @@ export function FeaturedReview() {
           {proof.map((r) => (
             <li key={r.service} className="flex">
               <figure className="ft-card flex w-full flex-col">
-                <blockquote className="text-[0.98rem] leading-relaxed">“{r.quote}”</blockquote>
+                <Stars size={18} />
+                <blockquote className="mt-4 text-[0.98rem] leading-relaxed">“{r.quote}”</blockquote>
                 <figcaption className="ft-foot mt-auto">
                   <span className="min-w-0">
                     <span className="block font-display font-semibold">{r.name}</span>

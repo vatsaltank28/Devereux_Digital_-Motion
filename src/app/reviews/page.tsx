@@ -5,6 +5,7 @@ import { TrustBox } from "@/components/trustpilot/TrustBox";
 import { TrustpilotReviewCards } from "@/components/trustpilot/TrustpilotReviewCards";
 import { TrustpilotLink } from "@/components/trustpilot/TrustpilotLink";
 import { FinalCTA } from "@/components/home/FinalCTA";
+import { FeaturedReview } from "@/components/home/FeaturedReview";
 
 export const metadata: Metadata = buildMetadata({
   title: "Client Reviews",
@@ -43,6 +44,8 @@ export default function ReviewsPage() {
           </div>
         </div>
       </section>
+
+      <FeaturedReview />
 
       <section aria-labelledby="tp-cta-title" className="border-t border-line py-16 sm:py-24">
         <div className="wrap-wide max-w-[44rem] text-center">
