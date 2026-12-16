@@ -1,0 +1,37 @@
+/**
+ * Client approved Trustpilot reviews, quoted verbatim from the public profile (checked Dec 2026).
+ * Each links to its own review on Trustpilot. Only add reviews that are about working with us and
+ * are publicly visible on the profile; never edit the wording. The official TrustBox widgets,
+ * once configured (src/lib/trustpilot.ts), replace these cards.
+ */
+export interface TrustpilotReview {
+  title: string;
+  text: string;
+  name: string;
+  country: string;
+  /** Date the review was published on Trustpilot (ISO). */
+  date: string;
+  stars: 5;
+  url: string;
+}
+
+export const trustpilotReviews: TrustpilotReview[] = [
+  {
+    title: "Smarter Business Operations with automated systems by Devereux Team",
+    text: "We were looking for ways to simplify our operations, and Devereux Digitals helped us explore practical AI automation solutions. Their understanding of technology and business processes was impressive.",
+    name: "Aurelian",
+    country: "US",
+    date: "2026-12-15",
+    stars: 5,
+    url: "https://www.trustpilot.com/reviews/6b208b789214b7e61c3de5a1",
+  },
+  {
+    title: "Great Quality and Fast Delivery",
+    text: "They delivered my website to me before the agreed date of submission, and the website was the best I could ever imagine.",
+    name: "Aiden Sinclair",
+    country: "US",
+    date: "2026-11-24",
+    stars: 5,
+    url: "https://www.trustpilot.com/reviews/6b05ba059ab07b2f31fd2a18",
+  },
+];

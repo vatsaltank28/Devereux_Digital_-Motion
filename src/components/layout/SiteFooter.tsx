@@ -7,9 +7,12 @@ import { serviceGroups, workLinks } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
 import { CurrentYear } from "./CurrentYear";
 import { CookieSettingsLink } from "./CookieSettingsLink";
+import { TrustBox } from "@/components/trustpilot/TrustBox";
+import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "Careers & Partners", href: "/careers" },
   { label: "Talk to us", href: "/contact" },
@@ -49,6 +52,17 @@ export function SiteFooter() {
               </a>
             ) : null}
             <ContactIcons className="mt-5" />
+            <TrustBox
+              kind="mini"
+              height="110px"
+              className="sf-tp-widget"
+              fallback={
+                <TrustpilotLink className="sf-tp">
+                  <TrustpilotStar />
+                  Read our reviews on Trustpilot
+                </TrustpilotLink>
+              }
+            />
             <div className="sf-cta flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-primary btn-sm">Start a project</Link>
               <BookAuditLink className="btn btn-secondary btn-sm" location="footer">{ctaLabels.audit}</BookAuditLink>

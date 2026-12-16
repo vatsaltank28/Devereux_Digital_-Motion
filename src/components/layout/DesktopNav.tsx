@@ -173,6 +173,7 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
         {[
           { label: "Insights & Guides", href: "/insights" },
           { label: "About Us", href: "/about" },
+          { label: "Reviews", href: "/reviews" },
           { label: "Careers & Partners", href: "/careers" },
           { label: "Talk to us", href: "/contact" },
         ].map((l) => (

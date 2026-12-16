@@ -54,6 +54,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { DeferredUI } from "@/components/layout/DeferredUI";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { desktopNavData } from "@/data/navMenu";
+import { TrustpilotScript } from "@/components/trustpilot/TrustpilotScript";
 
 /** Marks the document as JS-enabled before first paint so motion pre-states only apply when JS can resolve them. */
 const jsFlag = `document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
@@ -122,6 +123,7 @@ gtag('config', 'G-7BM1XJJ4K6');
         <BackToTop />
         <WhatsAppButton />
         <DeferredUI />
+        <TrustpilotScript />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationJsonLd(), websiteJsonLd()]) }}

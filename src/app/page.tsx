@@ -6,6 +6,7 @@ import { CapabilityStats } from "@/components/home/CapabilityStats";
 import { WhyDevereux } from "@/components/home/WhyDevereux";
 import { ProcessSteps } from "@/components/services/ProcessSteps";
 import { FeaturedReview } from "@/components/home/FeaturedReview";
+import { TrustpilotReviews } from "@/components/home/TrustpilotReviews";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { BookAudit } from "@/components/home/BookAudit";
 import { FinalCTA } from "@/components/home/FinalCTA";
@@ -24,6 +25,7 @@ export default function HomePage() {
       <WhyDevereux />
       <ProcessSteps steps={howWeWork.steps} label="How we work" title="From first conversation to launch." />
       <FeaturedReview />
+      <TrustpilotReviews />
       <HomeFAQ />
       <FinalCTA
         heading="Have an idea worth building?"
