@@ -17,7 +17,7 @@ export const site = {
   legalName: "Devereux Digitals" as string | null,
   tagline: "A Digital Solutions Agency for Businesses, Brands, Creators & Digital Platforms.",
   description:
-    "Devereux Digitals helps businesses, brands, creators and startups build digital platforms, implement AI solutions and grow through strategic digital services.",
+    "Devereux Digitals helps businesses, brands, creators and startups automate operations, build powerful websites and grow their digital presence through innovative AI solutions and strategic digital services.",
   /** Production domain for canonicals, sitemap, robots, social and structured data. Deliberately not host-derived. */
   url: "https://devereuxdigitals.com",
   locale: "en",

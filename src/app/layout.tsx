@@ -22,7 +22,7 @@ const body = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Web Design, AI Automation & Digital Solutions`,
+    default: `${site.name} | AI Automation, Web Design & Digital Solutions`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | Web Design, AI Automation & Digital Solutions`,
+    title: `${site.name} | AI Automation, Web Design & Digital Solutions`,
     description: site.description,
     url: site.url,
     locale: "en_US",
     images: [defaultShareImage],
   },
-  twitter: { card: "summary_large_image", title: `${site.name} | Web Design, AI Automation & Digital Solutions`, description: site.description, images: [defaultShareImage.url] },
+  twitter: { card: "summary_large_image", title: `${site.name} | AI Automation, Web Design & Digital Solutions`, description: site.description, images: [defaultShareImage.url] },
 };
 
 export const viewport: Viewport = {

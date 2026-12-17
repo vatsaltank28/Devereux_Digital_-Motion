@@ -12,7 +12,7 @@ interface MetaInput {
 }
 
 /** Logo card shown when a link to the site is shared. */
-export const defaultShareImage = { url: "/og-image-v2.jpg", width: 1536, height: 806, alt: "Devereux Digitals: Scale Faster. Grow Bigger." };
+export const defaultShareImage = { url: "/og-image-v3.jpg", width: 1536, height: 804, alt: "Devereux Digitals: Stop Losing Leads. Start Growing." };
 
 /**
  * Builds consistent per-route metadata: unique title/description, canonical, Open Graph, Twitter.
