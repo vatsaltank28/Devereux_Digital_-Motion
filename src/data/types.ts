@@ -14,6 +14,11 @@ export interface TitledText {
   description: string;
 }
 
+/** A process step, optionally with what the client receives at the end of it. */
+export interface ProcessStep extends TitledText {
+  receive?: string;
+}
+
 /** Approved pricing only. Leave `packages` empty until the client supplies real values. */
 export interface PricingPackage {
   name: string;

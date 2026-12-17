@@ -34,7 +34,8 @@ html.js .hs-card, html.js .hs-chip { opacity: 1; }
 .sw[data-filter="web"] .sw-item:not([data-cat="web"]),
 .sw[data-filter="ecommerce"] .sw-item:not([data-cat="ecommerce"]),
 .sw[data-filter="ai"] .sw-item:not([data-cat="ai"]),
-.sw[data-filter="branding"] .sw-item:not([data-cat="branding"]) { display: none; }
+.sw[data-filter="branding"] .sw-item:not([data-cat="branding"]),
+.sw[data-filter="marketing"] .sw-item:not([data-cat="marketing"]) { display: none; }
 
 /* Phones: keep the homepage short with a swipe row and compact campaign cards */
 @media (max-width: 639px) {
@@ -123,4 +124,56 @@ html.js:not(.motion-ready) :is(.home-ticker-track, .client-row, .wa-ring) { anim
 @media (prefers-reduced-motion: reduce) {
   .proof-card, .proof-card::after, .proof-go span { transition: none; }
   .proof-card:hover, .proof-card:focus-visible, .proof-card:active { transform: none; }
+}
+
+/* Hero: sample AI workflow card + source line under each result chip */
+.hs-flow { display: grid; gap: .4rem; margin: 0; padding: .8rem .8rem .9rem; list-style: none; }
+.hs-flow li { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .45rem .65rem .45rem 1.5rem; border: 1px solid rgba(255,255,255,.1); border-radius: .6rem;
+  background: rgba(47,95,255,.12); color: #fff; font-size: clamp(.66rem, .58rem + .25vw, .8rem); line-height: 1.3; }
+.hs-flow li::before { content: ""; position: absolute; left: .65rem; top: .85rem; width: .4rem; height: .4rem; border-radius: 50%; background: #8aa6ff; }
+.hs-flow b { font-weight: 600; }
+.hs-flow span { color: rgba(255,255,255,.66); text-align: right; }
+@media (prefers-reduced-motion: no-preference) { .hs-flow li { animation: hs-chip-in .5s var(--ease-out) backwards; } }
+.hs-chip-sub { display: block; font-size: .68rem; font-weight: 500; color: rgba(255,255,255,.68); }
+
+/* Homepage AI solutions, consultation paths and pricing overview */
+.home-ai { display: grid; gap: .9rem; }
+@media (min-width: 40rem) { .home-ai { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .home-ai { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; } }
+.home-ai-card { display: flex; flex-direction: column; width: 100%; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); transition: border-color .25s; }
+.home-ai-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .8rem; color: var(--color-accent-bright); background: color-mix(in srgb, var(--color-accent) 14%, transparent); }
+.audit-path { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; padding: 1rem 1.15rem; border: 1px solid var(--color-border-strong); border-radius: 1rem; background: var(--color-surface); transition: border-color .25s; }
+.audit-path svg { color: var(--color-accent-bright); }
+.home-ai-card:hover, .audit-path:hover { border-color: var(--color-accent-bright); }
+.home-ai-card:focus-visible, .audit-path:focus-visible, .home-price:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+.home-ways { display: grid; gap: 1.25rem; }
+.home-ways dt { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; }
+.home-ways dd { margin: .35rem 0 0; color: var(--color-text-muted); line-height: 1.55; }
+@media (min-width: 48rem) { .home-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+.home-prices { border-top: 1px solid var(--color-border); }
+.home-price { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--color-border); transition: background-color .2s; }
+.home-price:hover { background: var(--color-hover); }
+.home-price-name { grid-column: 1 / -1; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.home-price-cell b { display: block; font-weight: 600; font-variant-numeric: tabular-nums; }
+.home-price-cell span { display: block; font-size: .85rem; color: var(--color-text-muted); }
+.home-price-go { display: none; color: var(--color-accent-bright); }
+@media (min-width: 48rem) {
+  .home-price { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr) 1.5rem; align-items: center; padding: 1.1rem .75rem; }
+  .home-price-name { grid-column: auto; }
+  .home-price-go { display: block; }
+}
+/* Work page: lead pair, then three */
+.work-spotlight { display: grid; gap: 1rem; }
+@media (min-width: 40rem) { .work-spotlight { grid-template-columns: repeat(2, minmax(0, 1fr)); } .work-spotlight > li:last-child { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .work-spotlight { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; } .work-spotlight > li, .work-spotlight > li:last-child { grid-column: span 2; } .work-spotlight > li:nth-child(-n+2) { grid-column: span 3; } }
+
+/* Phones: shorter workflow card, badges kept clear of it */
+@media (max-width: 640px) {
+  .hs-root { margin-bottom: 1.75rem; }
+  .hs-flow { gap: .25rem; padding: .5rem; }
+  .hs-flow li { padding-block: .28rem; }
+  .hs-flow li::before { top: .62rem; }
+  .hs-flow span { display: none; }
+  .hs-root .hs-chip--2 { top: 28%; }
+  .hs-root .hs-chip--3 { left: 0; bottom: -15%; }
 }

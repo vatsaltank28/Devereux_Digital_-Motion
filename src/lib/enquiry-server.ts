@@ -54,8 +54,10 @@ export type DeliveryResult =
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 function serviceLabel(value: string): string {
-  return serviceOptions.find((o) => o.value === value)?.label ?? value;
+  return value.split(",").map((v) => serviceOptions.find((o) => o.value === v)?.label ?? v).join(", ");
 }
+
+export interface EnquiryAttachment { filename: string; content: string }
 
 function toPlainText(d: EnquiryData): string {
   return [
@@ -69,11 +71,13 @@ function toPlainText(d: EnquiryData): string {
     `Company: ${oneLine(d.company) || "Not provided"}`,
     `Website / social: ${oneLine(d.website) || "Not provided"}`,
     ``,
+    `AI needs: ${oneLine(d.aiNeeds) || "Not selected"}`,
     `Service detail: ${oneLine(d.serviceDetail) || "Not provided"}`,
     `Package: ${oneLine(d.pkg) || "Not selected"}`,
     `Add ons: ${d.addOns.map(oneLine).join(", ") || "None"}`,
     `Budget: ${oneLine(d.budget) || "Not provided"}`,
     `Timeline: ${oneLine(d.timeline) || "Not provided"}`,
+    `Heard about us: ${oneLine(d.referral) || "Not provided"}`,
     ``,
     `Project summary:`,
     d.message,
@@ -86,7 +90,7 @@ function toPlainText(d: EnquiryData): string {
  *   2. Generic webhook (ENQUIRY_WEBHOOK_URL [+ ENQUIRY_WEBHOOK_SECRET]), Zapier, Make, n8n, CRM inbound URL
  * Secrets stay on the server; nothing here is exposed to the client bundle ("server-only").
  */
-export async function deliverEnquiry(data: EnquiryData): Promise<DeliveryResult> {
+export async function deliverEnquiry(data: EnquiryData, attachment?: EnquiryAttachment): Promise<DeliveryResult> {
   const { RESEND_API_KEY, ENQUIRY_FROM_EMAIL, ENQUIRY_TO_EMAIL, ENQUIRY_WEBHOOK_URL, ENQUIRY_WEBHOOK_SECRET } = process.env;
 
   if (RESEND_API_KEY && ENQUIRY_FROM_EMAIL && ENQUIRY_TO_EMAIL) {
@@ -100,6 +104,7 @@ export async function deliverEnquiry(data: EnquiryData): Promise<DeliveryResult>
           reply_to: data.email,
           subject: `New enquiry: ${serviceLabel(data.service)}, ${oneLine(data.name)}`.slice(0, 200),
           text: toPlainText(data),
+          ...(attachment ? { attachments: [attachment] } : {}),
         }),
         signal: AbortSignal.timeout(10000),
       });
@@ -110,6 +115,10 @@ export async function deliverEnquiry(data: EnquiryData): Promise<DeliveryResult>
   }
 
   if (ENQUIRY_WEBHOOK_URL) {
+    const fields: Partial<EnquiryData> = { ...data };
+    delete fields.nickname;
+    delete fields.startedAt;
+    delete fields.consent;
     try {
       const res = await fetch(ENQUIRY_WEBHOOK_URL, {
         method: "POST",
@@ -120,11 +129,8 @@ export async function deliverEnquiry(data: EnquiryData): Promise<DeliveryResult>
         body: JSON.stringify({
           type: "project_enquiry",
           receivedAt: new Date().toISOString(),
-          name: data.name,
-          email: data.email,
-          service: data.service,
-          company: data.company,
-          message: data.message,
+          ...fields,
+          attachment: attachment ?? null,
         }),
         signal: AbortSignal.timeout(10000),
       });

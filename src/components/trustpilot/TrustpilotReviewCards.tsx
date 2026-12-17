@@ -22,7 +22,7 @@ export function TrustpilotReviewCards({ className }: { className?: string }) {
             <figcaption className="ft-foot mt-auto">
               <span className="min-w-0">
                 <span className="block font-display font-semibold">{r.name}</span>
-                <span className="block text-sm text-muted">{r.country}</span>
+                <span className="block text-sm text-muted">{r.country} · {r.service}</span>
               </span>
               <TrustpilotLink href={r.url} className="tp-source">
                 <TrustpilotStar size={14} />

@@ -4,7 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { WorkFilter } from "./WorkFilter";
 
-const CATEGORIES: PortfolioCategory[] = ["web", "ecommerce", "ai", "branding"];
+const CATEGORIES: PortfolioCategory[] = ["web", "ecommerce", "ai", "branding", "marketing"];
 const filters = [
   { id: "all", label: "All", count: featuredProjects.length },
   ...CATEGORIES.map((id) => ({ id, label: categoryLabel(id), count: featuredProjects.filter((p) => p.category === id).length })),
@@ -17,8 +17,9 @@ export function FeaturedWork() {
       <div className="wrap-wide">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <SectionLabel>Selected work</SectionLabel>
-            <h2 id="featured-work-title" className="t-h2 mt-4 max-w-[18ch]">Ideas brought to life.</h2>
+            <SectionLabel>Our work</SectionLabel>
+            <h2 id="featured-work-title" className="t-h2 mt-4 max-w-[18ch]">Selected Projects</h2>
+            <p className="mt-4 max-w-[38rem] text-muted">Explore a selection of our work across websites, ecommerce, AI automation, branding and digital growth.</p>
           </div>
           <Link href="/work" className="link-arrow inline-flex min-h-11 items-center">Explore all projects</Link>
         </div>

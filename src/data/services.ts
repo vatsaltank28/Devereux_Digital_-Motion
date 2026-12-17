@@ -13,12 +13,12 @@ import type { Service } from "./types";
 export const services: Service[] = [
   {
     slug: "web-design-development",
-    bestFor: "Businesses, startups and creators.",
+    bestFor: "Businesses, brands, startups, creators, SaaS companies and digital platforms.",
     number: "01",
     title: "Web Design & Development",
     shortTitle: "Web Design",
     shortDescription:
-      "Fast, responsive websites that look credible and make it easy for visitors to get in touch.",
+      "We design and develop modern, high-performing websites and digital platforms that combine exceptional design, functionality and user experience.",
     heroHeadline: "Websites built to earn trust and start conversations.",
     heroDescription:
       "We design and develop responsive websites for businesses that need a professional online presence, from a focused landing page to a full multi page build.",
@@ -85,15 +85,15 @@ export const services: Service[] = [
   },
   {
     slug: "digital-marketing",
-    bestFor: "Businesses, brands, SMPs, servers and more.",
+    bestFor: "Businesses, brands, creators, online communities, service providers and digital platforms.",
     number: "02",
     title: "Digital & Sales Marketing",
     shortTitle: "Digital & Sales",
     shortDescription:
-      "Strategy, content and channel management for almost anything you want to grow, not just businesses.",
+      "Strategic digital marketing designed to increase visibility, attract the right audience, generate qualified leads and support sustainable growth across digital channels.",
     heroHeadline: "A marketing plan you can follow and measure.",
     heroDescription:
-      "Whether you run a business, a brand, an SMP or a server, we build the strategy, plan the content and manage the channels, then report in plain language on what is and isn’t working.",
+      "Whether you run a business, a brand, a creator channel or an online community, we build the strategy, plan the content and manage the channels, then report in plain language on what is and isn’t working.",
     intro:
       "Marketing works best when every post, page and campaign has a reason to exist. We start by agreeing what your business, brand or community needs from marketing, choose the channels that fit, and keep the reporting tied to those goals rather than to vanity numbers.",
     art: "marketing",
@@ -133,21 +133,21 @@ export const services: Service[] = [
     packages: [],
     seoTitle: "Digital & Sales Marketing",
     seoDescription:
-      "Digital marketing strategy, content, channel management and reporting from Devereux Digitals for businesses, brands, SMPs and servers.",
+      "Digital marketing strategy, content, channel management and reporting from Devereux Digitals for businesses, brands, creators and online communities.",
     status: "published",
     sortOrder: 2,
   },
   {
     slug: "paid-advertising",
-    bestFor: "Businesses, brands, SMPs, servers and more.",
+    bestFor: "Businesses, brands, creators, online communities, service providers and digital platforms.",
     number: "03",
     title: "Paid Advertising",
     shortTitle: "Paid Advertising",
     shortDescription:
-      "Structured campaigns, tested creative and clear reporting so every part of your budget has a job.",
+      "Reach the right audience with strategically managed advertising campaigns built to generate leads, increase sales and maximize marketing performance.",
     heroHeadline: "Paid campaigns with structure behind every budget decision.",
     heroDescription:
-      "From businesses and brands to SMPs and servers, we set up, test and optimize paid campaigns, then report on spend and results without the jargon.",
+      "For businesses, brands, creators and online communities, we set up, test and optimize paid campaigns, then report on spend and results without the jargon.",
     intro:
       "Paid advertising rewards discipline: clear objectives, clean tracking and steady testing. We build campaigns around the outcome you actually want, keep you in control of budget, and share what we learn as the campaigns run.",
     art: "ads",
@@ -193,12 +193,12 @@ export const services: Service[] = [
   },
   {
     slug: "ecommerce-solutions",
-    bestFor: "Product brands and retailers.",
+    bestFor: "Online retailers, product brands, entrepreneurs, wholesalers and established ecommerce businesses.",
     number: "04",
     title: "Ecommerce Solutions",
     shortTitle: "Ecommerce",
     shortDescription:
-      "Online stores designed around how customers browse, choose and check out.",
+      "We build modern ecommerce experiences that make it easier for customers to discover products, shop confidently and complete purchases.",
     heroHeadline: "Online stores that make buying feel straightforward.",
     heroDescription:
       "From catalogue structure to checkout, we design and build stores that present products clearly and fit the way you run your business.",
@@ -247,12 +247,12 @@ export const services: Service[] = [
   },
   {
     slug: "video-content",
-    bestFor: "Creators, businesses and brands.",
+    bestFor: "Creators, businesses, brands and digital platforms.",
     number: "05",
     title: "Video & Content",
     shortTitle: "Video & Content",
     shortDescription:
-      "Video, short form clips and creative assets that tell your story consistently across channels.",
+      "Create compelling visual content that captures attention, communicates your message and helps your brand stand out across digital platforms.",
     heroHeadline: "Video and content that tell your story consistently.",
     heroDescription:
       "We plan, produce and edit video and creative content that fits your brand and the platforms where your audience spends time.",
@@ -301,12 +301,12 @@ export const services: Service[] = [
   },
   {
     slug: "ai-business-solutions",
-    bestFor: "Businesses and organisations.",
+    bestFor: "Businesses, startups, service providers, ecommerce brands, online platforms and organizations.",
     number: "06",
-    title: "AI & Business Solutions",
-    shortTitle: "AI & Business",
+    title: "AI & Automation Solutions",
+    shortTitle: "AI & Automation",
     shortDescription:
-      "Practical automation and tooling that removes repetitive work from the way your team operates.",
+      "Transform the way you operate with intelligent AI systems, automated workflows and custom-built solutions designed to reduce manual work, improve customer experiences and create more efficient operations.",
     heroHeadline: "Practical automation for the work that slows your team down.",
     heroDescription:
       "We look at how work really flows through your business, then build small, useful tools and automations where they genuinely help.",
@@ -347,20 +347,20 @@ export const services: Service[] = [
       "Ongoing support needs",
     ],
     packages: [],
-    seoTitle: "AI & Business Solutions",
+    seoTitle: "AI & Automation Solutions",
     seoDescription:
-      "Process discovery, workflow automation, integrations and prototypes from Devereux Digitals. Practical AI and business tooling for real workflows.",
+      "AI voice agents, chat and WhatsApp agents, workflow automation, lead generation, CRM setup and custom AI tools from Devereux Digitals.",
     status: "published",
     sortOrder: 6,
   },
   {
     slug: "branding-creative-design",
-    bestFor: "Businesses, entrepreneurs and creators.",
+    bestFor: "Businesses, brands, entrepreneurs, startups and creators.",
     number: "07",
     title: "Branding & Creative Design",
     shortTitle: "Branding",
     shortDescription:
-      "Identity systems, guidelines and campaign creative that make your business recognizable.",
+      "We create distinctive visual identities and creative systems that communicate your brand’s personality, build recognition and establish a consistent presence across digital platforms.",
     heroHeadline: "Identity and creative that make your business recognizable.",
     heroDescription:
       "We define how your brand looks, sounds and behaves, then give you the guidelines and assets to use it consistently.",

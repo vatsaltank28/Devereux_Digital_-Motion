@@ -1,44 +1,39 @@
 /* eslint-disable @next/next/no-img-element */
-const CLIENTS = [
-  { name: "Aven Row", src: "/clients/aven-row.png" },
-  { name: "Nexora", src: "/clients/nexora.png" },
-  { name: "Caspara", src: "/clients/caspara.png" },
-  { name: "ezCater", src: "/clients/ezcater.png" },
-  { name: "Apparel n Bags", src: "/clients/apparel-n-bags.png" },
+import Link from "next/link";
+
+/** `hidden` = no confirmed public name yet, so the logo is shown without one. `href` only when a case study exists. */
+const CLIENTS: { name: string; src: string; href?: string; hidden?: boolean }[] = [
+  { name: "Aven Row", src: "/clients/aven-row.png", href: "/work/aven-row-fashion-store" },
+  { name: "Nexora", src: "/clients/nexora.png", href: "/work/nexora" },
+  { name: "Caspara", src: "/clients/caspara.png", href: "/work/caspara-product-page-redesign" },
+  { name: "ezCater", src: "/clients/ezcater.png", href: "/work/ezcater" },
+  { name: "Apparel n Bags", src: "/clients/apparel-n-bags.png", href: "/work/apparelnbags" },
   { name: "Client S", src: "/clients/client-s.png", hidden: true },
   { name: "Client Ring", src: "/clients/client-ring.png", hidden: true },
 ];
 
-/** Each track repeats the set so one copy is always wider than the widest screen (no empty gap). */
-const REPEAT = 4;
-
-function Row({ reverse, offset }: { reverse?: boolean; offset: number }) {
-  const base = [...CLIENTS.slice(offset), ...CLIENTS.slice(0, offset)];
-  const list = Array.from({ length: REPEAT }, (_, r) => base.map((c) => ({ ...c, key: `${r}-${c.name}` }))).flat();
-  return (
-    <div className={`client-row${reverse ? " is-reverse" : ""}`} aria-hidden="true">
-      {/* Two copies so the -50% translate loops seamlessly. */}
-      {[0, 1].map((copy) => (
-        <ul key={copy} className="client-track">
-          {list.map((c) => (
-            <li key={c.key} className="client-logo">
-              <img src={c.src} alt="" loading="lazy" decoding="async" width={160} height={64} />
-            </li>
-          ))}
-        </ul>
-      ))}
-    </div>
-  );
-}
-
-/** "Trusted by" logo marquee: pure CSS transform animation (compositor only, no JS). */
+/**
+ * One line of client logos sliding left to right. The second copy only makes the loop seamless; visitors who
+ * prefer reduced motion get a single still row.
+ */
 export function ClientMarquee() {
   return (
     <section aria-labelledby="clients-heading" className="client-marquee border-t border-line">
-      <p id="clients-heading" className="client-heading">Trusted by brands and teams at</p>
-      <p className="sr-only">{CLIENTS.filter((c) => !c.hidden).map((c) => c.name).join(", ")}</p>
-      <Row offset={0} />
-      <Row reverse offset={3} />
+      <h2 id="clients-heading" className="client-heading">Trusted by Brands and Teams.</h2>
+      <div className="client-row">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="client-track" aria-hidden={copy === 1 || undefined}>
+            {CLIENTS.map((c) => {
+              const logo = <img src={c.src} alt={c.hidden ? "" : c.name} loading="lazy" decoding="async" width={160} height={64} />;
+              return (
+                <li key={c.name} className="client-logo">
+                  {c.href ? <Link href={c.href} tabIndex={copy === 1 ? -1 : undefined} aria-label={`${c.name} case study`}>{logo}</Link> : logo}
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
     </section>
   );
 }

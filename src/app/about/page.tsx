@@ -34,7 +34,7 @@ const whoWeAre = [
 const founder = {
   name: "Lorenzo Devereux",
   role: "Founder & CEO, Devereux Digitals",
-  expertise: ["Digital Strategy", "Technology", "Business Innovation", "Brand Growth", "SMP & Server Marketing", "Community Building"],
+  expertise: ["Digital Strategy", "Technology", "Business Innovation", "Brand Growth", "Digital Platform Marketing", "Community Building"],
 };
 
 const founderPoints = [
@@ -44,10 +44,11 @@ const founderPoints = [
 ];
 
 const principles = [
-  { title: "Purpose over complexity", body: "Digital solutions should solve real problems rather than introduce unnecessary complexity." },
-  { title: "Quality in every detail", body: "Every touchpoint, interaction and deliverable contributes to the overall experience." },
-  { title: "Transparency throughout collaboration", body: "Clear communication, honest expectations and structured collaboration matter." },
-  { title: "Continuous improvement", body: "Digital experiences should evolve as businesses, technologies and customer expectations change." },
+  { title: "Purpose", body: "Digital solutions should solve real problems rather than introduce unnecessary complexity." },
+  { title: "Clarity", body: "Clear communication, honest expectations and plain language at every stage." },
+  { title: "Craft", body: "Every touchpoint, interaction and deliverable contributes to the overall experience." },
+  { title: "Accountability", body: "We say what we will do, agree it in writing and own the result." },
+  { title: "Progress", body: "Digital experiences should evolve as businesses, technologies and customer expectations change." },
 ];
 
 const capabilities = serviceGroups.map((g) => ({
@@ -61,7 +62,7 @@ export default function AboutPage() {
       <PageHero
         label="About us"
         title="More than digital services. A partner in what’s next."
-        description="Devereux Digitals is a digital solutions agency bringing together creativity, technology and strategy to help businesses, brands and creators build stronger digital experiences and move forward with confidence."
+        description="At Devereux Digitals, we bring together creative thinking, modern technology and strategic execution to help businesses, brands, creators and startups turn ideas into meaningful digital experiences."
         trail={[{ name: "Home", href: "/" }, { name: "About Us" }]}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -106,7 +107,7 @@ export default function AboutPage() {
                 Lorenzo Devereux founded Devereux Digitals after seeing how difficult it was for organizations to find dependable digital expertise in one place.
               </p>
               <p className="mt-5 max-w-[40rem] text-muted">
-                Strategy, design, development and marketing too often sit with separate suppliers, leaving clients to coordinate the work and absorb the gaps between them. Devereux Digitals was established to bring those disciplines together under a single standard of delivery, for businesses, brands, SMPs, servers and online communities alike.
+                Strategy, design, development and marketing too often sit with separate suppliers, leaving clients to coordinate the work and absorb the gaps between them. Devereux Digitals was established to bring those disciplines together under a single standard of delivery, for businesses, brands, creators, startups and online communities alike.
               </p>
               <dl className="founder-points">
                 {founderPoints.map((p) => (
@@ -141,7 +142,7 @@ export default function AboutPage() {
       <section aria-labelledby="mission-title" className="section-tight border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <SectionLabel>Our mission</SectionLabel>
+            <SectionLabel>Vision &amp; aims</SectionLabel>
             <SplitHeading id="mission-title" className="t-h2 mt-5 max-w-[14ch]">
               Making digital progress more accessible.
             </SplitHeading>
@@ -167,7 +168,7 @@ export default function AboutPage() {
               The principles behind the work.
             </SplitHeading>
           </div>
-          <dl className="about-standards-list lg:col-span-8">
+          <dl className="standard-cards lg:col-span-8">
             {principles.map((s) => (
               <div key={s.title}>
                 <dt>{s.title}</dt>

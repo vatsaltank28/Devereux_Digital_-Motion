@@ -1,23 +1,10 @@
 import { toolsForService, type Tool } from "@/data/tools";
 import { ServiceSection } from "./ServiceSection";
 
-/** Near-black brand marks (OpenAI, TikTok, ElevenLabs…) follow the text colour so they read in both themes. */
-function isDark(hex: string) {
-  const n = parseInt(hex.slice(1), 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 60;
-}
-
+/** Official full-colour mark. Its parent supplies the white tile. */
 export function ToolMark({ tool, size = 28 }: { tool: Tool; size?: number }) {
-  const color = isDark(tool.hex) ? "currentColor" : tool.hex;
-  if (tool.d) {
-    return (
-      <svg viewBox="0 0 24 24" width={size} height={size} fill={color} aria-hidden="true">
-        <path d={tool.d} />
-      </svg>
-    );
-  }
-  return <span aria-hidden="true" className="tool-glyph" style={{ color }}>{tool.text}</span>;
+  // eslint-disable-next-line @next/next/no-img-element -- tiny static brand marks, no optimisation needed
+  return <img src={tool.logo} alt="" width={size} height={size} loading="lazy" decoding="async" className="tool-img" />;
 }
 
 /** Software and platforms used for a service: official brand marks in a compact grid. */

@@ -15,9 +15,9 @@ export const site = {
   name: "Devereux Digitals",
   /** Confirm legal entity name + brand capitalisation with the client (PRD §18). */
   legalName: "Devereux Digitals" as string | null,
-  tagline: "A Digital Solutions Agency for Businesses, Brands & Creators.",
+  tagline: "A Digital Solutions Agency for Businesses, Brands, Creators & Digital Platforms.",
   description:
-    "Devereux Digitals delivers web design, digital marketing, AI automation, branding and video production for businesses, brands, entrepreneurs and creators.",
+    "Devereux Digitals helps businesses, brands, creators and startups build digital platforms, implement AI solutions and grow through strategic digital services.",
   /** Production domain for canonicals, sitemap, robots, social and structured data. Deliberately not host-derived. */
   url: "https://devereuxdigitals.com",
   locale: "en",
@@ -51,17 +51,20 @@ export interface NavItem {
   href: string;
 }
 
+/** Public name of the AI section, used in every menu, breadcrumb and footer. */
+export const AI_NAV_LABEL = "AI Solutions";
+
 /** Primary navigation (client reference: Home, Services, About Us, Contact, Work added per PRD §6). */
 export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
+  { label: AI_NAV_LABEL, href: "/services/ai-business-solutions" },
   { label: "Services", href: "/services" },
-  { label: "Business Solution with AI", href: "/services/ai-business-solutions" },
   { label: "Work", href: "/work" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "About Us", href: "/about" },
   { label: "Reviews", href: "/reviews" },
   { label: "Careers & Partners", href: "/careers" },
-  { label: "Talk With Us", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const legalNav: NavItem[] = [
@@ -70,7 +73,7 @@ export const legalNav: NavItem[] = [
 ];
 
 export const ctaLabels = {
-  startProject: "Talk With Us",
+  startProject: "Start a Project",
   discuss: "Let’s Discuss Your Project",
   talk: "Let’s Talk",
   explore: "Explore Our Services",

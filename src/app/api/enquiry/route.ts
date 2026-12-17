@@ -1,16 +1,31 @@
 import { NextResponse } from "next/server";
-import { enquirySchema, flattenErrors } from "@/lib/enquiry-schema";
-import { deliverEnquiry, rateLimited, turnstileEnabled, verifyTurnstile } from "@/lib/enquiry-server";
+import { attachmentError, enquirySchema, flattenErrors, MAX_ATTACHMENT_BYTES } from "@/lib/enquiry-schema";
+import { deliverEnquiry, rateLimited, turnstileEnabled, verifyTurnstile, type EnquiryAttachment } from "@/lib/enquiry-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const MAX_BODY_BYTES = 20_000;
+/** The attachment limit plus room for the text fields. */
+const MAX_BODY_BYTES = MAX_ATTACHMENT_BYTES + 100_000;
 /** Humans can't complete this form faster; bots usually POST instantly. */
 const MIN_FILL_MS = 2000;
 
 const json = (body: Record<string, unknown>, status: number) =>
   NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
+
+/** Turns the browser form (multipart) into the shape the schema validates. */
+function fromForm(form: FormData) {
+  const text = (k: string) => { const v = form.get(k); return typeof v === "string" ? v : ""; };
+  const keys = ["name", "email", "phone", "company", "website", "service", "aiNeeds", "serviceDetail", "pkg", "budget", "timeline", "contactPref", "referral", "message"];
+  return {
+    ...Object.fromEntries(keys.map((k) => [k, text(k)])),
+    addOns: text("addOns").split(", ").filter(Boolean),
+    consent: text("consent") === "on",
+    nickname: text("bot-field"),
+    startedAt: Number(text("startedAt")) || undefined,
+    turnstileToken: text("cf-turnstile-response") || undefined,
+  };
+}
 
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || undefined;
@@ -23,8 +38,16 @@ export async function POST(request: Request) {
   if (length > MAX_BODY_BYTES) return json({ ok: false, code: "too_large", message: "That message is too large." }, 413);
 
   let payload: unknown;
+  let file: File | undefined;
   try {
-    payload = await request.json();
+    if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
+      const form = await request.formData();
+      payload = fromForm(form);
+      const f = form.get("attachment");
+      if (f instanceof File && f.size > 0) file = f;
+    } else {
+      payload = await request.json();
+    }
   } catch {
     return json({ ok: false, code: "bad_request", message: "We couldn’t read that submission. Please try again." }, 400);
   }
@@ -50,7 +73,14 @@ export async function POST(request: Request) {
     }
   }
 
-  const result = await deliverEnquiry(data);
+  let attachment: EnquiryAttachment | undefined;
+  if (file) {
+    const problem = attachmentError(file);
+    if (problem) return json({ ok: false, code: "attachment", message: problem }, 422);
+    attachment = { filename: file.name.replace(/[^\w.\- ]+/g, "_").slice(-120), content: Buffer.from(await file.arrayBuffer()).toString("base64") };
+  }
+
+  const result = await deliverEnquiry(data, attachment);
 
   if (result.kind === "delivered") return json({ ok: true, delivered: true }, 200);
 

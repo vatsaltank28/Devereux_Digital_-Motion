@@ -1163,10 +1163,10 @@ html.js .stats-grid.is-in .stat-cell dd { opacity: 1; transform: none;
 @media (min-width: 1024px) { .tool-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 .tool-item { display: flex; flex-direction: column; align-items: center; gap: .55rem; text-align: center; min-width: 0; }
 .tool-tile { display: grid; place-items: center; width: 100%; max-width: 4.5rem; aspect-ratio: 1; border-radius: 1.1rem;
-  background: var(--color-surface-2); border: 1px solid var(--color-border-faint); color: var(--color-text);
+  background: #fff; border: 1px solid var(--color-border-faint);
   transition: transform .3s var(--ease-out), border-color .3s; }
 .tool-item:hover .tool-tile { transform: translateY(-2px); border-color: var(--color-border-strong); }
-.tool-glyph { font: 800 1.35rem/1 var(--font-display); letter-spacing: -.04em; }
+.tool-img { display: block; object-fit: contain; }
 .tool-name { font-size: .72rem; line-height: 1.25; font-weight: 600; color: var(--color-text); }
 @media (min-width: 640px) { .tool-name { font-size: .82rem; } }
 
@@ -1175,17 +1175,28 @@ html.js .stats-grid.is-in .stat-cell dd { opacity: 1; transform: none;
 .client-marquee > .client-row { align-self: flex-start; }
 .client-heading { text-align: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .72rem;
   letter-spacing: .28em; text-transform: uppercase; color: var(--color-text-muted); font-weight: 500; }
-.client-row { display: flex; width: max-content; animation: client-scroll 90s linear infinite; will-change: transform; }
+.client-row { display: flex; width: max-content; animation: client-scroll 32s linear infinite; will-change: transform; }
 .client-marquee { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.client-row.is-reverse { animation-direction: reverse; animation-duration: 100s; }
+.client-row:hover, .client-row:focus-within { animation-play-state: paused; }
 .client-track { display: flex; gap: 1rem; padding-right: 1rem; flex-shrink: 0; }
 .client-logo { display: flex; align-items: center; justify-content: center; box-sizing: border-box; flex-shrink: 0; width: 8.5rem; height: 4rem; padding: .35rem .6rem; border-radius: .75rem;
   background: #fff; border: 1px solid var(--color-border-faint); }
 .client-logo { overflow: hidden; }
+.client-logo a { display: block; width: 100%; height: 100%; }
+.client-logo:has(a:focus-visible) { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
 .client-logo img { display: block; width: 100%; height: 100%; min-height: 0; max-width: none; object-fit: contain; }
-@media (min-width: 768px) { .client-track { gap: 1.75rem; padding-right: 1.75rem; } .client-logo { width: 10.5rem; height: 4.75rem; } }
-@keyframes client-scroll { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .client-marquee { -webkit-mask-image: none; mask-image: none; }
+  .client-marquee > .client-row { align-self: stretch; width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: var(--gutter); animation: none; will-change: auto; }
+  .client-track { flex: 1 1 100%; min-width: 0; padding-right: 0; gap: clamp(.6rem, 1.4vw, 1.25rem); }
+  .client-track + .client-track { display: none; }
+  .client-logo { flex: 1 1 0; width: auto; min-width: 0; height: clamp(3.75rem, 5.6vw, 4.75rem); }
+}
+@keyframes client-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+/* Each copy fills the screen, so the loop never shows a gap or the same logo twice in full. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) { .client-track { min-width: 100vw; box-sizing: border-box; } .client-logo { flex: 1 0 8.5rem; height: clamp(3.75rem, 5.6vw, 4.75rem); } }
 @media (prefers-reduced-motion: reduce) { .client-row { animation: none; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 767px) { .client-marquee > .client-row { width: 100%; overflow-x: auto; } .client-track + .client-track { display: none; } }
 
 /* Coming soon loading bar */
 .soon-bar { position: relative; width: min(18rem, 80%); height: 4px; border-radius: 999px; background: var(--color-line-strong, rgba(255,255,255,.12)); overflow: hidden; }

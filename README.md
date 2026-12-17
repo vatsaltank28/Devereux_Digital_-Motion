@@ -105,6 +105,8 @@ A frame-rate monitor drops DPR first, then hands over to the SVG; WebGL context 
 
 ## Enquiry form — integration
 
+The form first posts to Netlify Forms (`public/__forms.html`). On hosts without Netlify Forms (for example Vercel) that request is rejected and the same data goes to `POST /api/enquiry`, so **Vercel needs one of the providers below or enquiries cannot be delivered**. One attachment up to 4 MB is supported on both routes.
+
 `POST /api/enquiry` validates with the same Zod schema as the browser (client validation is never trusted alone), applies a honeypot, a minimum-fill-time check and a per-IP rate limit, optionally verifies Cloudflare Turnstile, then delivers via **one** configured provider:
 
 | Option | Variables |

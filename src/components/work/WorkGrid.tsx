@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
-import { activeCategories, demoProjects, realProjects, type PortfolioCategory } from "@/data/portfolio";
+import { activeCategories, demoProjects, realProjects, spotlightProjects, type PortfolioCategory } from "@/data/portfolio";
 
 // Client marketing campaigns sit in "Marketing & Advertising" (listed first there) and at the end of All.
 const portfolio = [...realProjects, ...demoProjects];
@@ -33,10 +33,22 @@ export function WorkGridView({ filter, onSelect }: { filter: Filter; onSelect?: 
       <p className="sr-only" aria-live="polite">
         {`Showing ${list.length} ${list.length === 1 ? "project" : "projects"}`}
       </p>
+      {filter === "all" && (
+        <section aria-labelledby="spotlight-title" className="mt-8">
+          <h2 id="spotlight-title" className="t-h3">Featured projects</h2>
+          <p className="mt-2 text-muted">One strong example from each area of our work.</p>
+          <ul className="work-spotlight mt-6">
+            {spotlightProjects.map((p, i) => (
+              <li key={p.slug} className="flex"><ProjectCard project={p} className="w-full" priority={i < 2} /></li>
+            ))}
+          </ul>
+          <h2 className="t-h3 mt-14">All projects</h2>
+        </section>
+      )}
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {list.map((p, i) => (
           <li key={p.slug} className="work-grid-item flex" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
-            <ProjectCard project={p} className="w-full" priority={i < 3} headingLevel={2} />
+            <ProjectCard project={p} className="w-full" priority={filter !== "all" && i < 3} headingLevel={filter === "all" ? 3 : 2} />
           </li>
         ))}
       </ul>

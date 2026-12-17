@@ -1,4 +1,4 @@
-import type { TitledText } from "./types";
+import type { ProcessStep, TitledText } from "./types";
 
 /**
  * Homepage copy. Everything here is editable placeholder-grade copy based on the PRD/brief.
@@ -48,9 +48,9 @@ export const whyDevereux = {
     { title: "Integrated expertise", description: "Design, development, marketing and business technology under one agency, so you get connected capabilities without coordinating several unrelated providers." },
     { title: "Strategy before execution", description: "Every engagement starts with your goals, requirements and desired outcomes. We understand the objective before deciding on the solution." },
     { title: "Technology with purpose", description: "Modern technology and practical automation that solve real business problems. Technology should create value, not unnecessary complexity." },
-    { title: "Built around your business", description: "Each project is shaped by its requirements, audience, objectives and scope. No one-size-fits-all solutions." },
-    { title: "Clear communication", description: "Defined milestones, transparent updates, structured feedback and clear expectations throughout the engagement." },
-    { title: "Beyond delivery", description: "The relationship doesn’t have to end at launch. We can provide agreed support, maintenance, optimization and ongoing growth services." },
+    { title: "Built Around Your Goals", description: "Each project is shaped by your goals, audience, requirements and scope, whether you run a business, a brand, a creator channel or a digital platform. No one-size-fits-all solutions." },
+    { title: "Clear communication", description: "You know what is happening and what comes next. We agree milestones up front, share progress at each one, collect feedback in defined review rounds and explain decisions in plain language." },
+    { title: "Beyond delivery", description: "Launch is a handover, not a goodbye. You receive the access and documentation you need, and we can continue with agreed support, maintenance, optimization and growth services for as long as they are useful." },
   ] satisfies TitledText[],
 } as const;
 
@@ -59,17 +59,17 @@ export const howWeWork = {
   intro:
     "Every service follows the same backbone, adapted to the job. Details change; the discipline doesn’t.",
   steps: [
-    { title: "Discover", description: "We understand your goals, challenges and requirements." },
-    { title: "Strategize", description: "We develop the direction and your project roadmap." },
-    { title: "Create", description: "We design and develop the solution to the agreed scope." },
-    { title: "Refine", description: "We review, test and improve the deliverables with you." },
-    { title: "Launch & Grow", description: "We launch the solution and provide any agreed ongoing support." },
-  ] satisfies TitledText[],
+    { title: "Discover", description: "We understand your goals, challenges and requirements.", receive: "Requirements and project brief" },
+    { title: "Strategize", description: "We develop the direction and your project roadmap.", receive: "Recommended solution and roadmap" },
+    { title: "Create", description: "We design and develop the solution to the agreed scope.", receive: "Design, development or implementation" },
+    { title: "Refine", description: "We review, test and improve the deliverables with you.", receive: "Testing, revisions and approval" },
+    { title: "Launch & Grow", description: "We launch the solution and provide any agreed ongoing support.", receive: "Final delivery, handover and optional support" },
+  ] satisfies ProcessStep[],
 } as const;
 
 export const finalCta = {
-  headline: "Let’s turn your next idea into something valuable.",
+  headline: "Your Next Big Idea Starts Here.",
   description:
-    "Whether you’re building something new, improving an existing system or looking to grow your business, let’s discuss what you need.",
+    "From building digital platforms and powerful brands to implementing intelligent automation and driving growth, we’re ready to help bring your next project to life.",
 } as const;
 

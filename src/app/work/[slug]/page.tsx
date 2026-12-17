@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     return (
       <>
         <MarketingCaseStudyView p={p} cs={p.demo} prev={prev} next={next} />
-        <FinalCTA heading={p.demo.cta.title} description={p.demo.cta.body} service={p.demo.service} primaryLabel="Start a project" location={`demo-cta:${p.slug}`} />
+        <FinalCTA heading={p.demo.cta.title} description={p.demo.cta.body} service={p.demo.service} primaryLabel="Start a Project" location={`demo-cta:${p.slug}`} />
       </>
     );
   }

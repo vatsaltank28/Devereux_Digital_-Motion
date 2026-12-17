@@ -128,7 +128,7 @@ export default function PrivacyPage() {
                 ]}
               />
               <p>
-                When you submit our project enquiry form, your details are securely transmitted to and stored by Netlify, our website hosting and form processing provider, so that we can review and respond to your enquiry. The form includes spam protection, and we use the details you submit to respond to your enquiry and for the related purposes described in this policy.
+                When you submit our project enquiry form, your details and any file you attach are securely transmitted to and stored by our website hosting, form processing and email delivery providers, including Netlify, so that we can review and respond to your enquiry. The form includes spam protection, and we use the details you submit to respond to your enquiry and for the related purposes described in this policy.
               </p>
               <p>We may also receive information through third party platforms used to communicate with clients or deliver our services.</p>
             </Section>

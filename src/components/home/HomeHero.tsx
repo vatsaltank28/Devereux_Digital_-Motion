@@ -19,21 +19,21 @@ export function HomeHero() {
             <span aria-hidden="true" className="home-eyebrow-sep" />
             <span>Digital Solutions Agency</span>
           </p>
-          <h1 id="hero-title" className="mt-6 max-w-[17ch] font-display text-[clamp(2.35rem,1.35rem+3.4vw,4.5rem)] font-semibold leading-[1] tracking-[-0.04em]">
-            Your next big move deserves more than an <span className="home-accent-text">ordinary digital agency.</span>
+          <h1 id="hero-title" className="mt-6 font-display text-[clamp(2.1rem,1.35rem+2.7vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
+            <span className="block">Building Digital Experiences.</span> <span className="block">Automating Business Operations.</span> <span className="home-accent-text block">Driving Growth.</span>
           </h1>
           <p className="t-lead mt-6 max-w-[35rem]">
-            We build powerful digital experiences, launch growth campaigns and create solutions that move businesses, brands and communities forward.
+            Devereux Digitals helps businesses, brands, creators and startups build powerful digital platforms, implement intelligent AI solutions and accelerate growth through strategic digital services.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/contact" className="btn btn-primary">
-              <span>Talk With Us</span>
+              <span>Start a Project</span>
               <ArrowRight />
             </Link>
             <Link href="/work" className="btn btn-secondary">
-              Explore our work
+              Explore Our Work
             </Link>
-            <BookAuditLink className="btn btn-secondary" location="hero">Book a Free Audit</BookAuditLink>
+            <BookAuditLink className="link-arrow inline-flex min-h-11 items-center justify-center sm:ml-2" location="hero">Book a Free Audit</BookAuditLink>
           </div>
         </div>
 
@@ -48,7 +48,7 @@ export function HomeHero() {
             <ul key={dup} className="home-ticker-row" aria-hidden={dup === 1 || undefined}>
               {services.items.map((s) => (
                 <li key={s.title}>
-                  {dup === 0 ? <Link href={s.href}>{s.title}</Link> : <span>{s.title}</span>}
+                  <Link href={s.href} tabIndex={dup === 1 ? -1 : undefined}>{s.title}</Link>
                   <span aria-hidden="true" className="home-ticker-sep">✦</span>
                 </li>
               ))}

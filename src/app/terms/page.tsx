@@ -51,7 +51,7 @@ export default function TermsPage() {
 
             <Section n={2} title="Our services">
               <p>
-                We provide web design and development, digital and sales marketing, paid advertising, ecommerce solutions, video and content, AI and business solutions, and branding and creative design for businesses, brands, creators, SMPs, servers and online communities. The exact scope, deliverables and timeline for each project are confirmed in writing before work begins.
+                We provide web design and development, digital and sales marketing, paid advertising, ecommerce solutions, video and content, AI and automation solutions, and branding and creative design for businesses, brands, creators, digital platforms and online communities. The exact scope, deliverables and timeline for each project are confirmed in writing before work begins.
               </p>
             </Section>
 

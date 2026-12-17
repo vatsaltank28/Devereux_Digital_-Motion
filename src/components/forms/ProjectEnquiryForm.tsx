@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { serviceOptions } from "@/lib/enquiry-schema";
+import { aiNeedOptions, ATTACHMENT_TYPES, attachmentError, serviceOptions } from "@/lib/enquiry-schema";
 import { site } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { Button } from "@/components/ui/Button";
@@ -10,11 +10,13 @@ import { AlertIcon, CheckIcon } from "@/components/ui/Icons";
 
 /**
  * Detailed project enquiry. On submit the form validates, then POSTs to Netlify Forms through the
- * static detection file public/__forms.html (keep its field names in sync with this form).
+ * static detection file public/__forms.html (keep its field names in sync with this form). Hosts without
+ * Netlify Forms reject that request, and the same data then goes to /api/enquiry (email or webhook).
  * If submission fails, the visitor's details stay in the form with a clear error and a direct email link.
  */
 
-const BUDGETS = ["$200–$499", "$500–$999", "$1,000–$2,499", "$2,500–$4,999", "$5,000+", "Not sure yet"];
+const BUDGETS = ["Under $200", "$200–$499", "$500–$999", "$1,000–$2,499", "$2,500–$4,999", "$5,000–$9,999", "$10,000+", "Not sure yet"];
+const AI_SERVICE = "ai-business-solutions";
 const TIMELINES = ["Immediately", "Within 2 weeks", "Within 1 month", "1–3 months", "Flexible"];
 const CONTACT_PREFS = ["Email", "Phone call", "WhatsApp"];
 const REFERRALS = ["Google Search", "Instagram", "Facebook", "TikTok", "LinkedIn", "Discord", "Referral", "Advertisement", "Other"];
@@ -32,6 +34,16 @@ const SERVICE_QUESTIONS: Record<string, { label: string; options?: string[]; pla
   "digital-marketing": { label: "Which channels do you currently use?", placeholder: "For example Instagram, Facebook, email or none yet" },
 };
 
+/** Solution page title → the matching AI option, so it is ticked when a visitor arrives from that page. */
+const AI_PAGE_NEEDS: [string, string][] = [
+  ["AI Voice Agents", "AI Voice Agents"],
+  ["AI Chat and WhatsApp Agents", "AI Chatbots"],
+  ["Workflow Automation", "Workflow Automation"],
+  ["AI Lead Generation", "AI Lead Generation"],
+  ["CRM and Pipeline Setup", "CRM Automation"],
+  ["Custom AI Tools and Portals", "Custom AI Development"],
+];
+
 interface Values {
   name: string;
   email: string;
@@ -48,6 +60,7 @@ interface Values {
   pkg: string;
   addOns: string[];
   serviceDetail: string;
+  aiNeeds: string[];
 }
 type Errors = Partial<Record<keyof Values, string>>;
 const fieldOrder: Array<keyof Values> = ["name", "email", "phone", "service", "budget", "timeline", "message", "contactPref", "consent"];
@@ -118,13 +131,22 @@ export function ProjectEnquiryForm({
     pkg: selectedPackage ?? "",
     addOns: selectedAddOns,
     serviceDetail: "",
+    aiNeeds: aiNeedOptions.filter((o) => AI_PAGE_NEEDS.some(([title, need]) => need === o && selectedPackage?.startsWith(title))),
   });
+  const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const openedAt = useRef(0);
   const [status, setStatus] = useState<"idle" | "sending" | "delivered" | "error">("idle");
   const [serverError, setServerError] = useState("");
   const started = useRef(false);
   const [errors, setErrors] = useState<Errors>({});
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (status === "delivered") successRef.current?.focus();
@@ -160,23 +182,28 @@ export function ProjectEnquiryForm({
       track("contact_form_error", { fields: Object.keys(errs).join(",") });
       return;
     }
+    if (fileError) {
+      fileRef.current?.focus();
+      return;
+    }
     const formData = new FormData(e.currentTarget);
+    if (!file) formData.delete("attachment");
     setStatus("sending");
     setServerError("");
+    const done = (method: string) => {
+      track("contact_form_submit", { service: values.service, method });
+      setStatus("delivered");
+    };
     try {
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
-      });
-      if (res.ok) {
-        track("contact_form_submit", { service: values.service, method: "netlify" });
-        setStatus("delivered");
-        return;
-      }
+      const res = await fetch("/__forms.html", { method: "POST", body: formData });
+      if (res.ok) return done("netlify");
+      formData.set("startedAt", String(openedAt.current));
+      const api = await fetch("/api/enquiry", { method: "POST", body: formData });
+      const reply = (await api.json().catch(() => null)) as { delivered?: boolean; message?: string } | null;
+      if (api.ok && reply?.delivered) return done("api");
       track("contact_form_error", { fields: "submission" });
       setStatus("error");
-      setServerError("We couldn’t send your enquiry just now. Please try again shortly.");
+      setServerError(reply?.message ?? "We couldn’t send your enquiry just now. Please try again shortly.");
     } catch {
       setStatus("error");
       setServerError("We couldn’t reach our server. Check your connection and try again. Your details are still in the form.");
@@ -189,7 +216,7 @@ export function ProjectEnquiryForm({
   const toggleService = (slug: string) => {
     const nextServices = selectedServices.includes(slug) ? selectedServices.filter((s) => s !== slug) : [...selectedServices, slug];
     const service = nextServices.join(",");
-    setValues((v) => ({ ...v, service, serviceDetail: "" }));
+    setValues((v) => ({ ...v, service, serviceDetail: "", aiNeeds: nextServices.includes(AI_SERVICE) ? v.aiNeeds : [] }));
     if (errors.service) setErrors((cur) => ({ ...cur, service: service ? undefined : cur.service }));
   };
 
@@ -199,9 +226,9 @@ export function ProjectEnquiryForm({
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-[color-mix(in_srgb,var(--color-success)_18%,transparent)] text-success">
           <CheckIcon size={24} />
         </span>
-        <h2 className="t-h3 mt-6">Enquiry successfully submitted!</h2>
+        <h2 className="t-h3 mt-6">Your enquiry has been received.</h2>
         <p className="t-body mx-auto mt-3 max-w-[34rem]">
-          Thank you for considering Devereux Digitals. We’ve received your project details and our team will review your enquiry.
+          Thank you for considering Devereux Digitals. Our team will review your project and get back to you within one business day.
         </p>
         <h3 className="t-h4 mt-8">What happens next?</h3>
         <ol className="mx-auto mt-4 grid max-w-[26rem] list-decimal gap-2 pl-5 text-left text-muted">
@@ -353,6 +380,20 @@ export function ProjectEnquiryForm({
             </div>
             <FieldError id={id("service-error")} message={errors.service} />
           </div>
+          {selectedServices.includes(AI_SERVICE) && (
+            <div className="field" role="group" aria-labelledby={id("aiNeeds-label")}>
+              <p id={id("aiNeeds-label")} className="field-label">Which AI solutions interest you? {optional}</p>
+              <input type="hidden" name="aiNeeds" value={values.aiNeeds.join(", ")} />
+              <div className="chip-group mt-1">
+                {aiNeedOptions.map((o) => (
+                  <label key={o} className="chip">
+                    <input type="checkbox" checked={values.aiNeeds.includes(o)} onChange={() => setValues((v) => ({ ...v, aiNeeds: v.aiNeeds.includes(o) ? v.aiNeeds.filter((x) => x !== o) : [...v.aiNeeds, o] }))} />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
           {question &&
             (question.options ? (
               <div className="field" role="radiogroup" aria-labelledby={id("serviceDetail-label")}>
@@ -401,6 +442,31 @@ export function ProjectEnquiryForm({
               A little detail helps us understand exactly what you need.
             </p>
             <FieldError id={id("message-error")} message={errors.message} />
+          </div>
+          <div className="field">
+            <label htmlFor={id("attachment")} className="field-label">Attach a file {optional}</label>
+            <p id={id("attachment-help")} className="t-caption mb-2">A brief, document or image, up to 4 MB.</p>
+            <input
+              ref={fileRef}
+              id={id("attachment")}
+              name="attachment"
+              type="file"
+              accept={ATTACHMENT_TYPES.join(",")}
+              aria-invalid={Boolean(fileError)}
+              aria-describedby={[id("attachment-help"), fileError && id("attachment-error")].filter(Boolean).join(" ")}
+              onChange={(e) => {
+                const f = e.target.files?.[0] ?? null;
+                setFile(f);
+                setFileError(f ? attachmentError(f) ?? "" : "");
+              }}
+              className="field-input field-file"
+            />
+            {file && (
+              <button type="button" className="mt-2 min-h-11 text-sm text-muted underline underline-offset-4" onClick={() => { if (fileRef.current) fileRef.current.value = ""; setFile(null); setFileError(""); }}>
+                Remove file
+              </button>
+            )}
+            <FieldError id={id("attachment-error")} message={fileError} />
           </div>
         </div>
       </Step>

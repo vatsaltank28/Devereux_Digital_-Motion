@@ -63,7 +63,12 @@ const demo = (slug: keyof typeof marketingCaseStudies, title: string, alt: strin
   summary: marketingCaseStudies[slug].headline,
   media: [{ type: "image", src: `/work/campaigns/${slug === "aurelle" ? "aurelle-beauty-flatlay" : slug}.jpg`, alt, width: 1200, height: 750 }],
   demo: marketingCaseStudies[slug],
+  ...(slug === "nexora" ? { featured: true } : {}),
 });
+
+/** What Devereux did on a project: the confirmed service fact when there is one, otherwise the category. */
+export const projectService = (p: PortfolioProject) =>
+  p.demo?.categoryName ?? p.caseStudy?.facts.find((f) => f.label === "Service")?.value ?? categoryLabel(p.category);
 
 const img = (service: string, n: number, alt?: string): PortfolioMedia => {
   const m = serviceWork[service]?.[n - 1];
@@ -317,6 +322,10 @@ export const coverImage = (m: PortfolioMedia | undefined): MediaImage => {
 
 export const getProject = (slug: string) => portfolio.find((p) => p.slug === slug);
 export const featuredProjects = portfolio.filter((p) => p.featured);
+/** One strong project per category, shown at the top of the Work page. */
+export const spotlightProjects = ["reloop", "apparelnbags", "seamless-ai", "law-firm-brand-identity", "nexora"]
+  .map((slug) => getProject(slug))
+  .filter((p): p is PortfolioProject => Boolean(p));
 export const categoryLabel = (id: PortfolioCategory) => portfolioCategories.find((c) => c.id === id)?.label ?? id;
 /** Only categories that actually contain work are offered as filters (master prompt §4). */
 export const activeCategories = portfolioCategories.filter((c) => portfolio.some((p) => p.category === c.id));

@@ -18,7 +18,10 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stars, ReviewWall } from "@/components/services/ReviewWall";
 import { getReviews } from "@/data/reviews";
-import { ToolLogos } from "@/components/services/ToolLogos";
+import { ToolMark } from "@/components/services/ToolLogos";
+import { toolsForService } from "@/data/tools";
+import { getSolution, solutionHref } from "@/data/aiSolutions";
+import { AiPricingGuide } from "./AiPricingGuide";
 import { ServicePricing } from "@/components/services/ServicePricing";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
 import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
@@ -30,6 +33,15 @@ import "@/styles/ai-automation.css";
 import "@/styles/solutions.css";
 
 const SLUG = "ai-business-solutions";
+
+const TOOL_NOTES: Record<string, string> = {
+  OpenAI: "Language models that understand and write replies",
+  Claude: "Language models for long documents and careful answers",
+  Gemini: "Language models that fit Google based teams",
+  Make: "Visual workflows between your apps",
+  n8n: "Flexible workflows with more control over data",
+  Zapier: "Quick connections between thousands of apps",
+};
 
 function SectionHead({ id, label, title, text, center }: { id: string; label: string; title: string; text?: string; center?: boolean }) {
   return (
@@ -90,7 +102,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
 
       <section aria-labelledby="ai-solutions-title" className="ai-section border-t border-line">
         <div className="wrap-wide">
-          <SectionHead id="ai-solutions-title" label="Business Solution with AI" title="Pick what you want to fix first." />
+          <SectionHead id="ai-solutions-title" label="AI Solutions" title="Pick what you want to fix first." />
           <SolutionCards />
         </div>
       </section>
@@ -113,6 +125,9 @@ export function AiAutomationPage({ service }: { service: Service }) {
                     <ul className="ai-ticks mt-5">
                       {p.capabilities.slice(0, 4).map((c) => <li key={c}>{c}</li>)}
                     </ul>
+                    <div className="ai-pillar-links">
+                      {p.solutions.map((slug) => <Link key={slug} href={solutionHref(slug)}>{getSolution(slug)!.title}<ArrowRight size={16} className="shrink-0" /></Link>)}
+                    </div>
                     <details className="ai-more mt-auto">
                       <summary>
                         <span className="ai-more-open">Explore all {p.capabilities.length} capabilities</span>
@@ -140,21 +155,30 @@ export function AiAutomationPage({ service }: { service: Service }) {
         <div className="wrap-wide">
           <SectionHead
             id="ai-cap-title"
-            label="Capabilities"
-            title="What we can automate"
-            text="From customer interactions to internal operations, we build automation around the tasks that take up valuable time in your business."
+            label="Where it helps"
+            title="What changes for your team"
+            text="The difference people notice day to day, whichever systems sit behind it."
           />
           <ul className="ai-caps mt-10">
             {aiCapabilities.map((c) => (
               <li key={c.title} className="ai-cap">
                 <span className="ai-icon"><AiGlyph name={c.icon} /></span>
                 <h3 className="mt-4 font-display text-[1.05rem] font-semibold">{c.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.points.join(" · ")}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{c.text}</p>
               </li>
             ))}
           </ul>
           <div className="mt-12">
-            <ToolLogos slug={SLUG} />
+            <h3 className="t-h4">Platforms we work with</h3>
+            <div className="mt-5"><ul className="tech-grid">
+              {toolsForService(SLUG).map((t) => (
+                <li key={t.name} className="tech-tile">
+                  <span className="tech-mark"><ToolMark tool={t} size={22} /></span>
+                  <span className="min-w-0"><span className="block font-display font-semibold">{t.name}</span><span className="block text-sm text-muted">{TOOL_NOTES[t.name]}</span></span>
+                </li>
+              ))}
+            </ul></div>
+            <p className="mt-5 text-xs text-subtle">Product names and logos belong to their owners and do not imply a partnership or endorsement.</p>
           </div>
         </div>
       </section>
@@ -296,6 +320,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
       <ReviewWall reviews={getReviews(SLUG)} serviceTitle={service.shortTitle} />
 
       {/* Pricing (kept from the previous page) */}
+      <AiPricingGuide />
       {price && <ServicePricing pricing={price} slug={SLUG} serviceTitle={service.shortTitle} />}
 
       {/* 9. FAQ */}

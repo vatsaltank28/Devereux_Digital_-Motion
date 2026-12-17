@@ -2,6 +2,7 @@ import { finalCta } from "@/data/home";
 import { site, ctaLabels } from "@/lib/site";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
+import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import { LinkButton } from "@/components/ui/Button";
 import Magnet from "@/components/reactbits/Magnet";
 import { SignalLines } from "@/components/visuals/SignalLines";
@@ -44,17 +45,20 @@ export function FinalCTA({
               {primaryLabel}
             </LinkButton>
           </Magnet>
-          {secondary && (
+          {secondary ? (
             <LinkButton href={secondary.href} variant="secondary" location={`${location}-secondary`} className="max-sm:w-full">
               {secondary.label}
             </LinkButton>
-          )}
-          {site.contact.email && (
-            <a className="link-quiet text-[1.0625rem]" href={`mailto:${site.contact.email}`}>
-              or write to {site.contact.email}
-            </a>
+          ) : (
+            <BookAuditLink className="btn btn-secondary max-sm:w-full" location={`${location}-audit`}>{ctaLabels.audit}</BookAuditLink>
           )}
         </Reveal>
+        {site.contact.email && (
+          <p className="mt-6 text-[1.0625rem] text-muted">
+            Have a question? Email{" "}
+            <a className="link-quiet break-words text-ink" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+          </p>
+        )}
       </div>
     </section>
   );

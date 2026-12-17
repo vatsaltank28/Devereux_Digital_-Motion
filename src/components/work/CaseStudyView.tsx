@@ -174,7 +174,7 @@ export function CaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: 
                 if (!t) return null;
                 return (
                   <li key={k} className="cs-stack-item">
-                    <ToolMark tool={t} size={20} />
+                    <span className="cs-stack-mark"><ToolMark tool={t} size={18} /></span>
                     <span>{t.name}</span>
                   </li>
                 );

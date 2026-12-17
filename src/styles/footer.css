@@ -13,18 +13,12 @@
   overflow-wrap: anywhere;
 }
 
-/* Phone: compact two-column link lists; services span the full width */
+/* Phone: compact two-column link lists */
 .site-footer .sf-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem 1.25rem;
   min-width: 0;
-}
-.site-footer .sf-services { grid-column: 1 / -1; }
-.site-footer .sf-groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
 }
 .site-footer .sf-col { min-width: 0; }
 
@@ -48,13 +42,6 @@
 }
 .site-footer .sf-heading-link:hover,
 .site-footer .sf-heading-link:focus-visible { color: var(--color-accent-bright); }
-
-.site-footer .sf-subheading {
-  margin-bottom: 0.125rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--color-text-subtle);
-}
 
 .site-footer .sf-list { display: grid; }
 .site-footer .sf-link {
@@ -88,9 +75,9 @@
   min-height: 44px;
 }
 
-/* Tablet: three service groups side by side */
+/* Tablet: four link columns */
 @media (min-width: 640px) {
-  .site-footer .sf-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-footer .sf-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .site-footer .sf-bottom {
     flex-direction: row;
     align-items: center;
@@ -110,22 +97,18 @@
   .site-footer .sf-legal > li { min-height: 0; }
   .site-footer .sf-email { min-height: 0; margin-top: 1rem; }
   .site-footer .sf-heading { margin-bottom: 1.125rem; }
-  .site-footer .sf-subheading { margin-bottom: 0.5rem; }
   .site-footer .sf-bottom { margin-top: 4rem; padding-top: 1.5rem; }
 }
 
-/* Desktop: brand | services (3 groups) | work | company */
+/* Desktop: brand | AI solutions | services | explore | get in touch */
 @media (min-width: 1024px) {
   .site-footer .sf-top {
     grid-template-columns: minmax(0, 4fr) minmax(0, 11fr);
     gap: 3.5rem;
   }
   .site-footer .sf-nav {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 2rem;
   }
-  .site-footer .sf-services { grid-column: auto; }
-  .site-footer .sf-groups { gap: 1.5rem; }
 }
 
 /* Big wordmark: faint ink tint in light theme (white is invisible there) */

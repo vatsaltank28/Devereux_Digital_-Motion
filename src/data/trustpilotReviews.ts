@@ -12,6 +12,8 @@ export interface TrustpilotReview {
   /** Date the review was published on Trustpilot (ISO). */
   date: string;
   stars: 5;
+  /** The service the review itself talks about. */
+  service: string;
   url: string;
 }
 
@@ -23,6 +25,7 @@ export const trustpilotReviews: TrustpilotReview[] = [
     country: "US",
     date: "2026-12-15",
     stars: 5,
+    service: "AI & Automation",
     url: "https://www.trustpilot.com/reviews/6b208b789214b7e61c3de5a1",
   },
   {
@@ -32,6 +35,7 @@ export const trustpilotReviews: TrustpilotReview[] = [
     country: "US",
     date: "2026-11-24",
     stars: 5,
+    service: "Web Design & Development",
     url: "https://www.trustpilot.com/reviews/6b05ba059ab07b2f31fd2a18",
   },
 ];

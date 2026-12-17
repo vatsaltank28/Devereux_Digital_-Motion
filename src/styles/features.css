@@ -66,7 +66,7 @@
 .cs-check { display: grid; flex: none; place-items: center; width: 1.35rem; height: 1.35rem; margin-top: .05rem; border-radius: .4rem; color: var(--color-accent-bright); background: color-mix(in srgb, var(--color-accent) 16%, transparent); }
 .cs-stack { display: flex; flex-wrap: wrap; gap: .5rem; }
 .cs-stack-item { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .45rem .9rem .45rem .7rem; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); font-size: .86rem; font-weight: 600; }
-.cs-stack-item .tool-glyph { font-size: .8rem; }
+.cs-stack-mark { display: grid; flex: none; place-items: center; width: 1.65rem; height: 1.65rem; border-radius: .45rem; background: #fff; }
 .cs-result { display: grid; gap: 1.75rem; padding: 1.5rem 1.25rem; border: 1px solid color-mix(in srgb, var(--color-accent) 35%, var(--color-border)); border-radius: var(--radius-card);
   background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)), var(--color-surface) 60%); }
 @media (min-width: 1024px) { .cs-result { grid-template-columns: repeat(12, minmax(0, 1fr)); padding: 2.5rem; } }
@@ -506,7 +506,17 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .tech-tile:hover { transform: translateY(-2px); } }
 
 .about-who dt { font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); }
-/* Official tool marks, drawn in the current theme colour via CSS mask so they suit light and dark mode */
-.tech-logo { display: block; width: 1.35rem; height: 1.35rem; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+/* Official full-colour tool marks on a white tile, so black and coloured logos read in both themes */
 .tech-img { display: block; width: 1.4rem; height: 1.4rem; object-fit: contain; }
-.tech-mark:has(.tech-img), .tech-mark:has(.tech-logo) { color: var(--color-text); }
+.tech-mark:has(.tech-img), .tech-mark:has(.tool-img) { background: #fff; }
+
+/* About: the five standards as cards */
+.standard-cards { display: grid; gap: .9rem; }
+.standard-cards > div { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-bg); }
+.standard-cards dt { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; }
+.standard-cards dd { margin: .5rem 0 0; line-height: 1.6; color: var(--color-text-muted); }
+@media (min-width: 640px) { .standard-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); } .standard-cards > div { grid-column: span 2; } .standard-cards > div:nth-child(-n+2) { grid-column: span 3; } }
+
+/* Enquiry form: file upload */
+.field-file { height: auto; padding: .6rem; cursor: pointer; }
+.field-file::file-selector-button { margin-right: 1rem; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--color-border-strong); border-radius: 999px; background: var(--color-surface-2); color: var(--color-text); font: inherit; font-weight: 600; cursor: pointer; }

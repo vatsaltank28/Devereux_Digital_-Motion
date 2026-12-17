@@ -125,9 +125,9 @@ const topics: Topic[] = [
         { label: "Work", href: "/work" },
         { label: "Insights & Guides", href: "/insights" },
         { label: "About Us", href: "/about" },
-        { label: "Business Solution with AI", href: "/services/ai-business-solutions" },
+        { label: "AI Solutions", href: "/services/ai-business-solutions" },
         { label: "Careers & Partners", href: "/careers" },
-        { label: "Talk With Us", href: "/contact" },
+        { label: "Contact", href: "/contact" },
       ],
     },
   },
@@ -172,7 +172,7 @@ const topics: Topic[] = [
   {
     id: "about",
     terms: ["about us", "about you", "about devereux", "about company", "about page", "founder", "ceo", "owner", "team", "company", "agency", "who is behind"],
-    answer: { text: ["Devereux Digitals is a digital solutions agency for businesses, brands and creators. Our About page introduces the founder and the standards we work to."], links: [{ label: "About us", href: "/about" }, link.work] },
+    answer: { text: ["Devereux Digitals is a digital solutions agency for businesses, brands, creators and digital platforms. Our About page introduces the founder and the standards we work to."], links: [{ label: "About us", href: "/about" }, link.work] },
   },
   {
     id: "careers",
@@ -344,7 +344,7 @@ const topics: Topic[] = [
     id: "confirmation-help",
     terms: ["did you receive", "received my", "confirmation", "no confirmation", "enquiry received", "did it send", "did my form send"],
     answer: {
-      text: ["When an enquiry is sent, the form is replaced by the message “Enquiry successfully submitted!”. If you saw it, we have your details and will reply within one business day. If not, please send it again or message us directly."],
+      text: ["When an enquiry is sent, the form is replaced by the message “Your enquiry has been received.”. If you saw it, we have your details and will reply within one business day. If not, please send it again or message us directly."],
       links: [link.contact, ...direct.slice(0, 2)],
     },
   },
@@ -415,7 +415,7 @@ const topics: Topic[] = [
 ];
 
 // Left out: entries this file answers more fully, and general-3, which says there is no price list.
-const REPLACED = new Set(["home-1", "home-4", "general-1", "general-3"]);
+const REPLACED = new Set(["home-1", "home-4", "home-13", "home-14", "general-1", "general-3"]);
 
 export const knowledge: Knowledge = {
   topics,

@@ -63,7 +63,7 @@ export function ServiceExplorer({ services }: { services: ExplorerService[] }) {
           <div className="sx-cols">
             <div>
               <h4 className="sx-k">Key deliverables</h4>
-              <ul className="mt-3 space-y-2">
+              <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
                 {s.deliverables.map((d) => <li key={d} className="cs-ring-item">{d}</li>)}
               </ul>
             </div>
@@ -86,7 +86,7 @@ export function ServiceExplorer({ services }: { services: ExplorerService[] }) {
           </div>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href={`/contact?service=${s.slug}`} className="btn btn-primary">Start this project</Link>
-            <Link href={`/services/${s.slug}`} className="link-arrow inline-flex min-h-11 items-center">Explore {s.title}</Link>
+            <Link href={`/services/${s.slug}`} className="link-arrow inline-flex min-h-11 items-center">{s.slug === "ai-business-solutions" ? "Explore AI Solutions" : `Explore ${s.title}`}</Link>
           </div>
         </div>
       ))}

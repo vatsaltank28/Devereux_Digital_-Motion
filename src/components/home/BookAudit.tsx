@@ -4,12 +4,17 @@ import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 
 const points = [
-  { t: "10 minutes, completely free", d: "A focused call on your website, marketing and growth gaps." },
+  { t: "Completely free", d: "A focused 10-minute conversation about your project." },
   { t: "Flexible scheduling", d: "Pick any slot that suits you, across time zones." },
   { t: "No obligation", d: "Honest advice you can act on, whether or not we work together." },
 ];
 
-/** Homepage free audit block, between Services and the work / case studies. */
+const paths = [
+  { id: "general", t: "General Digital Project", d: "Websites, stores, marketing, video or branding." },
+  { id: "ai", t: "AI & Automation", d: "Agents, workflows, lead generation or CRM." },
+];
+
+/** Homepage free discovery session block, after pricing. Both paths use the same booking page. */
 export function BookAudit() {
   return (
     <section id="free-audit" aria-labelledby="audit-title" className="section scroll-mt-[var(--header-h)] border-t border-line">
@@ -19,16 +24,21 @@ export function BookAudit() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <SectionLabel>Free audit</SectionLabel>
-              <h2 id="audit-title" className="t-h2 mt-6 max-w-[20ch]">Not sure what your business needs to grow?</h2>
+              <h2 id="audit-title" className="t-h2 mt-6 max-w-[20ch]">Not Sure Where to Start? Let’s Find the Right Solution.</h2>
               <p className="t-lead mt-6 max-w-[34rem]">
-                Book a free 10-minute consultation. We will look at where you are today, spot the quickest wins and tell you
-                exactly what we would do first.
+                Book a complimentary 10-minute discovery session. We’ll discuss your project, identify opportunities and help you understand the best next steps.
               </p>
-              <div className="mt-8">
-                <BookAuditLink className="btn btn-primary max-sm:w-full" location="home-audit">
-                  <span>Book a Free Audit</span>
-                  <ArrowRight />
-                </BookAuditLink>
+              <p className="mt-8 text-sm font-semibold text-subtle">Choose a consultation</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                {paths.map((p) => (
+                  <BookAuditLink key={p.id} className="audit-path" location={`home-audit-${p.id}`}>
+                    <span className="min-w-0">
+                      <span className="block font-display font-semibold">{p.t}</span>
+                      <span className="mt-1 block text-sm text-muted">{p.d}</span>
+                    </span>
+                    <ArrowRight className="shrink-0" />
+                  </BookAuditLink>
+                ))}
               </div>
             </div>
             <Reveal className="lg:col-span-5">

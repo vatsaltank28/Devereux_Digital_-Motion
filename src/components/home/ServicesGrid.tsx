@@ -1,3 +1,4 @@
+import { included } from "@/data/included";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { publishedServices } from "@/data/services";
 import { projectsForService } from "@/data/portfolio";
@@ -11,7 +12,7 @@ const items = [...publishedServices]
   title: s.title,
   description: s.shortDescription,
   bestFor: s.bestFor,
-  deliverables: s.deliverables.slice(0, 4).map((d) => d.title),
+  deliverables: (included[s.slug] ?? []).slice(0, 8),
   examples: projectsForService(s.slug).slice(0, 2).map((p) => ({ slug: p.slug, title: p.title })),
 }));
 
@@ -21,8 +22,8 @@ export function ServicesGrid() {
       <div className="wrap-wide">
         <div className="mb-7 max-w-[46rem] md:mb-10">
           <SectionLabel>Services</SectionLabel>
-          <h2 id="services-title" className="t-h2 mt-4">Everything your business needs to show up online.</h2>
-          <p className="t-body mt-4">Seven services that work on their own or together. Choose one to see what you get and who it’s for.</p>
+          <h2 id="services-title" className="t-h2 mt-4">Everything You Need to Build, Automate and Grow Digitally.</h2>
+          <p className="t-body mt-4">From digital experiences and creative execution to AI-powered systems and marketing, we bring together the expertise needed to turn ideas into effective digital solutions.</p>
         </div>
         <ServiceExplorer services={items} />
       </div>

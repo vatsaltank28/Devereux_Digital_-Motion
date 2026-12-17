@@ -2,6 +2,7 @@ import Link from "next/link";
 import { AI_HUB, aiSolutions, solutionHref, type AiSolution } from "@/data/aiSolutions";
 import { getReviews } from "@/data/reviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
+import { AI_NAV_LABEL } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -78,13 +79,21 @@ function Pricing({ s }: { s: AiSolution }) {
             </div>
           </div>
         )}
+        {s.planDetails && (
+          <div className="mt-12">
+            <h3 className="t-h4">How the plans work</h3>
+            <dl className="ai-terms mt-5">
+              {s.planDetails.map((x) => <div key={x.title}><dt>{x.title}</dt><dd>{x.text}</dd></div>)}
+            </dl>
+          </div>
+        )}
         <p className="price-note mt-6">Third party subscriptions, phone and messaging charges, API usage and hosting are billed separately where they apply.</p>
       </div>
     </section>
   );
 }
 
-/** One "Business Solution with AI" page. Section order follows the other service pages. */
+/** One AI Solutions page. Section order follows the other service pages. */
 export function SolutionPage({ solution: s }: { solution: AiSolution }) {
   const i = aiSolutions.indexOf(s);
   const prev = aiSolutions[(i + aiSolutions.length - 1) % aiSolutions.length]!;
@@ -94,7 +103,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
 
   return (
     <div className="ai-page">
-      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Business Solution with AI", path: AI_HUB }, { name: s.title, path }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: AI_NAV_LABEL, path: AI_HUB }, { name: s.title, path }])} />
       <JsonLd data={serviceJsonLd({ title: s.title, description: s.description, slug: s.slug, path })} />
 
       <header className="relative isolate overflow-hidden pb-14 pt-[calc(var(--header-h)+1.5rem)] sm:pb-20 sm:pt-[calc(var(--header-h)+3rem)]">
@@ -102,7 +111,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         <div className="wrap-wide grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="lg:col-span-6">
             <div className="mb-5 md:mb-8">
-              <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Business Solution with AI", href: AI_HUB }, { name: s.title }]} />
+              <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: AI_NAV_LABEL, href: AI_HUB }, { name: s.title }]} />
             </div>
             <SectionLabel>{s.title}</SectionLabel>
             <SplitHeading as="h1" trigger="load" delay={0.05} className="t-h1 mt-6 max-w-[14ch]">{s.headline}</SplitHeading>
@@ -142,12 +151,8 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
             {s.tools.map((t) => (
               <li key={t.name} className="tech-tile">
                 <span aria-hidden="true" className="tech-mark">
-                  {t.mono ? (
-                    <span className="tech-logo" style={{ WebkitMaskImage: `url(${t.logo})`, maskImage: `url(${t.logo})` }} />
-                  ) : (
-                    // eslint-disable-next-line @next/next/no-img-element -- tiny static brand marks, no optimisation needed
-                    <img src={t.logo} alt="" width={22} height={22} className="tech-img" loading="lazy" />
-                  )}
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny static brand marks, no optimisation needed */}
+                  <img src={t.logo} alt="" width={22} height={22} className="tech-img" loading="lazy" />
                 </span>
                 <span className="min-w-0"><span className="block font-display font-semibold">{t.name}</span><span className="block text-sm text-muted">{t.note}</span></span>
               </li>

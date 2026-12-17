@@ -2,7 +2,7 @@ import type { AiIcon } from "./aiAutomation";
 import type { Faq } from "./types";
 
 /**
- * "Business Solution with AI": the six solution pages at /business-solutions/[slug].
+ * AI Solutions: the six solution pages at /business-solutions/[slug].
  *
  * CLIENT TO CONFIRM: prices, minute allowances, typical timelines and the tool lists. Prices follow the
  * reference site the client supplied, reduced by 20% at the client’s request (rounded to the nearest 49 or 99).
@@ -13,7 +13,7 @@ import type { Faq } from "./types";
 export const AI_HUB = "/services/ai-business-solutions";
 export const solutionHref = (slug: string) => `/business-solutions/${slug}`;
 
-export interface SolutionTool { name: string; logo: string; mono?: boolean; note: string }
+export interface SolutionTool { name: string; logo: string; note: string }
 export interface SolutionPlan { name: string; price: number; bestFor: string; features: string[]; popular?: boolean }
 export type SolutionPricing =
   | { kind: "monthly"; setup: number; plans: SolutionPlan[] }
@@ -41,12 +41,14 @@ export interface AiSolution {
   process: (Point & { when: string })[];
   why: Point[];
   faqs: Faq[];
+  /** Plain language rules shown under the plans. */
+  planDetails?: { title: string; text: string }[];
 }
 
 const T = {
   vapi: { name: "Vapi", logo: "/tools/vapi.png", note: "Voice agent platform" },
   twilio: { name: "Twilio", logo: "/tools/twilio.svg", note: "Phone numbers & SMS" },
-  eleven: { name: "ElevenLabs", logo: "/tools/elevenlabs.svg", mono: true, note: "Natural voices" },
+  eleven: { name: "ElevenLabs", logo: "/tools/elevenlabs.svg", note: "Natural voices" },
   openai: { name: "OpenAI", logo: "/tools/openai.svg", note: "Language model" },
   claude: { name: "Claude", logo: "/tools/claude.svg", note: "Language model" },
   gcal: { name: "Google Calendar", logo: "/tools/googlecalendar.svg", note: "Bookings" },
@@ -71,10 +73,10 @@ const T = {
   meta: { name: "Meta Ads", logo: "/tools/meta.svg", note: "Lead ads" },
   stripe: { name: "Stripe", logo: "/tools/stripe.svg", note: "Payments" },
   react: { name: "React", logo: "/tools/react.svg", note: "Interfaces" },
-  next: { name: "Next.js", logo: "/tools/nextdotjs.svg", mono: true, note: "Web apps" },
+  next: { name: "Next.js", logo: "/tools/nextdotjs.svg", note: "Web apps" },
   supabase: { name: "Supabase", logo: "/tools/supabase.svg", note: "Database & logins" },
   postgres: { name: "PostgreSQL", logo: "/tools/postgresql.svg", note: "Data storage" },
-  vercel: { name: "Vercel", logo: "/tools/vercel.svg", mono: true, note: "Hosting" },
+  vercel: { name: "Vercel", logo: "/tools/vercel.svg", note: "Hosting" },
 } satisfies Record<string, SolutionTool>;
 
 /** Voice and chat share one set of agent plans (minutes cover calls and conversations). */
@@ -100,6 +102,29 @@ const agentPlans: SolutionPricing = {
 const faqs = (slug: SolutionSlug, list: [string, string][]): Faq[] =>
   list.map(([question, answer], i) => ({ id: `${slug}-${i + 1}`, serviceSlug: "ai-business-solutions", sortOrder: i + 1, question, answer }));
 
+/** Cancellation and carry over follow the Terms page. Points the client has not fixed are left to the proposal. */
+const agentTerms = (kind: "voice" | "chat"): { title: string; text: string }[] => [
+  kind === "voice"
+    ? { title: "How minutes are counted", text: "A minute is time your agent spends connected on a call, incoming or outgoing. How part minutes are rounded is stated in your proposal." }
+    : { title: "How minutes are counted", text: "Your monthly minutes cover the conversations your agent handles. How messages are converted into minutes is stated in your proposal." },
+  { title: "Going over your minutes", text: "We agree an overage rate in your proposal before launch. You can also move to a larger plan." },
+  { title: "Unused minutes", text: "They do not carry over to the next month unless we agree it in writing." },
+  { title: "Outbound campaigns", text: "Starter includes 1, Growth up to 3 and Professional up to 5 at once. You need permission to contact the people on your list, and local rules on calls and messages apply." },
+  kind === "voice"
+    ? { title: "What the $399 setup covers", text: "Reviewing your calls, writing the script for your approval, connecting your calendar and CRM, setting handoff rules, test calls and launch." }
+    : { title: "What the $399 setup covers", text: "Collecting your FAQs and policies, training the agent, connecting your channels, setting handoff rules, testing and launch." },
+  kind === "voice"
+    ? { title: "Phone number and carrier costs", text: "Phone numbers, call charges and SMS are billed by the phone provider and are not part of the plan price." }
+    : { title: "Messaging costs", text: "WhatsApp and SMS charges are billed by the messaging provider and are not part of the plan price." },
+  { title: "Renewal and cancellation", text: "Plans are billed in advance and renew each month. Cancel with at least 30 days’ written notice by email, unless your proposal says otherwise." },
+  ...(kind === "voice"
+    ? [
+        { title: "Bookings and handoff", text: "The agent books into the availability you share with it. Calls it can’t handle, or callers who ask for a person, follow the handoff rules you approve." },
+        { title: "Emergencies", text: "The agent is not an emergency service. We agree the wording for urgent calls with you, including directing callers to local emergency services." },
+      ]
+    : []),
+];
+
 export const aiSolutions: AiSolution[] = [
   {
     slug: "ai-voice-agents",
@@ -120,6 +145,7 @@ export const aiSolutions: AiSolution[] = [
     ],
     tools: [T.vapi, T.twilio, T.eleven, T.openai, T.gcal, T.hubspot, T.n8n, T.slack],
     pricing: agentPlans,
+    planDetails: agentTerms("voice"),
     process: [
       { icon: "search", title: "Listen", when: "Day 1", text: "We review the calls you get and the ones you miss." },
       { icon: "design", title: "Script", when: "Week 1", text: "You approve the answers, tone and handoff rules." },
@@ -158,6 +184,7 @@ export const aiSolutions: AiSolution[] = [
     ],
     tools: [T.whatsapp, T.instagram, T.messenger, T.openai, T.claude, T.n8n, T.hubspot, T.gcal],
     pricing: agentPlans,
+    planDetails: agentTerms("chat"),
     process: [
       { icon: "search", title: "Collect", when: "Day 1", text: "We gather your FAQs, prices and policies." },
       { icon: "design", title: "Train", when: "Week 1", text: "We set the tone, limits and handoff rules." },
@@ -348,6 +375,10 @@ export const aiSolutions: AiSolution[] = [
 ];
 
 export const getSolution = (slug: string) => aiSolutions.find((s) => s.slug === slug);
+
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+/** "From $149/month" or "From $1,199", read from the solution's own pricing. */
+export const solutionFrom = ({ pricing: p }: AiSolution) => (p.kind === "monthly" ? `From ${usd(p.plans[0]!.price)}/month` : `From ${usd(p.from)}`);
 
 /** The small subset the menus, footer and cards need. */
 export const solutionLinks = aiSolutions.map(({ slug, title, menu }) => ({ slug, title, desc: menu, href: solutionHref(slug) }));

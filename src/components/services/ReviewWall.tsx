@@ -84,10 +84,11 @@ export function ReviewWall({ reviews, serviceTitle }: { reviews: Review[]; servi
       <div className="wrap-wide">
         <div className="mb-7 grid gap-4 md:mb-12 md:gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <SectionLabel>Reviews</SectionLabel>
+            <SectionLabel>Direct client feedback</SectionLabel>
             <SplitHeading id="reviews-title" className="t-h2 mt-5 max-w-[18ch]">
               {`What our ${serviceTitle} clients say.`}
             </SplitHeading>
+            <p className="mt-4 max-w-[34rem] text-muted">Feedback clients sent to us directly. It is not published or verified by Trustpilot.</p>
           </div>
           <div className="flex items-center gap-4 lg:col-span-5 lg:justify-end">
             <span className="font-display text-4xl font-semibold tracking-tight md:text-5xl">5.0</span>

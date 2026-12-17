@@ -1,14 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
+import { serviceWork } from "@/data/media";
+
+const crm = serviceWork["ai-business-solutions"]!.find((m) => m.src.endsWith("04.jpg"))!;
 
 /**
- * Hero visual: a stack of live client websites in browser frames, each opening its case study,
- * with result chips around it. Server rendered; motion is CSS only and off for reduced motion.
+ * Hero visual: a client website, a client dashboard and a sample AI workflow in browser frames. Each opens the
+ * related page, and each result chip opens the client message it comes from. Server rendered; motion is CSS only and off for reduced motion.
  */
 const CARDS = [
-  { slug: "apparelnbags", name: "ApparelnBags", label: "Ecommerce", cls: "hs-card--a", priority: true },
-  { slug: "reloop", name: "Reloop", label: "Web Design", cls: "hs-card--b", priority: false },
-  { slug: "seamless-ai", name: "Seamless.AI", label: "AI & Automation", cls: "hs-card--c", priority: false },
+  { href: "/work/apparelnbags", src: "/work/case-studies/apparelnbags/still-1.jpg", alt: "ApparelnBags case study", label: "Ecommerce", cls: "hs-card--a", w: 1920, h: 1200, priority: true },
+  { href: "/work/custom-crm-dashboard", src: crm.src, alt: "Custom CRM dashboard project", label: "Dashboard", cls: "hs-card--b", w: crm.width, h: crm.height, priority: false },
+];
+
+const FLOW = [
+  { t: "New enquiry", d: "Website chat" },
+  { t: "AI agent replies", d: "Answers and qualifies" },
+  { t: "CRM updated", d: "Contact saved" },
+  { t: "Booking confirmed", d: "Team notified" },
 ];
 
 const ICONS = {
@@ -18,9 +27,9 @@ const ICONS = {
 } as const;
 
 const CHIPS = [
-  { text: "Orders doubled this month", tone: "pink", icon: "trend", cls: "hs-chip--1", href: "/#reviews" },
-  { text: "5.0 client rating", tone: "white", icon: "star", cls: "hs-chip--2", href: "/#reviews" },
-  { text: "$20K deal closed from ads", tone: "cobalt", icon: "deal", cls: "hs-chip--3", href: "/#reviews" },
+  { text: "“Orders doubled this month”", sub: "Marketing client’s message", tone: "pink", icon: "trend", cls: "hs-chip--1", href: "/#review-digital-marketing" },
+  { text: "5-star reviews", sub: "Public on Trustpilot", tone: "white", icon: "star", cls: "hs-chip--2", href: "/#trustpilot" },
+  { text: "$20K client deal from ads", sub: "Advertising client’s message", tone: "cobalt", icon: "deal", cls: "hs-chip--3", href: "/#review-paid-advertising" },
 ] as const;
 
 export function HeroShowcase() {
@@ -29,24 +38,32 @@ export function HeroShowcase() {
       <div aria-hidden="true" className="hs-aurora" />
       <div className="hs-stack">
         {CARDS.map((c) => (
-          <figure key={c.slug} className={`hs-card ${c.cls}`}>
-            <Link href={`/work/${c.slug}`} className="block">
+          <figure key={c.href} className={`hs-card ${c.cls}`}>
+            <Link href={c.href} className="block">
               <div className="hs-bar">
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
                 <i aria-hidden="true" />
                 <span>{c.label}</span>
               </div>
-              <Image src={`/work/case-studies/${c.slug}/still-1.jpg`} alt={`${c.name} case study`} width={1920} height={1200} sizes="(max-width: 1024px) 62vw, 30vw" priority={c.priority} className="hs-img" />
+              <Image src={c.src} alt={c.alt} width={c.w} height={c.h} sizes="(max-width: 1024px) 62vw, 30vw" priority={c.priority} className="hs-img" />
             </Link>
           </figure>
         ))}
+        <figure className="hs-card hs-card--c">
+          <Link href="/services/ai-business-solutions" className="block" aria-label="Explore AI Solutions: sample workflow from enquiry to booking">
+            <div className="hs-bar"><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><span>AI workflow (sample)</span></div>
+            <ol className="hs-flow" aria-hidden="true">
+              {FLOW.map((f, i) => <li key={f.t} style={{ animationDelay: `${0.4 + i * 0.25}s` }}><b>{f.t}</b><span>{f.d}</span></li>)}
+            </ol>
+          </Link>
+        </figure>
         {CHIPS.map((c) => (
           <Link key={c.text} href={c.href} className={`hs-chip hs-chip-link hs-chip--${c.tone} ${c.cls}`}>
             <span aria-hidden="true" className="hs-chip-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[c.icon]}</svg>
             </span>
-            {c.text}
+            <span><span className="block">{c.text}</span><span className="hs-chip-sub">{c.sub}</span></span>
           </Link>
         ))}
       </div>

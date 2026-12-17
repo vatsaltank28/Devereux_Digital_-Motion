@@ -103,7 +103,7 @@ const home = (sortOrder: number, question: string, answer: string): Faq => ({ id
 
 /** Homepage FAQ. Answers stay consistent with the proposal-led policies above. */
 export const homeFaqs: Faq[] = [
-  home(1, "What services do you offer?", "Web design and development, digital and sales marketing, paid advertising, ecommerce, video and content, AI and business solutions, and branding and creative design. You can use one service or combine several."),
+  home(1, "What services do you offer?", "Web design and development, digital and sales marketing, paid advertising, ecommerce, video and content, AI and automation solutions, and branding and creative design. You can use one service or combine several."),
   home(2, "How does the project process work?", "We move through five stages: Discover, Strategize, Create, Refine, and Launch & Grow. You review the work at agreed checkpoints along the way."),
   home(3, "How long does a project usually take?", "It depends on scope and on how quickly feedback and content arrive. We confirm a realistic schedule in the written proposal before work begins."),
   home(4, "What is the estimated project cost?", "Every project is scoped individually. Your proposal sets out what is included, what is not, and how payment is structured."),
@@ -111,6 +111,12 @@ export const homeFaqs: Faq[] = [
   home(6, "What information do I need to provide?", "A short summary of your goals is enough to start. Your logo, brand assets, existing content and examples you like all help if you have them."),
   home(7, "Can you work with an existing website?", "Yes. We can improve, optimize or redesign an existing website once we understand how it is built and what it needs to do."),
   home(8, "Do you offer ongoing marketing services?", "Yes. Digital marketing and paid advertising can run as ongoing work, with channels and reporting agreed in your proposal."),
+  home(9, "Do you work with international clients?", "Yes. We work remotely with clients in different countries, offer calls across time zones and quote in USD."),
+  home(10, "Can I hire you for just one service?", "Yes. Every service works on its own. You can add others later if you need them, and we plan them together so the work fits."),
+  home(11, "Do you build custom AI agents and automation?", "Yes. We build AI voice agents, chat and WhatsApp agents, workflow automation, lead generation systems, CRM setups and custom AI tools around the way you already work."),
+  home(12, "Do you offer monthly packages?", "Yes. Each service has Starter, Growth and Professional monthly packages, shown on its page. They run month to month and can be cancelled with 30 days’ written notice, unless your proposal says otherwise."),
+  home(13, "What payment methods do you accept?", "The payment methods available to you are listed on your invoice. One-off projects begin with a deposit and the balance is due on completion. Monthly packages are billed in advance."),
+  home(14, "How do I get started?", "Send a project enquiry or book a free 10-minute discovery session. We reply to enquiries within one business day and agree the scope in writing before any work begins."),
 ];
 
 export function getFaqs(serviceSlug?: string): Faq[] {

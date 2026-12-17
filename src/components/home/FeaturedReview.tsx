@@ -1,6 +1,7 @@
 import { featuredReview, getReviews } from "@/data/reviews";
 import { featuredReviewImage } from "@/data/media";
 import { Lightbox } from "@/components/ui/Lightbox";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
 import { Stars } from "@/components/services/ReviewWall";
 
@@ -9,16 +10,18 @@ import { Stars } from "@/components/services/ReviewWall";
  * title + score, stars, quote, client line. The original chat opens from a compact "See Chat"
  * pill inside the card, with a green pulse so it reads as tappable even at a small size.
  */
-const proof = ["paid-advertising", "digital-marketing", "web-design-development"].flatMap((slug) => getReviews(slug).filter((r) => r.chat).slice(0, 1));
+const proof = ["paid-advertising", "digital-marketing", "web-design-development"].flatMap((slug) => getReviews(slug).filter((r) => r.chat).slice(0, 1).map((r) => ({ ...r, slug })));
 
 export function FeaturedReview() {
   return (
     <section id="reviews" aria-labelledby="featured-review-title" className="featured-review relative isolate overflow-hidden border-t border-line">
       <div aria-hidden="true" className="featured-review-glow" />
       <div className="wrap-wide flex flex-col items-center">
-        <h2 id="featured-review-title" className="t-h2 mb-7 text-center">
+        <SectionLabel>Direct Client Feedback</SectionLabel>
+        <h2 id="featured-review-title" className="t-h2 mt-5 text-center">
           What clients say about working with us
         </h2>
+        <p className="mb-7 mt-4 max-w-[36rem] text-center text-muted">Messages clients sent to us directly, separate from our public Trustpilot reviews. Open any chat to see the original screenshot.</p>
         <Reveal className="w-full max-w-[44rem]">
           <figure className="ft-card">
             <div className="flex items-center justify-between gap-4">
@@ -62,7 +65,7 @@ export function FeaturedReview() {
         </Reveal>
         <ul className="mt-4 grid w-full gap-4 md:grid-cols-3">
           {proof.map((r) => (
-            <li key={r.service} className="flex">
+            <li key={r.service} id={`review-${r.slug}`} className="flex scroll-mt-[calc(var(--header-h)+1.5rem)]">
               <figure className="ft-card flex w-full flex-col">
                 <Stars size={18} />
                 <blockquote className="mt-4 text-[0.98rem] leading-relaxed">“{r.quote}”</blockquote>

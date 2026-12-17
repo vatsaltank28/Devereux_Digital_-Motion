@@ -34,7 +34,7 @@ export default function WorkPage() {
       <FinalCTA
         heading="Have something worth bringing to the market?"
         description="Whether you’re launching a new product, growing a business, promoting software or building an online community, let’s develop a marketing strategy around your goals."
-        primaryLabel="Start a project"
+        primaryLabel="Start a Project"
         location="work-final-cta"
       />
     </>

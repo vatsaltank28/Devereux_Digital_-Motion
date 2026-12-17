@@ -1,10 +1,10 @@
-import type { TitledText } from "@/data/types";
+import type { ProcessStep } from "@/data/types";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 
 /** S04, Our process. A genuine sequence, so numbered. Horizontal rail on desktop, vertical on mobile. */
-export function ProcessSteps({ steps, label = "How it works", title = "Our process" }: { steps: TitledText[]; label?: string; title?: string }) {
+export function ProcessSteps({ steps, label = "How it works", title = "Our process" }: { steps: ProcessStep[]; label?: string; title?: string }) {
   return (
     <section id="process" aria-labelledby="process-steps-title" className="section-tight border-t border-line">
       <div className="wrap-wide">
@@ -23,6 +23,12 @@ export function ProcessSteps({ steps, label = "How it works", title = "Our proce
               <Reveal delay={i * 0.06}>
                 <h3 className="t-h4">{s.title}</h3>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted md:mt-3">{s.description}</p>
+                {s.receive && (
+                  <p className="mt-3 text-[0.9rem] leading-snug">
+                    <span className="block text-[0.72rem] font-semibold uppercase tracking-[0.1em] text-subtle">You receive</span>
+                    <span className="mt-1 block font-semibold">{s.receive}</span>
+                  </p>
+                )}
               </Reveal>
             </li>
           ))}

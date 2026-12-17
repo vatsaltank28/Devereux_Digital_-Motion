@@ -4,7 +4,7 @@ import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { primaryNav, site, ctaLabels } from "@/lib/site";
+import { AI_NAV_LABEL, primaryNav, site, ctaLabels } from "@/lib/site";
 import { getService } from "@/data/services";
 import { solutionLinks } from "@/data/aiSolutions";
 import { navDesc, serviceGroups, workLinks } from "@/data/nav";
@@ -130,7 +130,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
     </div>
   );
 
-  const panels: Record<string, React.ReactNode> = { Services: serviceContent, "Business Solution with AI": solutionContent, Work: workContent };
+  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent, Work: workContent };
 
   return (
     open && (
@@ -207,7 +207,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
 
           <div className="menu-foot wrap-wide flex shrink-0 flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
             <LinkButton href="/contact" arrow onClick={onClose} location="menu" className="w-full sm:w-auto">
-              {ctaLabels.discuss}
+              {ctaLabels.startProject}
             </LinkButton>
             <BookAuditLink className="btn btn-secondary w-full sm:w-auto" location="menu">{ctaLabels.audit}</BookAuditLink>
             <AppIcons className="justify-center sm:justify-end" />

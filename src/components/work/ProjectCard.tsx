@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { categoryLabel, coverImage, type PortfolioProject } from "@/data/portfolio";
+import { categoryLabel, coverImage, projectService, type PortfolioProject } from "@/data/portfolio";
 import { cn } from "@/lib/cn";
 
 /** Portfolio card styled as a browser window: thumbnail, type badge, mono stack line, title, summary. */
@@ -36,6 +36,7 @@ export function ProjectCard({ project, className, priority, headingLevel = 3 }: 
           </Link>
         </H>
         <p className="mt-2 line-clamp-2 text-[0.92rem] leading-relaxed text-muted">{project.summary}</p>
+        <p className="mt-3 text-[0.85rem] leading-snug"><span className="text-subtle">What we did: </span><span className="font-semibold">{projectService(project)}</span></p>
         <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-accent-bright" aria-hidden="true">
           {demo || cs ? "View case study" : "View project"} <span className="transition-transform group-hover:translate-x-0.5">→</span>
         </span>

@@ -1,3 +1,4 @@
+import type { SolutionSlug } from "./aiSolutions";
 import type { Faq } from "./types";
 
 /**
@@ -28,6 +29,8 @@ export interface AiPillar {
   capabilities: string[];
   value: string;
   suitableFor: string;
+  /** Solution pages that belong to this area. */
+  solutions: SolutionSlug[];
 }
 
 export const aiPillars: AiPillar[] = [
@@ -54,6 +57,7 @@ export const aiPillars: AiPillar[] = [
     ],
     value: "Respond faster, manage enquiries more efficiently and give customers a consistent experience.",
     suitableFor: "Businesses receiving frequent enquiries, customer questions, support requests or appointment bookings.",
+    solutions: ["ai-voice-agents", "ai-chat-whatsapp-agents"],
   },
   {
     id: "workflow-automation",
@@ -79,6 +83,7 @@ export const aiPillars: AiPillar[] = [
     ],
     value: "Reduce repetitive admin, improve consistency and connect processes that currently live in separate tools.",
     suitableFor: "Teams dealing with manual data entry, repetitive admin, many software tools and inefficient workflows.",
+    solutions: ["workflow-automation", "crm-pipeline-setup", "custom-ai-tools"],
   },
   {
     id: "marketing-automation",
@@ -101,18 +106,20 @@ export const aiPillars: AiPillar[] = [
     ],
     value: "Keep marketing activity consistent while reducing repetitive content production.",
     suitableFor: "E-commerce brands, agencies, creators and service businesses that need consistent marketing content.",
+    solutions: ["ai-lead-generation"],
   },
 ];
 
-export const aiCapabilities: { icon: AiIcon; title: string; points: string[] }[] = [
-  { icon: "support", title: "Customer support", points: ["AI powered customer conversations", "Frequently asked questions", "Customer enquiry handling"] },
-  { icon: "lead", title: "Lead generation & qualification", points: ["Lead capture", "Prospect qualification", "Lead organisation and routing"] },
-  { icon: "calendar", title: "Appointment booking", points: ["Scheduling workflows", "Booking confirmations", "Automated reminders"] },
-  { icon: "mail", title: "Email automation", points: ["Automated email sequences", "Responses and follow ups", "Notifications"] },
-  { icon: "database", title: "CRM & data management", points: ["Contact organisation", "Automated record updates", "Application synchronisation"] },
-  { icon: "chart", title: "Reporting & analytics", points: ["Automated reporting", "Data collection", "Business summaries"] },
-  { icon: "cart", title: "E-commerce automation", points: ["Customer communication", "Product related workflows", "Order related notifications"] },
-  { icon: "content", title: "Content & marketing systems", points: ["Content generation workflows", "Content scheduling integrations", "Content distribution"] },
+/** Outcomes by team. The features behind them are listed once, in the three pillars above. */
+export const aiCapabilities: { icon: AiIcon; title: string; text: string }[] = [
+  { icon: "support", title: "Customer support", text: "Common questions answered straight away, at any hour." },
+  { icon: "lead", title: "Sales", text: "New leads sorted, so your team calls the right people first." },
+  { icon: "calendar", title: "Scheduling", text: "Fewer missed appointments and less back and forth." },
+  { icon: "mail", title: "Follow up", text: "Nobody is forgotten after the first message." },
+  { icon: "database", title: "Data entry", text: "One accurate record instead of copying between tools." },
+  { icon: "chart", title: "Reporting", text: "Numbers ready when you need them, without the spreadsheet work." },
+  { icon: "cart", title: "Online orders", text: "Customers kept informed from checkout to delivery." },
+  { icon: "content", title: "Marketing", text: "A steady flow of drafts for your team to approve." },
 ];
 
 export const aiUseCases: { title: string; before: string; after: string; steps: string[] }[] = [
@@ -162,6 +169,10 @@ export const aiIndustries: { title: string; text: string }[] = [
   { title: "Professional service providers", text: "Appointment booking, enquiry management and customer communication." },
   { title: "Digital agencies", text: "Client onboarding, reporting, content workflows and lead qualification." },
   { title: "Marketing & creative businesses", text: "Content production, email sequences and campaign workflows." },
+  { title: "Real estate", text: "Property enquiries, viewing bookings, lead follow up and listing updates." },
+  { title: "Healthcare & clinics", text: "Appointment booking, reminders and general enquiries. Any use of patient information depends on the privacy and healthcare rules that apply to you." },
+  { title: "Education & training", text: "Course enquiries, enrolment steps, reminders and student questions." },
+  { title: "Hospitality", text: "Reservations, guest questions, confirmations and review requests." },
 ];
 
 export const aiWhy: { icon: AiIcon; title: string; text: string }[] = [
@@ -213,5 +224,5 @@ export const aiFaqs: Faq[] = [
   f(11, "Can you automate our existing workflows?",
     "Yes. Most projects start from a process you already run. We map how it works today, then automate the repetitive steps around your current tools."),
   f(12, "How much does AI automation cost?",
-    "A basic single workflow automation starts from the price shown above. Everything else is quoted on workflow complexity, integrations, AI requirements and system architecture. Third party subscriptions, API usage and hosting are separate."),
+    "One simple workflow starts from the price shown above. Larger builds, such as several connected workflows, lead generation or a CRM, have their own starting prices on their pages. Voice and chat agents run on separate monthly plans with a setup fee. Third party subscriptions, API usage and hosting are separate."),
 ];

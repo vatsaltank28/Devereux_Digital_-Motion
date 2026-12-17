@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DesktopNavData } from "@/data/navMenu";
 import { NavItem } from "./NavItem";
+import { AI_NAV_LABEL } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 type MenuId = "services" | "solutions" | "work";
@@ -72,7 +73,7 @@ function Dropdown({ id, label, open, active, onOpen, onToggle, onLeave, onDismis
 }
 
 /**
- * Always visible desktop navigation (lg and up) with Services, Business Solution with AI and Work dropdowns.
+ * Always visible desktop navigation (lg and up) with AI Solutions, Services and Work dropdowns.
  * Closes on Escape, outside click, focus leaving, or navigation (state is tied to the path it opened on).
  */
 export function DesktopNav({ data }: { data: DesktopNavData }) {
@@ -120,6 +121,30 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
   return (
     <nav ref={navRef} aria-label="Primary" className="dnav">
       <ul className="dnav-list">
+        <Dropdown id="solutions" label={AI_NAV_LABEL} active={isActive("/business-solutions")} {...handlers("solutions")}>
+          <div className="mega-inner">
+            <div>
+              <p className="mega-group">Save time with AI</p>
+              <ul className="mega-work mt-3">
+                {data.solutions.map((s) => (
+                  <li key={s.slug}>
+                    <NavItem href={s.href} onClick={close} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mega-cta">
+              <p className="mega-cta-k">Free, no obligation</p>
+              <p className="mega-cta-t">What could AI take off your plate?</p>
+              <p className="mega-cta-d">Tell us which task eats up your week and we will suggest where to start.</p>
+              <Link href="/contact?service=ai-business-solutions" onClick={close} className="mega-cta-btn">Get a free consultation <span aria-hidden="true">→</span></Link>
+            </div>
+            <div className="mega-foot">
+              <Link href="/services/ai-business-solutions" onClick={close} className="mega-foot-link">See AI automation in action <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </Dropdown>
+
         <Dropdown id="services" label="Services" active={isActive("/services")} {...handlers("services")}>
           <div className="mega-inner">
             <div className="mega-cols">
@@ -145,30 +170,6 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
             <div className="mega-foot">
               <Link href="/services" onClick={close} className="mega-foot-link">Explore everything we do <span aria-hidden="true">→</span></Link>
               <Link href="/work" onClick={close} className="mega-foot-link text-accent-bright">See real client results <span aria-hidden="true">→</span></Link>
-            </div>
-          </div>
-        </Dropdown>
-
-        <Dropdown id="solutions" label="Business Solution with AI" active={isActive("/business-solutions")} {...handlers("solutions")}>
-          <div className="mega-inner">
-            <div>
-              <p className="mega-group">Save time with AI</p>
-              <ul className="mega-work mt-3">
-                {data.solutions.map((s) => (
-                  <li key={s.slug}>
-                    <NavItem href={s.href} onClick={close} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mega-cta">
-              <p className="mega-cta-k">Free, no obligation</p>
-              <p className="mega-cta-t">What could AI take off your plate?</p>
-              <p className="mega-cta-d">Tell us which task eats up your week and we will suggest where to start.</p>
-              <Link href="/contact?service=ai-business-solutions" onClick={close} className="mega-cta-btn">Get a free consultation <span aria-hidden="true">→</span></Link>
-            </div>
-            <div className="mega-foot">
-              <Link href="/services/ai-business-solutions" onClick={close} className="mega-foot-link">See AI automation in action <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </Dropdown>
@@ -199,7 +200,7 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
           { label: "Insights & Guides", href: "/insights" },
           { label: "About Us", href: "/about" },
           { label: "Reviews", href: "/reviews" },
-          { label: "Talk With Us", href: "/contact" },
+          { label: "Contact", href: "/contact" },
         ].map((l) => (
           <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" ? "max-xl:hidden" : l.href === "/reviews" ? "max-[1365px]:hidden" : undefined}>
             <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>
