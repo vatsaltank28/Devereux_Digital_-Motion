@@ -20,10 +20,10 @@ export function HomeHero() {
             <span>Digital Solutions Agency</span>
           </p>
           <h1 id="hero-title" className="mt-6 font-display text-[clamp(2.1rem,1.35rem+2.7vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
-            <span className="block">Building Digital Experiences.</span> <span className="block">Automating Business Operations.</span> <span className="home-accent-text block">Driving Growth.</span>
+            <span className="block">Ideas Don&rsquo;t Build Themselves.</span> <span className="home-accent-text block">We Make Them Happen.</span>
           </h1>
           <p className="t-lead mt-6 max-w-[35rem]">
-            Devereux Digitals helps businesses, brands, creators and startups build powerful digital platforms, implement intelligent AI solutions and accelerate growth through strategic digital services.
+            We design, develop and grow digital experiences, intelligent systems and brands for businesses, creators, startups and ambitious ideas.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/contact" className="btn btn-primary">
