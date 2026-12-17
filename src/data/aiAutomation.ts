@@ -8,7 +8,8 @@ import type { Faq } from "./types";
 
 export type AiIcon =
   | "chat" | "flow" | "spark" | "support" | "lead" | "calendar" | "mail" | "database" | "chart" | "cart" | "content"
-  | "search" | "design" | "build" | "launch" | "target" | "puzzle" | "link" | "check" | "refresh";
+  | "search" | "design" | "build" | "launch" | "target" | "puzzle" | "link" | "check" | "refresh"
+  | "phone" | "trend" | "pipeline";
 
 export const aiHero = {
   eyebrow: "AI Automation & Intelligent Systems",

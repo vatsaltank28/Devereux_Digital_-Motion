@@ -2,9 +2,11 @@
 import { BookAuditLink } from "@/components/ui/BookAuditLink";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { primaryNav, site, ctaLabels } from "@/lib/site";
 import { getService } from "@/data/services";
+import { solutionLinks } from "@/data/aiSolutions";
 import { navDesc, serviceGroups, workLinks } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
 import { NavItem } from "./NavItem";
@@ -30,10 +32,11 @@ interface NavigationOverlayProps {
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverlayProps) {
+  const pathname = usePathname();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   // Which accordion is expanded (one at a time keeps the menu short on phones).
-  const [expanded, setExpanded] = useState<"Services" | "Work" | null>(null);
+  const [expanded, setExpanded] = useState<string | null>(null);
 
   // Focus management, scroll lock, inert background, Escape + Tab trap.
   useEffect(() => {
@@ -99,6 +102,22 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
     </div>
   );
 
+  const solutionContent = (
+    <div className="menu-groups">
+      <div className="sm:col-span-full">
+        <p className="mega-group">Save time with AI</p>
+        <ul className="mt-1.5">
+          {solutionLinks.map((s) => (
+            <li key={s.slug}>
+              <NavItem href={s.href} onClick={onClose} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Link href="/services/ai-business-solutions" onClick={onClose} className="menu-all">See AI automation in action <ArrowRight /></Link>
+    </div>
+  );
+
   const workContent = (
     <div className="menu-groups">
       <ul>
@@ -111,7 +130,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
     </div>
   );
 
-  const panels: Record<string, React.ReactNode> = { Services: serviceContent, Work: workContent };
+  const panels: Record<string, React.ReactNode> = { Services: serviceContent, "Business Solution with AI": solutionContent, Work: workContent };
 
   return (
     open && (
@@ -153,7 +172,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
                 {primaryNav.map((link, i) => {
                   const panel = panels[link.label];
                   const isOpen = expanded === link.label;
-                  const id = `menu-panel-${link.label.toLowerCase()}`;
+                  const id = `menu-panel-${link.label.toLowerCase().replace(/\s+/g, "-")}`;
                   return (
                     <li key={link.href} className="menu-item border-b border-line" style={{ "--i": i } as React.CSSProperties}>
                       {panel ? (
@@ -162,7 +181,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
                             type="button"
                             aria-expanded={isOpen}
                             aria-controls={id}
-                            onClick={() => setExpanded(isOpen ? null : (link.label as "Services" | "Work"))}
+                            onClick={() => setExpanded(isOpen ? null : link.label)}
                             className="menu-row w-full"
                           >
                             <span>{link.label}</span>

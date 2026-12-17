@@ -3,6 +3,7 @@ import { ContactIcons } from "@/components/ui/ContactLinks";
 import { site, legalNav, ctaLabels } from "@/lib/site";
 import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import { publishedServices } from "@/data/services";
+import { solutionLinks } from "@/data/aiSolutions";
 import { serviceGroups, workLinks } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
 import { CurrentYear } from "./CurrentYear";
@@ -12,7 +13,6 @@ import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/Trustpil
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
-  { label: "Technology", href: "/technology" },
   { label: "Reviews", href: "/reviews" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "Careers & Partners", href: "/careers" },
@@ -92,6 +92,16 @@ export function SiteFooter() {
                     </ul>
                   </div>
                 ))}
+                <div>
+                  <h3 className="sf-subheading">Business Solution with AI</h3>
+                  <ul className="sf-list">
+                    {solutionLinks.map((s) => (
+                      <li key={s.slug}>
+                        <Link className="sf-link link-quiet" href={s.href}>{s.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </section>
 

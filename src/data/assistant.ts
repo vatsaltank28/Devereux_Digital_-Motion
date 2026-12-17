@@ -125,7 +125,7 @@ const topics: Topic[] = [
         { label: "Work", href: "/work" },
         { label: "Insights & Guides", href: "/insights" },
         { label: "About Us", href: "/about" },
-        { label: "Technology & Tools", href: "/technology" },
+        { label: "Business Solution with AI", href: "/services/ai-business-solutions" },
         { label: "Careers & Partners", href: "/careers" },
         { label: "Talk With Us", href: "/contact" },
       ],

@@ -78,6 +78,51 @@ export function ServiceGlyph({ slug, size = 44, className }: ServiceGlyphProps) 
           <circle cx="30" cy="24" r="12" stroke={accent} />
         </svg>
       );
+    case "ai-voice-agents":
+      return (
+        <svg {...common}>
+          <path d="M13 7h6l4 10-5 3a22 22 0 0 0 10 10l3-5 10 4v6a6 6 0 0 1-6 6A28 28 0 0 1 7 13a6 6 0 0 1 6-6z" />
+          <path d="M30 8a11 11 0 0 1 10 10M30 14a5 5 0 0 1 4 4" stroke={accent} />
+        </svg>
+      );
+    case "ai-chat-whatsapp-agents":
+      return (
+        <svg {...common}>
+          <path d="M7 9h34v24H20l-9 7v-7H7z" />
+          <path d="M15 18h18M15 24h11" stroke={accent} />
+        </svg>
+      );
+    case "workflow-automation":
+      return (
+        <svg {...common}>
+          <rect x="5" y="7" width="12" height="10" rx="2.5" />
+          <rect x="31" y="7" width="12" height="10" rx="2.5" />
+          <rect x="18" y="31" width="12" height="10" rx="2.5" stroke={accent} />
+          <path d="M17 12h14M11 17v5a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4v-5M24 26v5" />
+        </svg>
+      );
+    case "ai-lead-generation":
+      return (
+        <svg {...common}>
+          <path d="M6 36l12-12 8 8 15-18" />
+          <path d="M31 13h11v11" stroke={accent} />
+        </svg>
+      );
+    case "crm-pipeline-setup":
+      return (
+        <svg {...common}>
+          <rect x="6" y="8" width="36" height="32" rx="4" />
+          <path d="M18 8v32M30 8v32" />
+          <path d="M10 15h4M22 15h4M22 21h4M34 15h4" stroke={accent} />
+        </svg>
+      );
+    case "custom-ai-tools":
+      return (
+        <svg {...common}>
+          <path d="M15 14L5 24l10 10M33 14l10 10-10 10" />
+          <path d="M27 10l-6 28" stroke={accent} />
+        </svg>
+      );
     default:
       return (
         <svg {...common}>

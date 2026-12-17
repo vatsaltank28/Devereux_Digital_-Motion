@@ -8,7 +8,7 @@ import type { DesktopNavData } from "@/data/navMenu";
 import { NavItem } from "./NavItem";
 import { cn } from "@/lib/cn";
 
-type MenuId = "services" | "work";
+type MenuId = "services" | "solutions" | "work";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -72,7 +72,7 @@ function Dropdown({ id, label, open, active, onOpen, onToggle, onLeave, onDismis
 }
 
 /**
- * Always visible desktop navigation (lg and up) with Services and Work dropdowns.
+ * Always visible desktop navigation (lg and up) with Services, Business Solution with AI and Work dropdowns.
  * Closes on Escape, outside click, focus leaving, or navigation (state is tied to the path it opened on).
  */
 export function DesktopNav({ data }: { data: DesktopNavData }) {
@@ -149,6 +149,30 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
           </div>
         </Dropdown>
 
+        <Dropdown id="solutions" label="Business Solution with AI" active={isActive("/business-solutions")} {...handlers("solutions")}>
+          <div className="mega-inner">
+            <div>
+              <p className="mega-group">Save time with AI</p>
+              <ul className="mega-work mt-3">
+                {data.solutions.map((s) => (
+                  <li key={s.slug}>
+                    <NavItem href={s.href} onClick={close} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mega-cta">
+              <p className="mega-cta-k">Free, no obligation</p>
+              <p className="mega-cta-t">What could AI take off your plate?</p>
+              <p className="mega-cta-d">Tell us which task eats up your week and we will suggest where to start.</p>
+              <Link href="/contact?service=ai-business-solutions" onClick={close} className="mega-cta-btn">Get a free consultation <span aria-hidden="true">→</span></Link>
+            </div>
+            <div className="mega-foot">
+              <Link href="/services/ai-business-solutions" onClick={close} className="mega-foot-link">See AI automation in action <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </Dropdown>
+
         <Dropdown id="work" label="Work" active={isActive("/work")} {...handlers("work")}>
           <div className="mega-inner">
             <div>
@@ -170,15 +194,14 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
           </div>
         </Dropdown>
 
+        {/* Careers & Partners lives in the footer and mobile menu: the bar has no room for it at any width. */}
         {[
-          { label: "Technology", href: "/technology" },
           { label: "Insights & Guides", href: "/insights" },
           { label: "About Us", href: "/about" },
           { label: "Reviews", href: "/reviews" },
-          { label: "Careers & Partners", href: "/careers" },
           { label: "Talk With Us", href: "/contact" },
         ].map((l) => (
-          <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" || l.href === "/careers" ? "max-xl:hidden" : undefined}>
+          <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" ? "max-xl:hidden" : l.href === "/reviews" ? "max-[1365px]:hidden" : undefined}>
             <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>
               {l.label}
             </Link>

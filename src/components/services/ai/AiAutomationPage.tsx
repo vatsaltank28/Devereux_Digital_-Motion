@@ -5,7 +5,7 @@ import { getAdjacentServices } from "@/data/services";
 import { serviceWork } from "@/data/media";
 import { getPricing } from "@/data/pricing";
 import {
-  aiHero, aiPillars, aiCapabilities, aiUseCases, aiProcess, aiIndustries, aiWhy, aiSafeguards, aiFaqs,
+  aiHero, aiPillars, aiCapabilities, aiProcess, aiIndustries, aiWhy, aiSafeguards, aiFaqs,
 } from "@/data/aiAutomation";
 import { trustpilotReviews } from "@/data/trustpilotReviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
@@ -22,9 +22,12 @@ import { ToolLogos } from "@/components/services/ToolLogos";
 import { ServicePricing } from "@/components/services/ServicePricing";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
 import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
+import { SolutionCards } from "@/components/solutions/SolutionPage";
+import { UseCaseInfographics } from "@/components/solutions/UseCaseInfographics";
 import { AiGlyph } from "./AiGlyph";
 import { AiHeroVisual } from "./AiHeroVisual";
 import "@/styles/ai-automation.css";
+import "@/styles/solutions.css";
 
 const SLUG = "ai-business-solutions";
 
@@ -84,6 +87,13 @@ export function AiAutomationPage({ service }: { service: Service }) {
           </div>
         </div>
       </header>
+
+      <section aria-labelledby="ai-solutions-title" className="ai-section border-t border-line">
+        <div className="wrap-wide">
+          <SectionHead id="ai-solutions-title" label="Business Solution with AI" title="Pick what you want to fix first." />
+          <SolutionCards />
+        </div>
+      </section>
 
       {/* 2. Three core services */}
       <section id="ai-services" aria-labelledby="ai-services-title" className="ai-section border-t border-line">
@@ -156,35 +166,9 @@ export function AiAutomationPage({ service }: { service: Service }) {
             id="ai-cases-title"
             label="Use cases"
             title="AI automation in action"
-            text="How intelligent automation can solve everyday business problems. These are illustrative examples of what we build, not reports of specific client deployments."
+            text="Watch each task go from the old way to the automated way. Illustrative examples, not client deployments."
           />
-          <ol className="ai-cases mt-10">
-            {aiUseCases.map((u, i) => (
-              <li key={u.title}>
-                <Reveal delay={(i % 2) * 0.06} className="h-full">
-                  <article className="ai-case" aria-labelledby={`ai-case-${i}`}>
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 id={`ai-case-${i}`} className="font-display text-lg font-semibold">{u.title}</h3>
-                      <span className="ai-tag">Example</span>
-                    </div>
-                    <div className="ai-ba mt-5">
-                      <div className="ai-before">
-                        <p className="ai-ba-label">Before</p>
-                        <p>{u.before}</p>
-                      </div>
-                      <div className="ai-after">
-                        <p className="ai-ba-label">After</p>
-                        <p>{u.after}</p>
-                      </div>
-                    </div>
-                    <ol className="ai-flow mt-5" aria-label={`${u.title} workflow`}>
-                      {u.steps.map((s) => <li key={s}>{s}</li>)}
-                    </ol>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <UseCaseInfographics />
         </div>
       </section>
 

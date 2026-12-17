@@ -47,13 +47,13 @@ export function websiteJsonLd() {
   return { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: site.url };
 }
 
-export function serviceJsonLd(s: { title: string; description: string; slug: string }) {
+export function serviceJsonLd(s: { title: string; description: string; slug: string; path?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: s.title,
     description: s.description,
-    url: `${site.url}/services/${s.slug}`,
+    url: `${site.url}${s.path ?? `/services/${s.slug}`}`,
     provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
   };
 }

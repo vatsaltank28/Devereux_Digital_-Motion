@@ -1,8 +1,10 @@
+import { solutionLinks } from "./aiSolutions";
 import { getService } from "./services";
 import { navDesc, serviceGroups, workLinks } from "./nav";
 
 export interface DesktopNavData {
   groups: { title: string; items: { slug: string; title: string; desc: string }[] }[];
+  solutions: { slug: string; title: string; desc: string; href: string }[];
   work: { id: string; label: string; desc: string; count: number; href: string; glyph: string | null }[];
 }
 
@@ -15,5 +17,6 @@ export const desktopNavData: DesktopNavData = {
       return s ? [{ slug, title: s.title, desc: navDesc[slug] ?? s.bestFor ?? s.shortDescription }] : [];
     }),
   })),
+  solutions: solutionLinks,
   work: workLinks,
 };

@@ -55,8 +55,8 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Business Solution with AI", href: "/services/ai-business-solutions" },
   { label: "Work", href: "/work" },
-  { label: "Technology", href: "/technology" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "About Us", href: "/about" },
   { label: "Reviews", href: "/reviews" },

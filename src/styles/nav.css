@@ -34,3 +34,9 @@
 :root[data-theme="light"] .snowfall { color: #8fa9c9; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .snowfall { color: #8fa9c9; } }
 @media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }
+
+
+/* Marks the open page inside the dropdowns. */
+.nav-item[aria-current="page"] { background: color-mix(in srgb, var(--color-accent) 16%, transparent); border-color: color-mix(in srgb, var(--color-accent) 40%, transparent); }
+.nav-item-here { flex: none; font-size: .72rem; font-weight: 600; color: var(--color-accent-bright); }
+@media (min-width: 1440px) { .dnav-link { padding: 0 .7rem; } .dnav-link.is-active::after { left: .7rem; right: .7rem; } }

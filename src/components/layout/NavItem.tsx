@@ -16,16 +16,16 @@ function GridMark() {
  * One rich menu entry (desktop dropdowns + mobile menu): icon tile, title with a sliding arrow,
  * one line description and an optional project count badge.
  */
-export function NavItem({ href, title, desc, glyph, count, onClick, className = "nav-item" }: { href: string; title: string; desc: string; glyph: string | null; count?: number; onClick?: () => void; className?: string }) {
+export function NavItem({ href, title, desc, glyph, count, current, onClick, className = "nav-item" }: { href: string; title: string; desc: string; glyph: string | null; count?: number; current?: boolean; onClick?: () => void; className?: string }) {
   return (
-    <Link href={href} onClick={onClick} className={className}>
+    <Link href={href} onClick={onClick} aria-current={current ? "page" : undefined} className={className}>
       <span className="nav-item-icon" aria-hidden="true">
         {glyph ? <ServiceGlyph slug={glyph} size={26} /> : <GridMark />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="nav-item-title">
           {title}
-          <span aria-hidden="true" className="nav-item-arrow">→</span>
+          {current ? <span aria-hidden="true" className="nav-item-here">You are here</span> : <span aria-hidden="true" className="nav-item-arrow">→</span>}
         </span>
         <span className="nav-item-desc">{desc}</span>
       </span>
