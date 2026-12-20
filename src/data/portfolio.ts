@@ -55,13 +55,13 @@ export interface PortfolioProject {
   demo?: MarketingCaseStudy;
 }
 
-const demo = (slug: keyof typeof marketingCaseStudies, title: string, alt: string): PortfolioProject => ({
+const demo = (slug: keyof typeof marketingCaseStudies, title: string): PortfolioProject => ({
   slug,
   title,
   category: "marketing",
   kind: "project",
   summary: marketingCaseStudies[slug].headline,
-  media: [{ type: "image", src: `/work/campaigns/${slug === "aurelle" ? "aurelle-beauty-flatlay" : slug}.jpg`, alt, width: 1200, height: 750 }],
+  media: [{ type: "image", src: `/work/campaigns/${slug}-logo.jpg`, alt: `${title} logo`, width: 1600, height: 1000 }],
   demo: marketingCaseStudies[slug],
   ...(slug === "nexora" ? { featured: true } : {}),
 });
@@ -305,10 +305,10 @@ export const portfolio: PortfolioProject[] = [
     summary: "Page insights, weekly performance trends and campaign budget tracking from social media management.",
     media: [img("digital-marketing", 4), img("digital-marketing", 5), img("digital-marketing", 6)],
   },
-  demo("nexora", "Nexora", "Stock photo of a laptop showing an analytics dashboard"),
-  demo("aurelle", "AURELLE", "Beauty products arranged on a neutral background"),
-  demo("vortex-hub", "VORTEX HUB", "Stock photo of a neon gaming setup"),
-  demo("stratford-consulting", "STRATFORD CONSULTING", "Stock photo of a business strategy meeting"),
+  demo("nexora", "Nexora"),
+  demo("aurelle", "AURELLE"),
+  demo("vortex-hub", "VORTEX HUB"),
+  demo("stratford-consulting", "STRATFORD CONSULTING"),
 ];
 
 export const demoProjects = portfolio.filter((p) => p.demo);
