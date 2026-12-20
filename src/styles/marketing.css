@@ -39,3 +39,22 @@
 .project-card-demo { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 1.25rem; background: var(--color-surface-2); }
 .project-card-demo b { font-family: var(--font-display); font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem); line-height: 1; letter-spacing: -.03em; color: var(--color-success); }
 .project-card-demo small { margin-top: .4rem; font-size: .85rem; color: var(--color-text-muted); }
+
+/* Case study timeline, before/after and channel breakdown */
+.mk-phases { display: grid; gap: .75rem; counter-reset: ph; }
+@media (min-width: 900px) { .mk-phases { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; } }
+.mk-phase { padding: clamp(.9rem, .7rem + .8vw, 1.4rem); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); border-top: 3px solid var(--color-accent-bright); }
+.mk-phase-when { font: 600 .65rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-subtle); }
+.mk-panel { padding: clamp(1rem, .8rem + .8vw, 1.6rem); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.mk-ba { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.mk-ba th, .mk-ba td { padding: .7rem .5rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+.mk-ba tbody tr:last-child th, .mk-ba tbody tr:last-child td { border-bottom: 0; }
+.mk-ba thead th { font: 600 .62rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-subtle); }
+.mk-ba tbody th { font-weight: 500; color: var(--color-text-muted); }
+.mk-ba td { color: var(--color-text-muted); white-space: nowrap; }
+.mk-ba td.is-after { font-weight: 700; color: var(--color-success); }
+.mk-ch { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; font-size: .9rem; }
+.mk-ch-name { font-weight: 600; color: var(--color-text); }
+.mk-ch-val { color: var(--color-text-muted); text-align: right; }
+.mk-bar { height: .5rem; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.mk-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--color-accent-bright); }

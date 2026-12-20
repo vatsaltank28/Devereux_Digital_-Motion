@@ -89,6 +89,59 @@ export function MarketingCaseStudyView({ p, cs, prev, next }: { p: PortfolioProj
         </div>
       </section>
 
+      <section aria-labelledby="timeline-title" className="cs-section border-t border-line">
+        <div className="wrap-wide">
+          <h2 id="timeline-title" className="t-h3">Campaign timeline</h2>
+          <ol className="mk-phases mt-5">
+            {cs.phases.map((ph) => (
+              <li key={ph.title} className="mk-phase">
+                <span className="mk-phase-when">{ph.when}</span>
+                <h3 className="t-h4 mt-2">{ph.title}</h3>
+                <p className="t-body mt-2">{ph.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {showMetrics && (
+        <section aria-label="Results breakdown" className="cs-section pt-0">
+          <div className="wrap-wide grid gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="mk-panel">
+              <h2 className="t-h4">Before vs after</h2>
+              <table className="mk-ba mt-4">
+                <thead>
+                  <tr><th scope="col">Metric</th><th scope="col">Before</th><th scope="col">After</th></tr>
+                </thead>
+                <tbody>
+                  {cs.beforeAfter.map((r) => (
+                    <tr key={r.label}>
+                      <th scope="row">{r.label}</th>
+                      <td>{r.before}</td>
+                      <td className="is-after">{r.after}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div className="mk-panel">
+              <h2 className="t-h4">Results by channel</h2>
+              <ul className="mt-4 space-y-4">
+                {cs.channels.map((c) => (
+                  <li key={c.name}>
+                    <div className="mk-ch">
+                      <span className="mk-ch-name">{c.name}</span>
+                      <span className="mk-ch-val">{c.result} · {c.share}%</span>
+                    </div>
+                    <div className="mk-bar mt-2" aria-hidden="true"><span style={{ width: `${c.share}%` }} /></div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
+
       <section aria-labelledby="impact-title" className="cs-section pt-0">
         <div className="wrap-wide">
           <div className="mk-impact">
