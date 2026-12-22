@@ -13,12 +13,12 @@ import type { Answer, AssistantLink, Knowledge, ServiceEntry, Topic } from "@/li
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
-const { email, phone, whatsapp, discord, address } = site.contact;
+const { email, phone, whatsapp, discord } = site.contact;
 const link = {
   contact: { label: "Open the enquiry form", href: "/contact" },
   services: { label: "View all services", href: "/services" },
   work: { label: "View our work", href: "/work" },
-  audit: { label: "Book a free audit", href: site.bookingUrl ?? "/contact" },
+  audit: { label: "Book a free audit", href: site.auditHref },
   terms: { label: "Read our terms", href: "/terms" },
   privacy: { label: "Privacy Policy", href: "/privacy" },
 } satisfies Record<string, AssistantLink>;
@@ -182,7 +182,7 @@ const topics: Topic[] = [
   {
     id: "location",
     terms: ["location", "located", "address", "office", "where are you based", "based", "country", "new york"],
-    answer: { text: [`We are based in New York${address ? `: ${address}` : ", United States"}.`, "If you would like to arrange a conversation, the simplest way is to book a free audit or send us a message."], links: [link.audit, ...direct] },
+    answer: { text: [`We are based in ${site.location}, and we work with clients worldwide.`, "If you would like to arrange a conversation, the simplest way is to book a free audit or send us a message."], links: [link.audit, ...direct] },
   },
 
   // ── Getting things done ─────────────────────────────────────────────────
@@ -227,9 +227,9 @@ const topics: Topic[] = [
     id: "audit",
     terms: ["audit", "free audit", "book", "booking", "book call", "book audit", "call", "appointment", "schedule", "meeting", "consultation", "calendly", "demo", "free consultation"],
     answer: {
-      text: ["Certainly. Our audit is a free 10-minute call about your website, marketing and growth. You can choose any time that suits you, and there is no obligation."],
+      text: ["Certainly. Our audit is a free 15-minute strategy call about your website, marketing and growth. Fill in the short form and we will contact you to arrange a time that suits you. There is no obligation."],
       links: [link.audit],
-      suggestions: ["The booking page is not opening", "How do I start a project?"],
+      suggestions: ["The booking form is not opening", "How do I start a project?"],
     },
   },
   {
@@ -350,9 +350,9 @@ const topics: Topic[] = [
   },
   {
     id: "booking-help",
-    terms: ["booking page not opening", "booking not", "calendly not", "book not", "not book", "booking problem", "booking error", "audit not", "no slots"],
+    terms: ["booking page not opening", "booking form not opening", "booking not", "calendly not", "book not", "not book", "booking problem", "booking error", "audit not", "no slots"],
     answer: {
-      text: ["I am sorry about that. The booking page is provided by Calendly, so an ad blocker or strict privacy setting can stop it. Please try the link below in a new tab or another browser, or message us and we will arrange a time for you."],
+      text: ["I am sorry about that. Please refresh the page and try the button below again. If it still does not open, message us directly and we will arrange a time for you."],
       links: [link.audit, ...direct.slice(0, 2)],
     },
   },

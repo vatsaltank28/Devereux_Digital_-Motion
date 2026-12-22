@@ -57,6 +57,17 @@ export function CheckIcon({ size = 18, ...props }: IconProps) {
   );
 }
 
+/** Headset with a small smile: "talk to us" */
+export function HeadsetIcon({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...base(size, props)}>
+      <path d="M4 13.5V11a8 8 0 0 1 16 0v2.5" />
+      <path d="M4 12.5h1.5A1.5 1.5 0 0 1 7 14v2.5A1.5 1.5 0 0 1 5.5 18 2.5 2.5 0 0 1 3 15.5v-2a1 1 0 0 1 1-1ZM20 12.5h-1.5A1.5 1.5 0 0 0 17 14v2.5a1.5 1.5 0 0 0 1.5 1.5 2.5 2.5 0 0 0 2.5-2.5v-2a1 1 0 0 0-1-1Z" />
+      <path d="M18.5 18a3.5 3.5 0 0 1-3.5 3h-2M9.8 14.2c.6.6 1.3.9 2.2.9s1.6-.3 2.2-.9" />
+    </svg>
+  );
+}
+
 export function AlertIcon({ size = 18, ...props }: IconProps) {
   return (
     <svg {...base(size, props)}>

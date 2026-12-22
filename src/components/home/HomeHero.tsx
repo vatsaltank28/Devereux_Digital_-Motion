@@ -1,10 +1,11 @@
 import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import Link from "next/link";
 import { homeStage } from "@/data/stage";
+import { ctaLabels } from "@/lib/site";
 import { ArrowRight } from "@/components/ui/Icons";
 import { HeroShowcase } from "./HeroShowcase";
 
-/** Landing hero: one clear promise, two actions and real work. Server rendered with CSS-only motion. */
+/** Landing hero: one clear promise, one main action and real work. Server rendered with CSS-only motion. */
 export function HomeHero() {
   const { services } = homeStage;
   return (
@@ -25,15 +26,12 @@ export function HomeHero() {
           <p className="t-lead mt-6 max-w-[35rem]">
             We design, develop and grow digital experiences, intelligent systems and brands for businesses, creators, startups and ambitious ideas.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href="/contact" className="btn btn-primary">
-              <span>Start a Project</span>
-              <ArrowRight />
-            </Link>
-            <Link href="/work" className="btn btn-secondary">
-              Explore Our Work
-            </Link>
-            <BookAuditLink className="link-arrow inline-flex min-h-11 items-center justify-center sm:ml-2" location="hero">Book a Free Audit</BookAuditLink>
+          <div className="mt-8">
+            <BookAuditLink cta className="max-sm:w-full" location="hero">{ctaLabels.auditLong}</BookAuditLink>
+            <div className="mt-3 flex flex-wrap gap-x-7 gap-y-1 max-sm:justify-center">
+              <Link href="/contact" className="link-arrow inline-flex min-h-11 items-center">Start a Project <ArrowRight /></Link>
+              <Link href="/work" className="link-arrow inline-flex min-h-11 items-center">Explore Our Work <ArrowRight /></Link>
+            </div>
           </div>
         </div>
 

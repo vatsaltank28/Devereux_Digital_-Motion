@@ -88,7 +88,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             <p className="hero-rise t-lead mt-6" style={{ animationDelay: "0.4s" }}>{aiHero.description}</p>
             <p className="hero-rise t-body mt-4" style={{ animationDelay: "0.5s" }}>{aiHero.note}</p>
             <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.6s" }}>
-              <BookAuditLink className="btn btn-primary max-sm:w-full" location="ai-hero">
+              <BookAuditLink cta className="max-sm:w-full" location="ai-hero">
                 Book an AI Automation Audit
               </BookAuditLink>
               <a href="#ai-services" className="btn btn-secondary max-sm:w-full">Explore our services</a>
@@ -344,7 +344,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
               Discover how intelligent automation can simplify your operations, improve customer experiences and free your team to focus on what matters.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <BookAuditLink className="btn btn-primary max-sm:w-full" location="ai-final-cta">
+              <BookAuditLink cta className="max-sm:w-full" location="ai-final-cta">
                 Book your free AI automation audit
               </BookAuditLink>
               <Link href={`/contact?service=${SLUG}`} className="btn btn-secondary max-sm:w-full">Send an enquiry</Link>

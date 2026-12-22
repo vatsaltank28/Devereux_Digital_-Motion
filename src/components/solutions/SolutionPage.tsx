@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AI_HUB, aiSolutions, solutionHref, type AiSolution } from "@/data/aiSolutions";
 import { getReviews } from "@/data/reviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
-import { AI_NAV_LABEL } from "@/lib/site";
+import { AI_NAV_LABEL, ctaLabels } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -117,7 +117,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
             <SplitHeading as="h1" trigger="load" delay={0.05} className="t-h1 mt-6 max-w-[14ch]">{s.headline}</SplitHeading>
             <p className="hero-rise t-lead mt-6" style={{ animationDelay: "0.4s" }}>{s.description}</p>
             <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.5s" }}>
-              <BookAuditLink className="btn btn-primary max-sm:w-full" location={`${s.slug}-hero`}>Book a Free Audit</BookAuditLink>
+              <BookAuditLink cta className="max-sm:w-full" location={`${s.slug}-hero`}>{ctaLabels.audit}</BookAuditLink>
               <a href="#pricing" className="btn btn-secondary max-sm:w-full">See pricing</a>
             </div>
             <dl className="sp-facts mt-9">
@@ -212,7 +212,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
           <div className="ai-cta">
             <SplitHeading id="cta-title" className="t-h2 mx-auto max-w-[18ch]">Let’s see what this could do for you.</SplitHeading>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <BookAuditLink className="btn btn-primary max-sm:w-full" location={`${s.slug}-cta`}>Book a Free Audit</BookAuditLink>
+              <BookAuditLink cta className="max-sm:w-full" location={`${s.slug}-cta`}>{ctaLabels.audit}</BookAuditLink>
               <Link href={contact(s.title)} className="btn btn-secondary max-sm:w-full">Send an enquiry</Link>
             </div>
           </div>

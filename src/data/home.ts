@@ -38,22 +38,6 @@ export const whyUs = {
   ] satisfies TitledText[],
 } as const;
 
-/** Homepage "Why Devereux Digitals?" section (client master brief). */
-export const whyDevereux = {
-  headline: "Why Devereux Digitals?",
-  subhead: "One agency. Multiple capabilities. A more connected approach to digital growth.",
-  description:
-    "We bring together creativity, technology and strategy to help businesses build stronger digital experiences, solve practical challenges and move forward with confidence.",
-  points: [
-    { title: "Integrated expertise", description: "Design, development, marketing and business technology under one agency, so you get connected capabilities without coordinating several unrelated providers." },
-    { title: "Strategy before execution", description: "Every engagement starts with your goals, requirements and desired outcomes. We understand the objective before deciding on the solution." },
-    { title: "Technology with purpose", description: "Modern technology and practical automation that solve real business problems. Technology should create value, not unnecessary complexity." },
-    { title: "Built Around Your Goals", description: "Each project is shaped by your goals, audience, requirements and scope, whether you run a business, a brand, a creator channel or a digital platform. No one-size-fits-all solutions." },
-    { title: "Clear communication", description: "You know what is happening and what comes next. We agree milestones up front, share progress at each one, collect feedback in defined review rounds and explain decisions in plain language." },
-    { title: "Beyond delivery", description: "Launch is a handover, not a goodbye. You receive the access and documentation you need, and we can continue with agreed support, maintenance, optimization and growth services for as long as they are useful." },
-  ] satisfies TitledText[],
-} as const;
-
 export const howWeWork = {
   title: "How we work",
   intro:

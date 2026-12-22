@@ -6,6 +6,7 @@ import { publishedServices } from "@/data/services";
 import { AI_HUB, solutionLinks } from "@/data/aiSolutions";
 import { serviceGroups } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
+import { LocationGlobe } from "./LocationGlobe";
 import { CurrentYear } from "./CurrentYear";
 import { CookieSettingsLink } from "./CookieSettingsLink";
 import { TrustBox } from "@/components/trustpilot/TrustBox";
@@ -68,7 +69,7 @@ export function SiteFooter() {
             />
             <div className="sf-cta flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-primary btn-sm">{ctaLabels.startProject}</Link>
-              <BookAuditLink className="btn btn-secondary btn-sm" location="footer">{ctaLabels.audit}</BookAuditLink>
+              <BookAuditLink cta className="btn-sm" location="footer">{ctaLabels.audit}</BookAuditLink>
             </div>
           </div>
 
@@ -94,16 +95,7 @@ export function SiteFooter() {
                 <li><Link className="sf-link link-quiet" href="/contact#enquiry">{ctaLabels.startProject}</Link></li>
                 <li><BookAuditLink className="sf-link link-quiet" location="footer-nav">Free Consultation</BookAuditLink></li>
                 <li><Link className="sf-link link-quiet" href="/contact">Contact Us</Link></li>
-                <li className="sf-location">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" strokeLinejoin="round" />
-                    <circle cx="12" cy="9.5" r="2.5" />
-                  </svg>
-                  <span>
-                    <span className="sr-only">Location: </span>
-                    {site.location}
-                  </span>
-                </li>
+                <li><LocationGlobe /></li>
               </ul>
             </section>
           </nav>

@@ -50,7 +50,7 @@ export function FinalCTA({
               {secondary.label}
             </LinkButton>
           ) : (
-            <BookAuditLink className="btn btn-secondary max-sm:w-full" location={`${location}-audit`}>{ctaLabels.audit}</BookAuditLink>
+            <BookAuditLink cta className="max-sm:w-full" location={`${location}-audit`}>{ctaLabels.audit}</BookAuditLink>
           )}
         </Reveal>
         {site.contact.email && (

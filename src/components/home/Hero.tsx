@@ -38,7 +38,7 @@ export function Hero() {
 
         <div className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animationDelay: "0.7s" }}>
           <Magnet padding={70} magnetStrength={3.5} maxOffset={12} wrapperClassName="max-sm:block max-sm:w-full">
-            <LinkButton href="/#services" arrow location="hero-primary" className="max-sm:w-full">
+            <LinkButton href="/services" arrow location="hero-primary" className="max-sm:w-full">
               {ctaLabels.explore}
             </LinkButton>
           </Magnet>

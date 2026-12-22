@@ -483,18 +483,6 @@
 .tp-source:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; border-radius: .25rem; }
 .tp-attrib { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1.25rem; }
 
-/* Why Devereux (homepage): numbered editorial rows */
-@media (min-width: 1024px) { .why-intro { position: sticky; top: calc(var(--header-h) + 2rem); } }
-.why-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border); }
-.why-list > li { border-bottom: 1px solid var(--color-border); }
-.why-row { display: grid; grid-template-columns: 3.25rem 1fr; gap: 1rem; padding-block: 1.5rem; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
-.why-num { font-family: var(--font-mono, ui-monospace, monospace); font-size: .8rem; letter-spacing: .08em; color: var(--color-accent-bright); padding-top: .4rem; }
-.why-title { font-family: var(--font-display); font-size: clamp(1.2rem, 1.05rem + .5vw, 1.5rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
-.why-body { margin-top: .45rem; color: var(--color-text-muted); line-height: 1.6; max-width: 38rem; }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .why-list > li:hover .why-row { transform: translateX(.35rem); } }
-.why-expect { border: 1px solid var(--color-border); border-radius: 1.25rem; padding: 1.5rem; background: var(--color-surface); }
-@media (min-width: 768px) { .why-expect .expect-list { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .75rem 1.5rem; } }
-
 /* Technology & Tools page */
 .tech-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
 .tech-tile { display: flex; align-items: center; gap: .9rem; padding: 1rem 1.1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); transition: border-color .25s ease, transform .25s ease; }

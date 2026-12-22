@@ -1,20 +1,16 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
 import { BookAuditLink } from "@/components/ui/BookAuditLink";
-import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
+import { ctaLabels } from "@/lib/site";
+import { CheckIcon } from "@/components/ui/Icons";
 
 const points = [
-  { t: "Completely free", d: "A focused 10-minute conversation about your project." },
-  { t: "Flexible scheduling", d: "Pick any slot that suits you, across time zones." },
+  { t: "Completely free", d: "A focused 15-minute audit and strategy call about your business." },
+  { t: "Flexible scheduling", d: "We arrange a time that suits you, across time zones." },
   { t: "No obligation", d: "Honest advice you can act on, whether or not we work together." },
 ];
 
-const paths = [
-  { id: "general", t: "General Digital Project", d: "Websites, stores, marketing, video or branding." },
-  { id: "ai", t: "AI & Automation", d: "Agents, workflows, lead generation or CRM." },
-];
-
-/** Homepage free discovery session block, after pricing. Both paths use the same booking page. */
+/** Homepage free audit block with one large button that opens the request form. */
 export function BookAudit() {
   return (
     <section id="free-audit" aria-labelledby="audit-title" className="section scroll-mt-[var(--header-h)] border-t border-line">
@@ -26,20 +22,9 @@ export function BookAudit() {
               <SectionLabel>Free audit</SectionLabel>
               <h2 id="audit-title" className="t-h2 mt-6 max-w-[20ch]">Not Sure Where to Start? Let’s Find the Right Solution.</h2>
               <p className="t-lead mt-6 max-w-[34rem]">
-                Book a complimentary 10-minute discovery session. We’ll discuss your project, identify opportunities and help you understand the best next steps.
+                Book a free 15-minute audit and strategy call. We’ll look at where you are now, identify opportunities and help you understand the best next steps.
               </p>
-              <p className="mt-8 text-sm font-semibold text-subtle">Choose a consultation</p>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                {paths.map((p) => (
-                  <BookAuditLink key={p.id} className="audit-path" location={`home-audit-${p.id}`}>
-                    <span className="min-w-0">
-                      <span className="block font-display font-semibold">{p.t}</span>
-                      <span className="mt-1 block text-sm text-muted">{p.d}</span>
-                    </span>
-                    <ArrowRight className="shrink-0" />
-                  </BookAuditLink>
-                ))}
-              </div>
+              <BookAuditLink cta className="btn-audit-lg mt-9 max-sm:w-full" location="home-audit">{ctaLabels.auditLong}</BookAuditLink>
             </div>
             <Reveal className="lg:col-span-5">
               <ul className="space-y-4">

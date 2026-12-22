@@ -26,14 +26,14 @@ export const site = {
     phone: clean(process.env.NEXT_PUBLIC_CONTACT_PHONE) ?? "+1 716 363 9707",
     whatsapp: clean(process.env.NEXT_PUBLIC_WHATSAPP_URL) ?? "https://wa.me/17163639707",
     discord: clean(process.env.NEXT_PUBLIC_DISCORD_URL) ?? "https://discord.com/users/1323213896240205845",
-    /** Only publish a postal address once the client approves one. */
-    address: "347 5th Ave, Suite 1402, New York, NY 10016, USA" as string | null,
+    /** City only: the business has no physical address yet. */
+    address: "New York, United States" as string | null,
   },
   /**
-   * Single source for every "Book a Free Audit" button. Paste the Calendly event link into
-   * NEXT_PUBLIC_CALENDLY_URL. Until it is set, the buttons fall back to /contact.
+   * Every audit call to action opens the request form (AuditDialog), which emails the details to us.
+   * This address is the fallback for new tabs and visitors without JavaScript.
    */
-  bookingUrl: clean(process.env.NEXT_PUBLIC_CALENDLY_URL) ?? "https://calendly.com/devereuxdigitals1/free-business-audit",
+  auditHref: "/contact#book-audit",
   /** Shown in the footer. */
   location: "New York, United States",
   social: [
@@ -77,5 +77,6 @@ export const ctaLabels = {
   discuss: "Let’s Discuss Your Project",
   talk: "Let’s Talk",
   explore: "Explore Our Services",
-  audit: "Book a Free Audit",
+  audit: "Book a Free 15-Min Call",
+  auditLong: "Book a Free 15-Minute Audit & Strategy Call",
 } as const;

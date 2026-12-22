@@ -1,4 +1,5 @@
 import "server-only";
+import type { AuditData } from "./audit-schema";
 import type { EnquiryData } from "./enquiry-schema";
 import { serviceOptions } from "./enquiry-schema";
 
@@ -59,6 +60,53 @@ function serviceLabel(value: string): string {
 
 export interface EnquiryAttachment { filename: string; content: string }
 
+/** What is sent, whichever form it came from. */
+export interface OutgoingMessage {
+  type: "project_enquiry" | "audit_call";
+  replyTo: string;
+  subject: string;
+  text: string;
+  /** Raw fields for the webhook payload. */
+  fields: Record<string, unknown>;
+}
+
+function withoutInternals(data: Record<string, unknown>): Record<string, unknown> {
+  const fields = { ...data };
+  delete fields.nickname;
+  delete fields.startedAt;
+  delete fields.consent;
+  return fields;
+}
+
+export function auditMessage(d: AuditData): OutgoingMessage {
+  return {
+    type: "audit_call",
+    replyTo: d.email,
+    subject: `Free audit call request: ${oneLine(d.name)}`,
+    text: [
+      `New free audit and strategy call request`,
+      ``,
+      `Name: ${oneLine(d.name)}`,
+      `Email: ${oneLine(d.email)}`,
+      `Phone: ${oneLine(d.phone)}`,
+      `Needs help with: ${d.service}`,
+      `Website: ${oneLine(d.website) || "Not provided"}`,
+      `Monthly marketing budget: ${d.budget || "Not provided"}`,
+    ].join("\n"),
+    fields: withoutInternals(d),
+  };
+}
+
+export function enquiryMessage(d: EnquiryData): OutgoingMessage {
+  return {
+    type: "project_enquiry",
+    replyTo: d.email,
+    subject: `New enquiry: ${serviceLabel(d.service)}, ${oneLine(d.name)}`,
+    text: toPlainText(d),
+    fields: withoutInternals(d),
+  };
+}
+
 function toPlainText(d: EnquiryData): string {
   return [
     `New project enquiry`,
@@ -85,12 +133,12 @@ function toPlainText(d: EnquiryData): string {
 }
 
 /**
- * Sends the validated enquiry to whichever provider is configured (see .env.example):
+ * Sends the validated message to whichever provider is configured (see .env.example):
  *   1. Resend (RESEND_API_KEY + ENQUIRY_FROM_EMAIL + ENQUIRY_TO_EMAIL)
  *   2. Generic webhook (ENQUIRY_WEBHOOK_URL [+ ENQUIRY_WEBHOOK_SECRET]), Zapier, Make, n8n, CRM inbound URL
  * Secrets stay on the server; nothing here is exposed to the client bundle ("server-only").
  */
-export async function deliverEnquiry(data: EnquiryData, attachment?: EnquiryAttachment): Promise<DeliveryResult> {
+export async function deliverMessage(message: OutgoingMessage, attachment?: EnquiryAttachment): Promise<DeliveryResult> {
   const { RESEND_API_KEY, ENQUIRY_FROM_EMAIL, ENQUIRY_TO_EMAIL, ENQUIRY_WEBHOOK_URL, ENQUIRY_WEBHOOK_SECRET } = process.env;
 
   if (RESEND_API_KEY && ENQUIRY_FROM_EMAIL && ENQUIRY_TO_EMAIL) {
@@ -101,9 +149,9 @@ export async function deliverEnquiry(data: EnquiryData, attachment?: EnquiryAtta
         body: JSON.stringify({
           from: ENQUIRY_FROM_EMAIL,
           to: ENQUIRY_TO_EMAIL.split(",").map((s) => s.trim()).filter(Boolean),
-          reply_to: data.email,
-          subject: `New enquiry: ${serviceLabel(data.service)}, ${oneLine(data.name)}`.slice(0, 200),
-          text: toPlainText(data),
+          reply_to: message.replyTo,
+          subject: message.subject.slice(0, 200),
+          text: message.text,
           ...(attachment ? { attachments: [attachment] } : {}),
         }),
         signal: AbortSignal.timeout(10000),
@@ -115,10 +163,6 @@ export async function deliverEnquiry(data: EnquiryData, attachment?: EnquiryAtta
   }
 
   if (ENQUIRY_WEBHOOK_URL) {
-    const fields: Partial<EnquiryData> = { ...data };
-    delete fields.nickname;
-    delete fields.startedAt;
-    delete fields.consent;
     try {
       const res = await fetch(ENQUIRY_WEBHOOK_URL, {
         method: "POST",
@@ -127,9 +171,9 @@ export async function deliverEnquiry(data: EnquiryData, attachment?: EnquiryAtta
           ...(ENQUIRY_WEBHOOK_SECRET ? { "X-Webhook-Secret": ENQUIRY_WEBHOOK_SECRET } : {}),
         },
         body: JSON.stringify({
-          type: "project_enquiry",
+          type: message.type,
           receivedAt: new Date().toISOString(),
-          ...fields,
+          ...message.fields,
           attachment: attachment ?? null,
         }),
         signal: AbortSignal.timeout(10000),

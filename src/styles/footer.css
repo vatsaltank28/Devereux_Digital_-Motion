@@ -114,3 +114,24 @@
 /* Big wordmark: faint ink tint in light theme (white is invisible there) */
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .footer-wordmark { color: rgb(10 14 30 / 0.05); } }
 :root[data-theme="light"] .footer-wordmark { color: rgb(10 14 30 / 0.05); }
+
+/* "Based in the United States" card. Always dark, like the globe reference, in both themes. */
+.sf-globe { position: relative; overflow: hidden; width: 100%; max-width: 14rem; margin-top: .5rem; padding: .95rem .6rem 0; border: 1px solid rgb(255 255 255 / .12); border-radius: 1rem; background: radial-gradient(90% 60% at 50% 100%, rgb(47 95 255 / .28), transparent 75%), #07080c; color: #f7f8fa; text-align: center; }
+.sf-globe-title { font-family: var(--font-display); font-size: .92rem; font-weight: 600; line-height: 1.25; }
+.sf-globe-status { display: flex; align-items: center; justify-content: center; gap: .4rem; margin-top: .4rem; font-size: .6rem; font-weight: 600; letter-spacing: .04em; white-space: nowrap; text-transform: uppercase; color: #a5a9b2; }
+.sf-globe-status > span { flex: none; width: .4rem; height: .4rem; border-radius: 50%; background: #35c27b; }
+.sf-globe svg { display: block; width: 100%; height: auto; margin-top: .6rem; }
+.sf-globe svg path, .sf-globe svg circle { stroke-linecap: round; stroke-linejoin: round; }
+.sf-globe-grid { fill: none; stroke: rgb(255 255 255 / .17); stroke-width: .6; }
+.sf-globe-dots { fill: none; stroke: rgb(255 255 255 / .26); stroke-width: 1.1; }
+.sf-globe-land { fill: rgb(47 95 255 / .3); stroke: rgb(122 157 255 / .75); stroke-width: .7; }
+.sf-globe-usa { fill: none; stroke: #9db6ff; stroke-width: 1.4; }
+.sf-globe-halo { fill: rgb(47 95 255 / .55); }
+.sf-globe-pulse { fill: none; stroke: #7a9dff; stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+.sf-globe-lead { fill: none; stroke: #7a9dff; stroke-width: 1; }
+.sf-globe-tag { fill: #0b1020; stroke: #2f5fff; stroke-width: 1.2; }
+.sf-globe-label { fill: #fff; font-family: var(--font-body); font-size: 14px; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .sf-globe-pulse { animation: sf-pulse 2.6s ease-out infinite; }
+}
+@keyframes sf-pulse { from { transform: scale(.45); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }

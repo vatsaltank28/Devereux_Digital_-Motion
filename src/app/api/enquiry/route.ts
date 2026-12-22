@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { attachmentError, enquirySchema, flattenErrors, MAX_ATTACHMENT_BYTES } from "@/lib/enquiry-schema";
-import { deliverEnquiry, rateLimited, turnstileEnabled, verifyTurnstile, type EnquiryAttachment } from "@/lib/enquiry-server";
+import { AUDIT_FORM, auditSchema, type AuditData } from "@/lib/audit-schema";
+import { attachmentError, enquirySchema, flattenErrors, MAX_ATTACHMENT_BYTES, type EnquiryData } from "@/lib/enquiry-schema";
+import { auditMessage, deliverMessage, enquiryMessage, rateLimited, turnstileEnabled, verifyTurnstile, type EnquiryAttachment } from "@/lib/enquiry-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -27,6 +28,16 @@ function fromForm(form: FormData) {
   };
 }
 
+/** Same for the free audit call form. */
+function fromAuditForm(form: FormData) {
+  const text = (k: string) => { const v = form.get(k); return typeof v === "string" ? v : ""; };
+  return {
+    ...Object.fromEntries(["service", "name", "email", "website", "budget", "phone"].map((k) => [k, text(k)])),
+    nickname: text("bot-field"),
+    startedAt: Number(text("startedAt")) || undefined,
+  };
+}
+
 export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || undefined;
 
@@ -39,11 +50,13 @@ export async function POST(request: Request) {
 
   let payload: unknown;
   let file: File | undefined;
+  let isAudit = false;
   try {
     if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
       const form = await request.formData();
-      payload = fromForm(form);
-      const f = form.get("attachment");
+      isAudit = form.get("form-name") === AUDIT_FORM;
+      payload = isAudit ? fromAuditForm(form) : fromForm(form);
+      const f = isAudit ? null : form.get("attachment");
       if (f instanceof File && f.size > 0) file = f;
     } else {
       payload = await request.json();
@@ -52,7 +65,7 @@ export async function POST(request: Request) {
     return json({ ok: false, code: "bad_request", message: "We couldn’t read that submission. Please try again." }, 400);
   }
 
-  const parsed = enquirySchema.safeParse(payload);
+  const parsed = (isAudit ? auditSchema : enquirySchema).safeParse(payload);
   if (!parsed.success) {
     return json({ ok: false, code: "validation", message: "Please check the highlighted fields.", fieldErrors: flattenErrors(parsed.error) }, 422);
   }
@@ -80,7 +93,9 @@ export async function POST(request: Request) {
     attachment = { filename: file.name.replace(/[^\w.\- ]+/g, "_").slice(-120), content: Buffer.from(await file.arrayBuffer()).toString("base64") };
   }
 
-  const result = await deliverEnquiry(data, attachment);
+  // isAudit chose the schema above, so it also tells us which shape was parsed.
+  const message = isAudit ? auditMessage(data as AuditData) : enquiryMessage(data as EnquiryData);
+  const result = await deliverMessage(message, attachment);
 
   if (result.kind === "delivered") return json({ ok: true, delivered: true }, 200);
 
@@ -92,8 +107,8 @@ export async function POST(request: Request) {
   // No provider configured. Never pretend this succeeded.
   if (process.env.NODE_ENV !== "production") {
     console.info("[enquiry] DEV ONLY, no delivery provider configured; enquiry was NOT sent:", {
+      type: message.type,
       service: data.service,
-      messageLength: data.message.length,
     });
     return json({ ok: true, delivered: false, mode: "dev-not-delivered" }, 202);
   }

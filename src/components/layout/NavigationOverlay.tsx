@@ -209,7 +209,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
             <LinkButton href="/contact" arrow onClick={onClose} location="menu" className="w-full sm:w-auto">
               {ctaLabels.startProject}
             </LinkButton>
-            <BookAuditLink className="btn btn-secondary w-full sm:w-auto" location="menu">{ctaLabels.audit}</BookAuditLink>
+            <BookAuditLink cta className="w-full sm:w-auto" location="menu" onClick={onClose}>{ctaLabels.audit}</BookAuditLink>
             <AppIcons className="justify-center sm:justify-end" />
           </div>
         </div>

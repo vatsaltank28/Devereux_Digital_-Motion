@@ -64,7 +64,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div id="book-audit" className="scroll-mt-[calc(var(--header-h)+1rem)] lg:col-span-7">
           <ProjectEnquiryForm defaultService={service} selectedPackage={pkg} selectedAddOns={addons} />
         </div>
       </div>

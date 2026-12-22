@@ -45,7 +45,7 @@ export default function TermsPage() {
           <div className="mt-8 max-w-[46rem] space-y-10 text-[1.0625rem] leading-relaxed text-muted">
             <Section n={1} title="About these terms">
               <p>
-                These terms apply to your use of this website and to services provided by Devereux Digitals (“Devereux Digitals”, “we”, “us” or “our”), a digital services agency located at {site.contact.address}. By using this website or engaging our services, you agree to them. Where a written proposal or agreement exists for your project, that document takes priority over these terms.
+                These terms apply to your use of this website and to services provided by Devereux Digitals (“Devereux Digitals”, “we”, “us” or “our”), a digital services agency based in {site.contact.address}. By using this website or engaging our services, you agree to them. Where a written proposal or agreement exists for your project, that document takes priority over these terms.
               </p>
             </Section>
 

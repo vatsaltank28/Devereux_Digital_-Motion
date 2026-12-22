@@ -7,6 +7,8 @@ import { knowledge, serviceFromPath, startersFor } from "@/data/assistant";
 import { track } from "@/lib/analytics";
 import { createAssistant, type Answer, type AssistantAction, type AssistantLink } from "@/lib/assistant/engine";
 import { prefersReducedMotion } from "@/lib/capabilities";
+import { site } from "@/lib/site";
+import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import { ArrowRight, CloseIcon } from "@/components/ui/Icons";
 import { AssistantRobot } from "./AssistantRobot";
 
@@ -40,6 +42,9 @@ function AnswerLink({ link, onNavigate }: { link: AssistantLink; onNavigate: () 
       <ArrowRight size={14} />
     </>
   );
+  if (link.href === site.auditHref) {
+    return <BookAuditLink className="as-link" location="assistant" onClick={onNavigate}>{inner}</BookAuditLink>;
+  }
   if (link.href.startsWith("/")) {
     return (
       <Link href={link.href} className="as-link" onClick={onNavigate}>
