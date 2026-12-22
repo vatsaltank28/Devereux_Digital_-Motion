@@ -25,7 +25,7 @@ export const trustpilotReviews: TrustpilotReview[] = [
     country: "US",
     date: "2026-12-15",
     stars: 5,
-    service: "AI & Automation",
+    service: "AI Agents & Business Automation",
     url: "https://www.trustpilot.com/reviews/6b208b789214b7e61c3de5a1",
   },
   {

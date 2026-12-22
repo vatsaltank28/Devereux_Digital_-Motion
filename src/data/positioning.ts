@@ -19,9 +19,9 @@ export const positioning: PositioningGroup[] = [
     id: "automate",
     title: "Automate",
     description: "AI agents, intelligent systems and automated workflows that help businesses handle customer interactions, capture leads and streamline operations.",
-    summary: "AI & Automation Solutions",
+    summary: "AI Agents & Business Automation",
     items: solutionLinks,
-    cta: { label: "Explore AI & Automation", href: AI_HUB },
+    cta: { label: "Explore AI Agents & Business Automation", href: AI_HUB },
   },
   {
     id: "grow",

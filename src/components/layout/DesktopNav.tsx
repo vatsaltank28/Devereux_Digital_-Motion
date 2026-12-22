@@ -75,7 +75,7 @@ function Dropdown({ id, label, open, active, onOpen, onToggle, onLeave, onDismis
 }
 
 /**
- * Always visible desktop navigation (lg and up) with AI & Automation, Services and Work dropdowns.
+ * Always visible desktop navigation (lg and up) with AI Agents & Business Automation, Services and Work dropdowns.
  * Closes on Escape, outside click, focus leaving, or navigation (state is tied to the path it opened on).
  */
 export function DesktopNav({ data }: { data: DesktopNavData }) {
@@ -197,14 +197,14 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
           </div>
         </Dropdown>
 
-        {/* Careers & Partners lives in the footer and mobile menu: the bar has no room for it at any width. */}
+        {/* Insights shows from 1440px: the AI menu name needs the room below that. Careers & Partners lives in the footer and mobile menu: the bar has no room for it at any width. */}
         {[
           { label: "Insights & Guides", href: "/insights" },
           { label: "About Us", href: "/about" },
           { label: "Reviews", href: "/reviews" },
           { label: "Contact", href: "/contact" },
         ].map((l) => (
-          <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" ? "max-xl:hidden" : l.href === "/reviews" ? "max-[1365px]:hidden" : undefined}>
+          <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" ? "max-[1439px]:hidden" : l.href === "/reviews" ? "max-[1365px]:hidden" : undefined}>
             <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>
               {l.label}
             </Link>

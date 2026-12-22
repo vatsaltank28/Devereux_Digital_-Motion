@@ -2,7 +2,7 @@ import type { SolutionSlug } from "./aiSolutions";
 import type { Faq } from "./types";
 
 /**
- * Content for the unified AI & Automation Solutions page (/services/ai-business-solutions).
+ * Content for the unified AI Agents & Business Automation page (/services/ai-business-solutions).
  * Use cases and the demo workflow are illustrations, not deployed client systems, and are labelled
  * as such on the page. No metrics, prices or timelines are stated beyond the existing pricing data.
  */
@@ -14,7 +14,7 @@ export type AiIcon =
 
 export const aiHero = {
   eyebrow: "Make AI do more of the work",
-  title: "AI & Automation Solutions",
+  title: "AI Agents & Business Automation",
   description:
     "We design and implement intelligent AI agents and automation systems that streamline operations, improve customer experiences and help businesses scale smarter.",
   note: "Not every problem needs AI. We start by mapping a real workflow and only automate where it genuinely saves effort.",

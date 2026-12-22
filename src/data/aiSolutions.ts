@@ -2,7 +2,7 @@ import type { AiIcon } from "./aiAutomation";
 import type { Faq } from "./types";
 
 /**
- * AI & Automation: the six service pages at /business-solutions/[slug].
+ * AI Agents & Business Automation: the six service pages at /business-solutions/[slug].
  *
  * CLIENT TO CONFIRM: prices, minute allowances, typical timelines and the tool lists. Prices follow the
  * reference site the client supplied, reduced by 20% at the client’s request (rounded to the nearest 49 or 99).

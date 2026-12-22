@@ -33,7 +33,7 @@ export const homeStage: StageContent = {
       { title: "Paid Advertising", href: "/services/paid-advertising" },
       { title: "Ecommerce Solutions", href: "/services/ecommerce-solutions" },
       { title: "Video & Content", href: "/services/video-content" },
-      { title: "AI & Automation Solutions", href: "/services/ai-business-solutions" },
+      { title: "AI Agents & Business Automation", href: "/services/ai-business-solutions" },
       { title: "Branding & Creative Design", href: "/services/branding-creative-design" },
     ],
   },

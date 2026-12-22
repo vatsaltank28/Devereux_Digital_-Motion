@@ -303,8 +303,8 @@ export const services: Service[] = [
     slug: "ai-business-solutions",
     bestFor: "Businesses, startups, service providers, ecommerce brands, online platforms and organizations.",
     number: "06",
-    title: "AI & Automation Solutions",
-    shortTitle: "AI & Automation",
+    title: "AI Agents & Business Automation",
+    shortTitle: "AI Agents & Business Automation",
     shortDescription:
       "Transform the way you operate with intelligent AI systems, automated workflows and custom-built solutions designed to reduce manual work, improve customer experiences and create more efficient operations.",
     heroHeadline: "Practical automation for the work that slows your team down.",
@@ -347,7 +347,7 @@ export const services: Service[] = [
       "Ongoing support needs",
     ],
     packages: [],
-    seoTitle: "AI & Automation Solutions",
+    seoTitle: "AI Agents & Business Automation",
     seoDescription:
       "AI voice agents, chat and WhatsApp agents, workflow automation, lead generation, CRM setup and custom AI tools from Devereux Digitals.",
     status: "published",

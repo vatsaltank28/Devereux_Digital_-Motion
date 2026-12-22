@@ -1,4 +1,4 @@
-/* AI & Automation pages (/services/ai-business-solutions). Every rule is scoped under .ai-page; uses existing tokens. */
+/* AI Agents & Business Automation pages (/services/ai-business-solutions). Every rule is scoped under .ai-page; uses existing tokens. */
 .ai-page .ai-section { padding-block: clamp(4rem, 8vw, 7rem); }
 .ai-page .ai-tint { background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 5%, var(--color-bg)), var(--color-bg)); }
 .ai-page .ai-sub { font-size: 1.0625rem; line-height: 1.65; color: var(--color-text-muted); }

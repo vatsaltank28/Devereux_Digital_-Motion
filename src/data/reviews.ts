@@ -78,7 +78,7 @@ const data: Record<string, { label: string; items: Omit<Review, "service">[] }> 
     ],
   },
   "ai-business-solutions": {
-    label: "AI & Automation",
+    label: "AI Agents & Business Automation",
     items: [
       r("Samuel Cooper", "Founder, Cooper Business Services", "We had a lot of repetitive tasks that were taking up time every day. The automation solution helped us organize some of those processes and made things easier for the team to manage."),
       r("Natalie Adams", "Operations Manager, Adams Consulting", "The CRM setup was exactly what we needed. Before, keeping track of inquiries and follow ups was becoming difficult. Having a more organized system has made our workflow much better."),

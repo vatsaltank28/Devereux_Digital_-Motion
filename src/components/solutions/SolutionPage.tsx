@@ -92,7 +92,7 @@ function Pricing({ s }: { s: AiSolution }) {
   );
 }
 
-/** One AI & Automation service page. Section order follows the other service pages. */
+/** One AI Agents & Business Automation service page. Section order follows the other service pages. */
 export function SolutionPage({ solution: s }: { solution: AiSolution }) {
   const i = aiSolutions.indexOf(s);
   const prev = aiSolutions[(i + aiSolutions.length - 1) % aiSolutions.length]!;
@@ -197,7 +197,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         </div>
       </section>
 
-      <ReviewWall reviews={getReviews("ai-business-solutions")} serviceTitle="AI & automation" />
+      <ReviewWall reviews={getReviews("ai-business-solutions")} serviceTitle="AI Agents & Business Automation" />
 
       <section id="faqs" aria-labelledby="faq-title" className="ai-section border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
@@ -218,7 +218,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         </div>
       </section>
 
-      <nav aria-label="Other AI and automation services" className="border-t border-line">
+      <nav aria-label="Other AI agent and automation services" className="border-t border-line">
         <div className="wrap-wide grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           {[{ dir: "Previous service", x: prev }, { dir: "Next service", x: next }].map(({ dir, x }, k) => (
             <Link key={dir} href={solutionHref(x.slug)} className="arrow-host group flex items-center justify-between gap-6 py-8 transition-colors hover:text-accent-bright sm:px-8 sm:first:pl-0 sm:last:pr-0">

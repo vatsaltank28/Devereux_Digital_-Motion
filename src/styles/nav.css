@@ -40,3 +40,9 @@
 .nav-item[aria-current="page"] { background: color-mix(in srgb, var(--color-accent) 16%, transparent); border-color: color-mix(in srgb, var(--color-accent) 40%, transparent); }
 .nav-item-here { flex: none; font-size: .72rem; font-weight: 600; color: var(--color-accent-bright); }
 @media (min-width: 1440px) { .dnav-link { padding: 0 .7rem; } .dnav-link.is-active::after { left: .7rem; right: .7rem; } }
+/* The long AI menu name needs tighter tabs until there is room at 1600px. */
+@media (min-width: 1440px) and (max-width: 1599px) {
+  .dnav-list { gap: 0; }
+  .dnav-link { padding: 0 .4rem; font-size: .86rem; }
+  .dnav-link.is-active::after { left: .4rem; right: .4rem; }
+}

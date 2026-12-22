@@ -103,7 +103,7 @@ const home = (sortOrder: number, question: string, answer: string): Faq => ({ id
 
 /** Homepage FAQ. Answers stay consistent with the proposal-led policies above. */
 export const homeFaqs: Faq[] = [
-  home(1, "What services do you offer?", "Web design and development, digital and sales marketing, paid advertising, ecommerce, video and content, AI and automation solutions, and branding and creative design. You can use one service or combine several."),
+  home(1, "What services do you offer?", "Web design and development, digital and sales marketing, paid advertising, ecommerce, video and content, AI agents and business automation, and branding and creative design. You can use one service or combine several."),
   home(2, "How does the project process work?", "We move through five stages: Discover, Strategize, Create, Refine, and Launch & Grow. You review the work at agreed checkpoints along the way."),
   home(3, "How long does a project usually take?", "It depends on scope and on how quickly feedback and content arrive. We confirm a realistic schedule in the written proposal before work begins."),
   home(4, "What is the estimated project cost?", "Every project is scoped individually. Your proposal sets out what is included, what is not, and how payment is structured."),

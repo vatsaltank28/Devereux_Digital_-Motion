@@ -11,7 +11,7 @@ export type InsightCategory = "web" | "ecommerce" | "automation" | "software";
 export const insightCategories: { id: InsightCategory; label: string; short: string; service: string; blurb: string }[] = [
   { id: "web", label: "Website Design & Development", short: "Websites", service: "web-design-development", blurb: "For when the site is live but the enquiries are not." },
   { id: "ecommerce", label: "Ecommerce Development", short: "Ecommerce", service: "ecommerce-solutions", blurb: "From the first product view to the second order." },
-  { id: "automation", label: "AI Automation & Business Systems", short: "AI & Automation", service: "ai-business-solutions", blurb: "Where automation earns its place, and where it doesn't." },
+  { id: "automation", label: "AI Automation & Business Systems", short: "AI Agents & Business Automation", service: "ai-business-solutions", blurb: "Where automation earns its place, and where it doesn't." },
   { id: "software", label: "Web Applications & Custom Software", short: "Custom Software", service: "ai-business-solutions", blurb: "When spreadsheets and off the shelf tools run out." },
 ];
 

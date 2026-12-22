@@ -6,7 +6,7 @@ export const navDesc: Record<string, string> = {
 
 const AI_SLUG = "ai-business-solutions";
 
-/** Service groups in the Services menus and footer. AI & Automation has its own menu, so it is not repeated here. */
+/** Service groups in the Services menus and footer. AI Agents & Business Automation has its own menu, so it is not repeated here. */
 export const serviceGroups: { title: string; slugs: string[] }[] = [
   { title: "Win customers online", slugs: ["web-design-development", "ecommerce-solutions"] },
   { title: "Get more Leads, Sales and Bookings", slugs: ["digital-marketing", "paid-advertising"] },

@@ -53,7 +53,7 @@ function SectionHead({ id, label, title, text, center }: { id: string; label: st
   );
 }
 
-/** The unified AI & Automation Solutions page: every AI service, demo and price in one place. Other services keep ServicePageTemplate; nothing here is shared with them. */
+/** The unified AI Agents & Business Automation page: every AI service, demo and price in one place. Other services keep ServicePageTemplate; nothing here is shared with them. */
 export function AiAutomationPage({ service }: { service: Service }) {
   const price = getPricing(SLUG);
   const crm = serviceWork[SLUG]?.find((m) => m.src.endsWith("04.jpg"));
@@ -86,7 +86,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             <p className="hero-rise t-body mt-4" style={{ animationDelay: "0.5s" }}>{aiHero.note}</p>
             <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.6s" }}>
               <BookAuditLink cta className="max-sm:w-full" location="ai-hero">
-                Book an AI &amp; Automation Audit
+                Book a Free Automation Audit
               </BookAuditLink>
               <a href="#ai-services" className="btn btn-secondary max-sm:w-full">See every service and demo</a>
             </div>
@@ -139,7 +139,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
           <SectionHead
             id="ai-cases-title"
             label="Use cases"
-            title="AI & automation in action"
+            title="AI agents & automation in action"
             text="Watch each task go from the old way to the automated way. Illustrative examples, not client deployments."
           />
           <UseCaseInfographics />
@@ -295,7 +295,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <BookAuditLink cta className="max-sm:w-full" location="ai-final-cta">
-                Book your free AI &amp; automation audit
+                Book your free automation audit
               </BookAuditLink>
               <Link href={`/contact?service=${SLUG}`} className="btn btn-secondary max-sm:w-full">Send an enquiry</Link>
             </div>

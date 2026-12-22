@@ -11,7 +11,7 @@ export const serviceOptions = [
 
 const serviceValues = new Set<string>(serviceOptions.map((o) => o.value));
 
-/** Shown when "AI & Automation Solutions" is selected. */
+/** Shown when "AI Agents & Business Automation" is selected. */
 export const aiNeedOptions = ["AI Voice Agents", "AI Chatbots", "Workflow Automation", "AI Lead Generation", "CRM Automation", "Custom AI Development"] as const;
 
 /** One optional file. Kept under the request size limit of serverless hosts (about 4.5 MB). */

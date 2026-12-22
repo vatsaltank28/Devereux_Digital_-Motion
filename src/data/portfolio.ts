@@ -21,7 +21,7 @@ export type PortfolioCategory = "web" | "ecommerce" | "ai" | "branding" | "marke
 export const portfolioCategories: { id: PortfolioCategory; label: string; service: string }[] = [
   { id: "web", label: "Web Design", service: "web-design-development" },
   { id: "ecommerce", label: "Ecommerce", service: "ecommerce-solutions" },
-  { id: "ai", label: "AI Automation", service: "ai-business-solutions" },
+  { id: "ai", label: "AI Agents & Business Automation", service: "ai-business-solutions" },
   { id: "branding", label: "Branding", service: "branding-creative-design" },
   { id: "marketing", label: "Marketing & Advertising", service: "digital-marketing" },
   { id: "video", label: "Video & Content", service: "video-content" },

@@ -52,9 +52,9 @@ export interface NavItem {
 }
 
 /** Short name of the unified AI offering, used in every menu, breadcrumb and footer. */
-export const AI_NAV_LABEL = "AI & Automation";
+export const AI_NAV_LABEL = "AI Agents & Business Automation";
 /** Full name, used as the page heading and in titles. */
-export const AI_FULL_LABEL = "AI & Automation Solutions";
+export const AI_FULL_LABEL = "AI Agents & Business Automation";
 
 /** Primary navigation (client reference: Home, Services, About Us, Contact, Work added per PRD §6). */
 export const primaryNav: NavItem[] = [
