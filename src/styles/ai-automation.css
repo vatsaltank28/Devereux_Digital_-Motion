@@ -1,4 +1,4 @@
-/* AI Automation page only (/services/ai-business-solutions). Every rule is scoped under .ai-page; uses existing tokens. */
+/* AI & Automation pages (/services/ai-business-solutions). Every rule is scoped under .ai-page; uses existing tokens. */
 .ai-page .ai-section { padding-block: clamp(4rem, 8vw, 7rem); }
 .ai-page .ai-tint { background: linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 5%, var(--color-bg)), var(--color-bg)); }
 .ai-page .ai-sub { font-size: 1.0625rem; line-height: 1.65; color: var(--color-text-muted); }
@@ -29,12 +29,7 @@
 .ai-page .ai-hv-cap { margin-top: 1rem; text-align: center; font-size: .75rem; color: var(--color-text-subtle); }
 @media (max-width: 30rem) { .ai-page .ai-hv-node { flex-direction: column; gap: .3rem; font-size: .76rem; } }
 
-/* Three pillars */
-.ai-page .ai-pillars { display: grid; gap: 1rem; }
-@media (min-width: 64rem) { .ai-page .ai-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; } }
-.ai-page .ai-pillar { display: flex; flex-direction: column; width: 100%; padding: clamp(1.4rem, 2.5vw, 2rem); border: 1px solid var(--color-border); border-radius: calc(var(--radius-card) + 2px);
-  background: var(--color-surface); transition: border-color .25s, transform .25s; }
-.ai-page .ai-pillar:hover { border-color: color-mix(in srgb, var(--color-accent-bright) 45%, var(--color-border)); transform: translateY(-3px); }
+/* Capability lists */
 .ai-page .ai-ticks { display: grid; gap: .5rem; font-size: .94rem; }
 .ai-page .ai-ticks li { position: relative; padding-left: 1.5rem; }
 .ai-page .ai-ticks li::before { content: ""; position: absolute; left: .15rem; top: .5em; width: .7rem; height: .38rem; border-left: 2px solid var(--color-accent-bright); border-bottom: 2px solid var(--color-accent-bright); transform: rotate(-45deg); }
@@ -118,14 +113,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ai-page .ai-hv-line::after { animation: none; }
-  .ai-page .ai-pillar, .ai-page .ai-more-arrow { transition: none; }
-  .ai-page .ai-pillar:hover { transform: none; }
+  .ai-page .ai-more-arrow { transition: none; }
 }
 
-/* Pillar links, platforms and the pricing guide */
-.ai-page .ai-pillar-links { display: grid; gap: .15rem; margin-top: 1.25rem; }
-.ai-page .ai-pillar-links a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; font-size: .92rem; font-weight: 600; color: var(--color-accent-bright); }
-.ai-page .ai-pillar-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Platforms and the pricing guide */
 .ai-guide { display: grid; gap: 1rem; }
 @media (min-width: 60rem) { .ai-guide { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .ai-guide > li { display: flex; flex-direction: column; padding: clamp(1.35rem, 2.5vw, 1.9rem); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
@@ -136,3 +127,10 @@
 .ai-terms dd { margin: 0; max-width: 44rem; line-height: 1.6; color: var(--color-text-muted); }
 @media (min-width: 48rem) { .ai-terms > div { grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 2rem; } }
 .ai-guide .sp-price { font-size: clamp(1.45rem, 2.2vw, 1.85rem); line-height: 1.15; }
+
+/* Service rows: what it does on the left, its own demo on the right */
+.ai-page .ai-svcs { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.ai-page .ai-svc { display: grid; gap: 2rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+@media (min-width: 64rem) { .ai-page .ai-svc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; } }
+.ai-page .ai-svc-ticks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ai-page .ai-svcs + .ai-more { margin-top: clamp(2.5rem, 5vw, 4rem); }

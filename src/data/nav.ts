@@ -4,12 +4,17 @@ import { activeCategories, realProjects as portfolio, type PortfolioCategory } f
 export const navDesc: Record<string, string> = {
 };
 
-/** Service groups shared by the desktop mega menu and the mobile menu. */
+const AI_SLUG = "ai-business-solutions";
+
+/** Service groups in the Services menus and footer. AI & Automation has its own menu, so it is not repeated here. */
 export const serviceGroups: { title: string; slugs: string[] }[] = [
-  { title: "Win customers online", slugs: ["ai-business-solutions", "web-design-development", "ecommerce-solutions"] },
+  { title: "Win customers online", slugs: ["web-design-development", "ecommerce-solutions"] },
   { title: "Get more Leads, Sales and Bookings", slugs: ["digital-marketing", "paid-advertising"] },
   { title: "Grow your brand", slugs: ["branding-creative-design", "video-content"] },
 ];
+
+/** All seven services, for pages that present the complete offering. */
+export const allServiceGroups = serviceGroups.map((g, i) => (i === 0 ? { ...g, slugs: [AI_SLUG, ...g.slugs] } : g));
 
 const workBlurb: Record<PortfolioCategory, string> = {
   web: "Websites and redesigns built to convert.",

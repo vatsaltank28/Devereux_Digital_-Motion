@@ -382,7 +382,7 @@ export function ProjectEnquiryForm({
           </div>
           {selectedServices.includes(AI_SERVICE) && (
             <div className="field" role="group" aria-labelledby={id("aiNeeds-label")}>
-              <p id={id("aiNeeds-label")} className="field-label">Which AI solutions interest you? {optional}</p>
+              <p id={id("aiNeeds-label")} className="field-label">Which AI & automation services interest you? {optional}</p>
               <input type="hidden" name="aiNeeds" value={values.aiNeeds.join(", ")} />
               <div className="chip-group mt-1">
                 {aiNeedOptions.map((o) => (

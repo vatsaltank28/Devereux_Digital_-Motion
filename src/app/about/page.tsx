@@ -7,7 +7,7 @@ import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { publishedServices } from "@/data/services";
-import { serviceGroups } from "@/data/nav";
+import { allServiceGroups } from "@/data/nav";
 import { howWeWork } from "@/data/home";
 import { ProcessSteps } from "@/components/services/ProcessSteps";
 import { LinkButton } from "@/components/ui/Button";
@@ -51,7 +51,7 @@ const principles = [
   { title: "Progress", body: "Digital experiences should evolve as businesses, technologies and customer expectations change." },
 ];
 
-const capabilities = serviceGroups.map((g) => ({
+const capabilities = allServiceGroups.map((g) => ({
   title: g.title,
   items: g.slugs.flatMap((slug) => publishedServices.filter((s) => s.slug === slug)),
 }));

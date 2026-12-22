@@ -4,7 +4,7 @@ import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { AI_NAV_LABEL, primaryNav, site, ctaLabels } from "@/lib/site";
+import { AI_FULL_LABEL, AI_NAV_LABEL, primaryNav, site, ctaLabels } from "@/lib/site";
 import { getService } from "@/data/services";
 import { solutionLinks } from "@/data/aiSolutions";
 import { navDesc, serviceGroups, workLinks } from "@/data/nav";
@@ -114,7 +114,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
           ))}
         </ul>
       </div>
-      <Link href="/services/ai-business-solutions" onClick={onClose} className="menu-all">See AI automation in action <ArrowRight /></Link>
+      <Link href="/services/ai-business-solutions" onClick={onClose} className="menu-all">Explore {AI_FULL_LABEL} <ArrowRight /></Link>
     </div>
   );
 
@@ -172,7 +172,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
                 {primaryNav.map((link, i) => {
                   const panel = panels[link.label];
                   const isOpen = expanded === link.label;
-                  const id = `menu-panel-${link.label.toLowerCase().replace(/\s+/g, "-")}`;
+                  const id = `menu-panel-${link.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
                   return (
                     <li key={link.href} className="menu-item border-b border-line" style={{ "--i": i } as React.CSSProperties}>
                       {panel ? (

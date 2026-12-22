@@ -22,9 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!service) return {};
   if (service.slug === AI_SLUG) {
     return buildMetadata({
-      title: "AI Automation Services",
-      description:
-        "Explore AI automation services from Devereux Digitals. Custom AI agents, business workflow automation and intelligent marketing systems designed to streamline operations.",
+      title: service.seoTitle,
+      description: service.seoDescription,
       path: `/services/${AI_SLUG}`,
     });
   }

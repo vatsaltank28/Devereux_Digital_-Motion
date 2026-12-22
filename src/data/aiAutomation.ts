@@ -2,7 +2,7 @@ import type { SolutionSlug } from "./aiSolutions";
 import type { Faq } from "./types";
 
 /**
- * Content for the AI Automation service page (/services/ai-business-solutions).
+ * Content for the unified AI & Automation Solutions page (/services/ai-business-solutions).
  * Use cases and the demo workflow are illustrations, not deployed client systems, and are labelled
  * as such on the page. No metrics, prices or timelines are stated beyond the existing pricing data.
  */
@@ -13,8 +13,8 @@ export type AiIcon =
   | "phone" | "trend" | "pipeline";
 
 export const aiHero = {
-  eyebrow: "AI Automation & Intelligent Systems",
-  title: "Make AI do more of the work.",
+  eyebrow: "Make AI do more of the work",
+  title: "AI & Automation Solutions",
   description:
     "We design and implement intelligent AI agents and automation systems that streamline operations, improve customer experiences and help businesses scale smarter.",
   note: "Not every problem needs AI. We start by mapping a real workflow and only automate where it genuinely saves effort.",
@@ -38,7 +38,7 @@ export const aiPillars: AiPillar[] = [
     id: "ai-agents",
     number: "01",
     icon: "chat",
-    title: "AI Agents & Customer Experience",
+    title: "AI Agents",
     description:
       "Intelligent AI agents that interact with customers and leads, answer questions, qualify prospects, manage enquiries and assist with bookings around the clock.",
     capabilities: [
@@ -60,10 +60,10 @@ export const aiPillars: AiPillar[] = [
     solutions: ["ai-voice-agents", "ai-chat-whatsapp-agents"],
   },
   {
-    id: "workflow-automation",
+    id: "business-automation",
     number: "02",
     icon: "flow",
-    title: "Business Process & Workflow Automation",
+    title: "Business Automation",
     description:
       "Connect the applications you already use and automate repetitive operational tasks, reducing manual work and simplifying business processes.",
     capabilities: [
@@ -89,7 +89,7 @@ export const aiPillars: AiPillar[] = [
     id: "marketing-automation",
     number: "03",
     icon: "spark",
-    title: "AI Marketing & Content Automation",
+    title: "Marketing Automation",
     description:
       "Systems that streamline content creation, marketing workflows and customer engagement while keeping your branding and communication standards.",
     capabilities: [
@@ -110,7 +110,7 @@ export const aiPillars: AiPillar[] = [
   },
 ];
 
-/** Outcomes by team. The features behind them are listed once, in the three pillars above. */
+/** Outcomes by team. The features behind them are listed once, in the three groups above. */
 export const aiCapabilities: { icon: AiIcon; title: string; text: string }[] = [
   { icon: "support", title: "Customer support", text: "Common questions answered straight away, at any hour." },
   { icon: "lead", title: "Sales", text: "New leads sorted, so your team calls the right people first." },

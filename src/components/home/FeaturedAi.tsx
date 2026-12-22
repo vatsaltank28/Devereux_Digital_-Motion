@@ -15,7 +15,7 @@ export function FeaturedAi() {
             <h2 id="home-ai-title" className="t-h2 mt-4 max-w-[20ch]">Put the repetitive work on autopilot.</h2>
             <p className="mt-4 max-w-[38rem] text-muted">Six AI solutions that answer customers, follow up leads and connect the tools you already use.</p>
           </div>
-          <Link href={AI_HUB} className="btn btn-primary max-sm:w-full"><span>Explore AI Solutions</span><ArrowRight /></Link>
+          <Link href={AI_HUB} className="btn btn-primary max-sm:w-full"><span>Explore AI &amp; Automation</span><ArrowRight /></Link>
         </div>
         <ul className="home-ai mt-8">
           {aiSolutions.map((s) => (

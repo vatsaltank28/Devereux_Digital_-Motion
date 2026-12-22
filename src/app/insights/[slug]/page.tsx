@@ -131,7 +131,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
 
             <section id="faqs" aria-labelledby="faqs-h" className="art-section">
               <h2 id="faqs-h">Frequently asked questions</h2>
-              <FAQAccordion faqs={a.faqs.map((f, i) => ({ id: `${a.slug}-${i}`, question: f.q, answer: f.a, sortOrder: i }))} />
+              <FAQAccordion faqs={a.faqs.map((f, i) => ({ id: `${a.slug}-${i}`, question: f.q, answer: f.a, sortOrder: i }))} initialCount={2} />
             </section>
 
             <section id="conclusion" aria-labelledby="conclusion-h" className="art-section">

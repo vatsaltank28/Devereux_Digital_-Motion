@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DesktopNavData } from "@/data/navMenu";
 import { NavItem } from "./NavItem";
-import { AI_NAV_LABEL } from "@/lib/site";
+import { AI_FULL_LABEL, AI_NAV_LABEL } from "@/lib/site";
 import { cn } from "@/lib/cn";
+
+const AI_HUB = "/services/ai-business-solutions";
 
 type MenuId = "services" | "solutions" | "work";
 
@@ -73,7 +75,7 @@ function Dropdown({ id, label, open, active, onOpen, onToggle, onLeave, onDismis
 }
 
 /**
- * Always visible desktop navigation (lg and up) with AI Solutions, Services and Work dropdowns.
+ * Always visible desktop navigation (lg and up) with AI & Automation, Services and Work dropdowns.
  * Closes on Escape, outside click, focus leaving, or navigation (state is tied to the path it opened on).
  */
 export function DesktopNav({ data }: { data: DesktopNavData }) {
@@ -121,7 +123,7 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
   return (
     <nav ref={navRef} aria-label="Primary" className="dnav">
       <ul className="dnav-list">
-        <Dropdown id="solutions" label={AI_NAV_LABEL} active={isActive("/business-solutions")} {...handlers("solutions")}>
+        <Dropdown id="solutions" label={AI_NAV_LABEL} active={isActive("/business-solutions") || isActive(AI_HUB)} {...handlers("solutions")}>
           <div className="mega-inner">
             <div>
               <p className="mega-group">Save time with AI</p>
@@ -140,12 +142,12 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
               <Link href="/contact?service=ai-business-solutions" onClick={close} className="mega-cta-btn">Get a free consultation <span aria-hidden="true">→</span></Link>
             </div>
             <div className="mega-foot">
-              <Link href="/services/ai-business-solutions" onClick={close} className="mega-foot-link">See AI automation in action <span aria-hidden="true">→</span></Link>
+              <Link href={AI_HUB} onClick={close} className="mega-foot-link">Explore {AI_FULL_LABEL}: every demo and price <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </Dropdown>
 
-        <Dropdown id="services" label="Services" active={isActive("/services")} {...handlers("services")}>
+        <Dropdown id="services" label="Services" active={isActive("/services") && !isActive(AI_HUB)} {...handlers("services")}>
           <div className="mega-inner">
             <div className="mega-cols">
               {data.groups.map((g) => (

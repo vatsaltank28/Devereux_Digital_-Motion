@@ -68,7 +68,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       <ReviewWall reviews={reviews} serviceTitle={service.shortTitle} />
       {faqs.length > 0 && (
         <ServiceSection id="faqs" label="FAQs" title="Questions, answered">
-          <FAQAccordion faqs={faqs} />
+          <FAQAccordion faqs={faqs} initialCount={2} />
         </ServiceSection>
       )}
       <ServiceCTA service={service} />

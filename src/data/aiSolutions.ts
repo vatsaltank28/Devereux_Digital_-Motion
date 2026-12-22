@@ -2,7 +2,7 @@ import type { AiIcon } from "./aiAutomation";
 import type { Faq } from "./types";
 
 /**
- * AI Solutions: the six solution pages at /business-solutions/[slug].
+ * AI & Automation: the six service pages at /business-solutions/[slug].
  *
  * CLIENT TO CONFIRM: prices, minute allowances, typical timelines and the tool lists. Prices follow the
  * reference site the client supplied, reduced by 20% at the client’s request (rounded to the nearest 49 or 99).
@@ -12,6 +12,8 @@ import type { Faq } from "./types";
 /** Overview page for the whole group (the existing AI service page). */
 export const AI_HUB = "/services/ai-business-solutions";
 export const solutionHref = (slug: string) => `/business-solutions/${slug}`;
+/** Enquiry form link with the AI service and the chosen option already selected. */
+export const solutionEnquiry = (pkg: string) => `/contact?${new URLSearchParams({ service: "ai-business-solutions", package: pkg })}`;
 
 export interface SolutionTool { name: string; logo: string; note: string }
 export interface SolutionPlan { name: string; price: number; bestFor: string; features: string[]; popular?: boolean }
@@ -33,6 +35,8 @@ export interface AiSolution {
   menu: string;
   headline: string;
   description: string;
+  /** The everyday problem it solves, shown on the overview page. */
+  problem: string;
   bestFor: string;
   timeline: string;
   included: Point[];
@@ -133,6 +137,7 @@ export const aiSolutions: AiSolution[] = [
     menu: "Never miss a call again. Book more jobs, even at 2am",
     headline: "Every call answered. Even at 2am.",
     description: "A voice agent that picks up, answers questions, qualifies the caller and books the appointment, then passes anything complex to your team.",
+    problem: "Calls go unanswered in the evening, at weekends and when the line is busy, and those callers try someone else.",
     bestFor: "Clinics, home services, real estate, restaurants",
     timeline: "2 to 3 weeks",
     included: [
@@ -172,6 +177,7 @@ export const aiSolutions: AiSolution[] = [
     menu: "Answer leads in seconds on web, WhatsApp and Instagram",
     headline: "One assistant. Every inbox.",
     description: "An AI chat agent trained on your services, prices and policies. It replies on your website, WhatsApp, Instagram and Messenger, and hands warm leads to your team.",
+    problem: "The same questions arrive in several inboxes, and slow replies cost you leads.",
     bestFor: "Ecommerce, clinics, service businesses",
     timeline: "1 to 2 weeks",
     included: [
@@ -211,6 +217,7 @@ export const aiSolutions: AiSolution[] = [
     menu: "Get hours back every week. Busywork runs itself",
     headline: "Busywork that runs itself.",
     description: "We replace copying, pasting and chasing with workflows that move leads, orders, invoices and reports between your tools automatically.",
+    problem: "Your team spends hours copying, pasting and chasing between tools.",
     bestFor: "Agencies, ecommerce, operations teams",
     timeline: "1 to 3 weeks",
     included: [
@@ -253,6 +260,7 @@ export const aiSolutions: AiSolution[] = [
     menu: "A steady flow of qualified leads without cold calling",
     headline: "More of the right conversations.",
     description: "We find businesses that match your ideal customer, research them, send personal outreach and bring interested replies straight to you.",
+    problem: "Finding and researching the right prospects by hand takes time away from selling.",
     bestFor: "B2B services, agencies, consultants, brokers",
     timeline: "2 to 3 weeks",
     included: [
@@ -295,6 +303,7 @@ export const aiSolutions: AiSolution[] = [
     menu: "See every deal clearly and stop leads slipping away",
     headline: "See every deal. Lose fewer of them.",
     description: "A CRM set up around how you actually sell, with clear stages, automatic follow ups and a dashboard that shows what needs attention.",
+    problem: "Deals live in spreadsheets or a messy CRM, so follow ups get missed.",
     bestFor: "Teams leaving spreadsheets or fixing a messy CRM",
     timeline: "1 to 2 weeks",
     included: [
@@ -337,6 +346,7 @@ export const aiSolutions: AiSolution[] = [
     menu: "Your own dashboards and portals that save your team time",
     headline: "The tool your team wishes existed.",
     description: "Internal dashboards, client portals and document tools built around your process, for when off the shelf software does not fit.",
+    problem: "Off the shelf software does not fit how your team works, so spreadsheets fill the gaps.",
     bestFor: "Document heavy teams and unique processes",
     timeline: "4 to 8 weeks",
     included: [

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AI_HUB, aiSolutions, solutionHref, type AiSolution } from "@/data/aiSolutions";
+import { AI_HUB, aiSolutions, solutionEnquiry as contact, solutionHref, type AiSolution } from "@/data/aiSolutions";
 import { getReviews } from "@/data/reviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { AI_NAV_LABEL, ctaLabels } from "@/lib/site";
@@ -19,7 +19,6 @@ import "@/styles/ai-automation.css";
 import "@/styles/solutions.css";
 
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
-const contact = (pkg: string) => `/contact?${new URLSearchParams({ service: "ai-business-solutions", package: pkg })}`;
 
 function Head({ id, label, title, text }: { id: string; label: string; title: string; text?: string }) {
   return (
@@ -93,7 +92,7 @@ function Pricing({ s }: { s: AiSolution }) {
   );
 }
 
-/** One AI Solutions page. Section order follows the other service pages. */
+/** One AI & Automation service page. Section order follows the other service pages. */
 export function SolutionPage({ solution: s }: { solution: AiSolution }) {
   const i = aiSolutions.indexOf(s);
   const prev = aiSolutions[(i + aiSolutions.length - 1) % aiSolutions.length]!;
@@ -203,7 +202,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
       <section id="faqs" aria-labelledby="faq-title" className="ai-section border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4"><Head id="faq-title" label="FAQs" title="Questions, answered" /></div>
-          <div className="lg:col-span-8"><FAQAccordion faqs={s.faqs} /></div>
+          <div className="lg:col-span-8"><FAQAccordion faqs={s.faqs} initialCount={2} /></div>
         </div>
       </section>
 
@@ -219,9 +218,9 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         </div>
       </section>
 
-      <nav aria-label="Other AI solutions" className="border-t border-line">
+      <nav aria-label="Other AI and automation services" className="border-t border-line">
         <div className="wrap-wide grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {[{ dir: "Previous solution", x: prev }, { dir: "Next solution", x: next }].map(({ dir, x }, k) => (
+          {[{ dir: "Previous service", x: prev }, { dir: "Next service", x: next }].map(({ dir, x }, k) => (
             <Link key={dir} href={solutionHref(x.slug)} className="arrow-host group flex items-center justify-between gap-6 py-8 transition-colors hover:text-accent-bright sm:px-8 sm:first:pl-0 sm:last:pr-0">
               <span><span className="t-caption block">{dir}</span><span className="t-h4 mt-1 block">{x.title}</span></span>
               <ArrowRight className={k === 0 ? "rotate-180" : undefined} />
@@ -230,22 +229,5 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         </div>
       </nav>
     </div>
-  );
-}
-
-/** Links to all six solutions, shown on the AI overview page. */
-export function SolutionCards() {
-  return (
-    <ul className="sp-cards mt-10">
-      {aiSolutions.map((s) => (
-        <li key={s.slug}>
-          <Link href={solutionHref(s.slug)} className="arrow-host sp-card">
-            <span className="ai-icon"><AiGlyph name={s.icon} /></span>
-            <span className="min-w-0 flex-1"><span className="block font-display font-semibold">{s.title}</span><span className="mt-1 block text-sm text-muted">{s.menu}</span></span>
-            <ArrowRight size={18} className="shrink-0" />
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }

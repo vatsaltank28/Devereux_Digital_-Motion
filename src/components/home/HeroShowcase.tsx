@@ -51,7 +51,7 @@ export function HeroShowcase() {
           </figure>
         ))}
         <figure className="hs-card hs-card--c">
-          <Link href="/services/ai-business-solutions" className="block" aria-label="Explore AI Solutions: sample workflow from enquiry to booking">
+          <Link href="/services/ai-business-solutions" className="block" aria-label="Explore AI & Automation: sample workflow from enquiry to booking">
             <div className="hs-bar"><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><span>AI workflow (sample)</span></div>
             <ol className="hs-flow" aria-hidden="true">
               {FLOW.map((f, i) => <li key={f.t} style={{ animationDelay: `${0.4 + i * 0.25}s` }}><b>{f.t}</b><span>{f.d}</span></li>)}

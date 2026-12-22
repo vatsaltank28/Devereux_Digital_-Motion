@@ -5,7 +5,7 @@ import { getAdjacentServices } from "@/data/services";
 import { serviceWork } from "@/data/media";
 import { getPricing } from "@/data/pricing";
 import {
-  aiHero, aiPillars, aiCapabilities, aiProcess, aiIndustries, aiWhy, aiSafeguards, aiFaqs,
+  aiHero, aiCapabilities, aiProcess, aiIndustries, aiWhy, aiSafeguards, aiFaqs,
 } from "@/data/aiAutomation";
 import { trustpilotReviews } from "@/data/trustpilotReviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
@@ -15,19 +15,17 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import { ArrowRight } from "@/components/ui/Icons";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Reveal } from "@/components/motion/Reveal";
 import { Stars, ReviewWall } from "@/components/services/ReviewWall";
 import { getReviews } from "@/data/reviews";
 import { ToolMark } from "@/components/services/ToolLogos";
 import { toolsForService } from "@/data/tools";
-import { getSolution, solutionHref } from "@/data/aiSolutions";
 import { AiPricingGuide } from "./AiPricingGuide";
 import { ServicePricing } from "@/components/services/ServicePricing";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
 import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
-import { SolutionCards } from "@/components/solutions/SolutionPage";
 import { UseCaseInfographics } from "@/components/solutions/UseCaseInfographics";
 import { AiGlyph } from "./AiGlyph";
+import { AiServiceGroups } from "./AiServiceGroups";
 import { AiHeroVisual } from "./AiHeroVisual";
 import "@/styles/ai-automation.css";
 import "@/styles/solutions.css";
@@ -55,7 +53,7 @@ function SectionHead({ id, label, title, text, center }: { id: string; label: st
   );
 }
 
-/** Dedicated AI Automation page. Other services keep ServicePageTemplate; nothing here is shared with them. */
+/** The unified AI & Automation Solutions page: every AI service, demo and price in one place. Other services keep ServicePageTemplate; nothing here is shared with them. */
 export function AiAutomationPage({ service }: { service: Service }) {
   const price = getPricing(SLUG);
   const crm = serviceWork[SLUG]?.find((m) => m.src.endsWith("04.jpg"));
@@ -67,11 +65,10 @@ export function AiAutomationPage({ service }: { service: Service }) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Services", path: "/services" },
-          { name: service.title, path: `/services/${SLUG}` },
+          { name: service.shortTitle, path: `/services/${SLUG}` },
         ])}
       />
-      <JsonLd data={serviceJsonLd({ title: "AI Automation Services", description: service.seoDescription, slug: SLUG })} />
+      <JsonLd data={serviceJsonLd({ title: service.title, description: service.seoDescription, slug: SLUG })} />
 
       {/* 1. Hero */}
       <header className="relative isolate overflow-hidden pb-14 pt-[calc(var(--header-h)+1.5rem)] sm:pb-20 sm:pt-[calc(var(--header-h)+4rem)] lg:pb-24">
@@ -79,7 +76,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
         <div className="wrap-wide grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="lg:col-span-6">
             <div className="mb-5 md:mb-8">
-              <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: service.shortTitle }]} />
+              <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: service.shortTitle }]} />
             </div>
             <SectionLabel>{aiHero.eyebrow}</SectionLabel>
             <SplitHeading as="h1" trigger="load" delay={0.05} className="t-h1 mt-6 max-w-[13ch]">
@@ -89,9 +86,9 @@ export function AiAutomationPage({ service }: { service: Service }) {
             <p className="hero-rise t-body mt-4" style={{ animationDelay: "0.5s" }}>{aiHero.note}</p>
             <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.6s" }}>
               <BookAuditLink cta className="max-sm:w-full" location="ai-hero">
-                Book an AI Automation Audit
+                Book an AI &amp; Automation Audit
               </BookAuditLink>
-              <a href="#ai-services" className="btn btn-secondary max-sm:w-full">Explore our services</a>
+              <a href="#ai-services" className="btn btn-secondary max-sm:w-full">See every service and demo</a>
             </div>
           </div>
           <div className="hero-scene-in lg:col-span-6">
@@ -100,55 +97,8 @@ export function AiAutomationPage({ service }: { service: Service }) {
         </div>
       </header>
 
-      <section aria-labelledby="ai-solutions-title" className="ai-section border-t border-line">
-        <div className="wrap-wide">
-          <SectionHead id="ai-solutions-title" label="AI Solutions" title="Pick what you want to fix first." />
-          <SolutionCards />
-        </div>
-      </section>
-
-      {/* 2. Three core services */}
-      <section id="ai-services" aria-labelledby="ai-services-title" className="ai-section border-t border-line">
-        <div className="wrap-wide">
-          <SectionHead id="ai-services-title" label="What we build" title="Three ways we put AI to work." text="Each area covers a family of systems. We combine them when a workflow needs more than one." />
-          <ul className="ai-pillars mt-10 md:mt-14">
-            {aiPillars.map((p, i) => (
-              <li key={p.id} id={p.id} className="flex">
-                <Reveal delay={i * 0.06} className="flex w-full">
-                  <article className="ai-pillar" aria-labelledby={`${p.id}-title`}>
-                    <div className="flex items-center justify-between">
-                      <span className="ai-icon ai-icon-lg"><AiGlyph name={p.icon} size={24} /></span>
-                      <span className="ai-num">{p.number}</span>
-                    </div>
-                    <h3 id={`${p.id}-title`} className="t-h4 mt-6">{p.title}</h3>
-                    <p className="mt-3 text-muted">{p.description}</p>
-                    <ul className="ai-ticks mt-5">
-                      {p.capabilities.slice(0, 4).map((c) => <li key={c}>{c}</li>)}
-                    </ul>
-                    <div className="ai-pillar-links">
-                      {p.solutions.map((slug) => <Link key={slug} href={solutionHref(slug)}>{getSolution(slug)!.title}<ArrowRight size={16} className="shrink-0" /></Link>)}
-                    </div>
-                    <details className="ai-more mt-auto">
-                      <summary>
-                        <span className="ai-more-open">Explore all {p.capabilities.length} capabilities</span>
-                        <span className="ai-more-close">Show less</span>
-                        <ArrowRight size={16} className="ai-more-arrow" />
-                      </summary>
-                      <ul className="ai-ticks mt-4">
-                        {p.capabilities.slice(4).map((c) => <li key={c}>{c}</li>)}
-                      </ul>
-                      <dl className="ai-meta mt-5">
-                        <div><dt>Business value</dt><dd>{p.value}</dd></div>
-                        <div><dt>Suitable for</dt><dd>{p.suitableFor}</dd></div>
-                      </dl>
-                    </details>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* 2. The six services, each with its own demo */}
+      <AiServiceGroups />
 
       {/* 3. Capabilities */}
       <section aria-labelledby="ai-cap-title" className="ai-section ai-tint border-t border-line">
@@ -189,7 +139,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
           <SectionHead
             id="ai-cases-title"
             label="Use cases"
-            title="AI automation in action"
+            title="AI & automation in action"
             text="Watch each task go from the old way to the automated way. Illustrative examples, not client deployments."
           />
           <UseCaseInfographics />
@@ -330,7 +280,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             <SectionHead id="ai-faq-title" label="FAQs" title="Frequently asked questions" />
           </div>
           <div className="lg:col-span-8">
-            <FAQAccordion faqs={aiFaqs} />
+            <FAQAccordion faqs={aiFaqs} initialCount={2} />
           </div>
         </div>
       </section>
@@ -345,7 +295,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <BookAuditLink cta className="max-sm:w-full" location="ai-final-cta">
-                Book your free AI automation audit
+                Book your free AI &amp; automation audit
               </BookAuditLink>
               <Link href={`/contact?service=${SLUG}`} className="btn btn-secondary max-sm:w-full">Send an enquiry</Link>
             </div>
