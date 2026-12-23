@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { publishedServices } from "@/data/services";
 import { aiSolutions, solutionHref } from "@/data/aiSolutions";
+import { groupHref, positioning } from "@/data/positioning";
 import { portfolio } from "@/data/portfolio";
 import { articles } from "@/data/insights";
 
@@ -17,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", 1),
     entry("/services", 0.9),
+    ...positioning.map((g) => entry(groupHref(g.id), 0.8)),
     ...publishedServices.map((s) => entry(`/services/${s.slug}`, 0.8)),
     ...aiSolutions.map((s) => entry(solutionHref(s.slug), 0.8)),
     entry("/work", 0.8),

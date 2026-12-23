@@ -1,11 +1,9 @@
-import { solutionLinks } from "./aiSolutions";
 import { getService } from "./services";
-import { navDesc, serviceGroups, workLinks } from "./nav";
+import { aiMenuGroups, navDesc, serviceGroups } from "./nav";
 
 export interface DesktopNavData {
   groups: { title: string; items: { slug: string; title: string; desc: string }[] }[];
-  solutions: { slug: string; title: string; desc: string; href: string }[];
-  work: { id: string; label: string; desc: string; count: number; href: string; glyph: string | null }[];
+  aiGroups: { title: string; items: { slug: string; title: string; desc: string; href: string }[] }[];
 }
 
 /** Built on the server so the header does not ship the full service and portfolio data to the browser. */
@@ -17,6 +15,5 @@ export const desktopNavData: DesktopNavData = {
       return s ? [{ slug, title: s.title, desc: navDesc[slug] ?? s.bestFor ?? s.shortDescription }] : [];
     }),
   })),
-  solutions: solutionLinks,
-  work: workLinks,
+  aiGroups: aiMenuGroups.map((g) => ({ title: g.title, items: g.items.map(({ slug, title, desc, href }) => ({ slug, title, desc, href })) })),
 };

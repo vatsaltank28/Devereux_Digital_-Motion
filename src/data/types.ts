@@ -39,6 +39,8 @@ export interface Service {
   shortDescription: string;
   /** One-line "Best for" audience summary shown on cards and the service hero. */
   bestFor?: string;
+  /** The service's own call to action, used on its cards, hero and closing section. */
+  cta?: string;
   heroHeadline: string;
   heroDescription: string;
   intro: string;

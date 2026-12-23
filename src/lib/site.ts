@@ -51,6 +51,14 @@ export interface NavItem {
   href: string;
 }
 
+/** Pages grouped under "About Us" in the menus. */
+export const aboutNav: (NavItem & { desc: string })[] = [
+  { label: "Our Agency", href: "/about", desc: "Who we are and how we work." },
+  { label: "Meet the Team", href: "/about#team", desc: "The people behind the work." },
+  { label: "Reviews", href: "/reviews", desc: "What clients say about working with us." },
+  { label: "Careers & Partners", href: "/careers", desc: "Join us or partner with us." },
+];
+
 /** Short name of the unified AI offering, used in every menu, breadcrumb and footer. */
 export const AI_NAV_LABEL = "AI Agents & Business Automation";
 /** Full name, used as the page heading and in titles. */
@@ -64,8 +72,6 @@ export const primaryNav: NavItem[] = [
   { label: "Work", href: "/work" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "About Us", href: "/about" },
-  { label: "Reviews", href: "/reviews" },
-  { label: "Careers & Partners", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -79,6 +85,5 @@ export const ctaLabels = {
   discuss: "Let’s Discuss Your Project",
   talk: "Let’s Talk",
   explore: "Explore Our Services",
-  audit: "Book a Free 15-Min Call",
-  auditLong: "Book a Free 15-Minute Audit & Strategy Call",
+  audit: "Book a Free 15 Minute Audit",
 } as const;

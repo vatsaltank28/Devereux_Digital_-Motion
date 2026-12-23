@@ -4,10 +4,9 @@ import { BookAuditLink } from "@/components/ui/BookAuditLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { AI_FULL_LABEL, AI_NAV_LABEL, primaryNav, site, ctaLabels } from "@/lib/site";
+import { aboutNav, AI_FULL_LABEL, AI_NAV_LABEL, primaryNav, site, ctaLabels } from "@/lib/site";
 import { getService } from "@/data/services";
-import { solutionLinks } from "@/data/aiSolutions";
-import { navDesc, serviceGroups, workLinks } from "@/data/nav";
+import { aiMenuGroups, navDesc, serviceGroups } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
 import { NavItem } from "./NavItem";
 import { LinkButton } from "@/components/ui/Button";
@@ -104,33 +103,40 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
 
   const solutionContent = (
     <div className="menu-groups">
-      <div className="sm:col-span-full">
-        <p className="mega-group">Save time with AI</p>
-        <ul className="mt-1.5">
-          {solutionLinks.map((s) => (
-            <li key={s.slug}>
-              <NavItem href={s.href} onClick={onClose} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      {aiMenuGroups.map((g) => (
+        <div key={g.title}>
+          <p className="mega-group">{g.title}</p>
+          <ul className="mt-1.5">
+            {g.items.map((s) => (
+              <li key={s.slug}>
+                <NavItem href={s.href} onClick={onClose} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
       <Link href="/services/ai-business-solutions" onClick={onClose} className="menu-all">Explore {AI_FULL_LABEL} <ArrowRight /></Link>
     </div>
   );
 
-  const workContent = (
+  /** The page is scroll locked while the menu is open, so an anchor on the current page is scrolled to after it closes. */
+  const followAbout = (href: string) => {
+    onClose();
+    const [path, hash] = href.split("#");
+    if (hash && path === pathname) setTimeout(() => document.getElementById(hash)?.scrollIntoView(), 60);
+  };
+
+  const aboutContent = (
     <div className="menu-groups">
-      <ul>
-        {workLinks.map((w) => (
-          <li key={w.id}>
-            <NavItem href={w.href} onClick={onClose} title={w.label} desc={w.desc} glyph={w.glyph} count={w.count} />
-          </li>
+      <ul className="sm:col-span-full">
+        {aboutNav.map((l) => (
+          <li key={l.href}><NavItem href={l.href} onClick={() => followAbout(l.href)} title={l.label} desc={l.desc} /></li>
         ))}
       </ul>
     </div>
   );
 
-  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent, Work: workContent };
+  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent, "About Us": aboutContent };
 
   return (
     open && (
@@ -147,7 +153,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
             <div className="wrap-wide flex h-[var(--header-h)] shrink-0 items-center justify-between gap-3">
               <Link href="/" onClick={onClose} className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
                 <LogoMark animateOnMount={false} />
-                <span className="hidden font-display text-[1.15rem] font-semibold tracking-tight min-[400px]:inline">{site.name}</span>
+                <span className="hidden font-display text-[1.15rem] font-semibold tracking-tight md:inline">{site.name}</span>
               </Link>
               <div className="flex items-center gap-2.5">
                 <LinkButton href="/contact" onClick={onClose} location="menu-top" size="sm">

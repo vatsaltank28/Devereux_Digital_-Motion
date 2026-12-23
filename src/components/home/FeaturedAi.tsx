@@ -24,9 +24,10 @@ export function FeaturedAi() {
                 <span className="home-ai-icon"><AiGlyph name={s.icon} /></span>
                 <h3 className="mt-5 font-display text-[1.15rem] font-semibold">{s.title}</h3>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">{s.menu}</p>
-                <span className="mt-auto flex items-center justify-between gap-3 pt-5 text-sm font-semibold">
-                  <span className="text-subtle">{solutionFrom(s)}</span>
-                  <ArrowRight size={18} className="text-accent-bright" />
+                <span className="mt-auto pt-5 text-sm font-semibold text-subtle">{solutionFrom(s)}</span>
+                <span className="mt-3 flex items-center justify-between gap-3 font-semibold text-accent-bright">
+                  {s.cta}
+                  <ArrowRight size={18} />
                 </span>
               </Link>
             </li>

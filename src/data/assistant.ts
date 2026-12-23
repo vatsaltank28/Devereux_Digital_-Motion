@@ -227,7 +227,7 @@ const topics: Topic[] = [
     id: "audit",
     terms: ["audit", "free audit", "book", "booking", "book call", "book audit", "call", "appointment", "schedule", "meeting", "consultation", "calendly", "demo", "free consultation"],
     answer: {
-      text: ["Certainly. Our audit is a free 15-minute strategy call about your website, marketing and growth. Fill in the short form and we will contact you to arrange a time that suits you. There is no obligation."],
+      text: ["Certainly. Our audit is a free 15 minute call about your website, marketing and growth. Fill in the short form and we will contact you to arrange a time that suits you. There is no obligation."],
       links: [link.audit],
       suggestions: ["The booking form is not opening", "How do I start a project?"],
     },
@@ -271,7 +271,7 @@ const topics: Topic[] = [
     terms: ["pay", "payment", "payments", "deposit", "invoice", "billing", "how payments work", "instalment", "installment", "payment method", "upfront"],
     answer: {
       text: [
-        "One-off projects begin with a deposit, stated in your proposal, and the balance is due on completion. Monthly packages are billed in advance at the start of each cycle.",
+        "One off projects begin with a deposit, stated in your proposal, and the balance is due on completion. Monthly packages are billed in advance at the start of each cycle.",
         "Payment methods are listed on your invoice.",
       ],
       links: [link.terms],

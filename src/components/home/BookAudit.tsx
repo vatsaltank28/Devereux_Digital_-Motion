@@ -5,7 +5,7 @@ import { ctaLabels } from "@/lib/site";
 import { CheckIcon } from "@/components/ui/Icons";
 
 const points = [
-  { t: "Completely free", d: "A focused 15-minute audit and strategy call about your business." },
+  { t: "Completely free", d: "A focused 15 minute audit of your business." },
   { t: "Flexible scheduling", d: "We arrange a time that suits you, across time zones." },
   { t: "No obligation", d: "Honest advice you can act on, whether or not we work together." },
 ];
@@ -22,9 +22,9 @@ export function BookAudit() {
               <SectionLabel>Free audit</SectionLabel>
               <h2 id="audit-title" className="t-h2 mt-6 max-w-[20ch]">Not Sure Where to Start? Let’s Find the Right Solution.</h2>
               <p className="t-lead mt-6 max-w-[34rem]">
-                Book a free 15-minute audit and strategy call. We’ll look at where you are now, identify opportunities and help you understand the best next steps.
+                Book a free 15 minute audit. We’ll look at where you are now, identify opportunities and help you understand the best next steps.
               </p>
-              <BookAuditLink cta className="btn-audit-lg mt-9 max-sm:w-full" location="home-audit">{ctaLabels.auditLong}</BookAuditLink>
+              <BookAuditLink cta className="btn-audit-lg mt-9 max-sm:w-full" location="home-audit">{ctaLabels.audit}</BookAuditLink>
             </div>
             <Reveal className="lg:col-span-5">
               <ul className="space-y-4">

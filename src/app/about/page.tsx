@@ -28,7 +28,7 @@ const whoWeAre = [
   { title: "Marketing & audience growth", body: "Campaigns, paid ads and content that bring the right people in." },
   { title: "AI & business automation", body: "Practical tools that remove repetitive work from how a team operates." },
   { title: "Video & digital content", body: "Video and content that tell the story across every channel." },
-  { title: "Technology-driven solutions", body: "Integrations and systems that connect the tools a business relies on." },
+  { title: "Technology driven solutions", body: "Integrations and systems that connect the tools a business relies on." },
 ];
 
 const founder = {
@@ -95,7 +95,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="founder-title" className="section-tight border-t border-line">
+      <section id="team" aria-labelledby="founder-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
         <div className="wrap-wide grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
             <SectionLabel>The founder</SectionLabel>
@@ -149,7 +149,7 @@ export default function AboutPage() {
           </div>
           <Reveal className="lg:col-span-7">
             <p className="t-lead">
-              Good digital tools should not be reserved for companies with large in-house teams.
+              Good digital tools should not be reserved for companies with large in house teams.
             </p>
             <p className="mt-5 max-w-[40rem] text-muted">
               Our aim is to help businesses, brands and creators use technology, design and marketing more effectively: explaining options in plain language, recommending only what serves the goal, and building work that a team can understand, manage and grow with.

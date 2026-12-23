@@ -74,7 +74,7 @@ export const aiPillars: AiPillar[] = [
       "Automated reporting",
       "Customer follow up systems",
       "Application to application integrations (APIs)",
-      "E-commerce workflow automation",
+      "Ecommerce workflow automation",
       "Document processing workflows",
       "AI assisted decision steps",
       "Process mapping and workflow optimisation",
@@ -105,7 +105,7 @@ export const aiPillars: AiPillar[] = [
       "Basic performance tracking, where supported",
     ],
     value: "Keep marketing activity consistent while reducing repetitive content production.",
-    suitableFor: "E-commerce brands, agencies, creators and service businesses that need consistent marketing content.",
+    suitableFor: "Ecommerce brands, agencies, creators and service businesses that need consistent marketing content.",
     solutions: ["ai-lead-generation"],
   },
 ];
@@ -163,7 +163,7 @@ export const aiProcess: { icon: AiIcon; title: string; description: string }[] =
 ];
 
 export const aiIndustries: { title: string; text: string }[] = [
-  { title: "E-commerce & online retail", text: "Customer enquiries, order notifications, product workflows and marketing automation." },
+  { title: "Ecommerce & online retail", text: "Customer enquiries, order notifications, product workflows and marketing automation." },
   { title: "SaaS & technology", text: "Customer onboarding, support workflows and internal process automation." },
   { title: "Startups & growing businesses", text: "Lead management, operational workflows and repetitive administrative tasks." },
   { title: "Professional service providers", text: "Appointment booking, enquiry management and customer communication." },

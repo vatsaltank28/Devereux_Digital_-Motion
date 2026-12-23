@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DesktopNavData } from "@/data/navMenu";
 import { NavItem } from "./NavItem";
-import { AI_FULL_LABEL, AI_NAV_LABEL } from "@/lib/site";
+import { aboutNav, AI_FULL_LABEL, AI_NAV_LABEL } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 const AI_HUB = "/services/ai-business-solutions";
 
-type MenuId = "services" | "solutions" | "work";
+type MenuId = "services" | "solutions" | "about";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -75,7 +75,7 @@ function Dropdown({ id, label, open, active, onOpen, onToggle, onLeave, onDismis
 }
 
 /**
- * Always visible desktop navigation (lg and up) with AI Agents & Business Automation, Services and Work dropdowns.
+ * Always visible desktop navigation (lg and up) with AI Agents & Business Automation, Services and About Us dropdowns.
  * Closes on Escape, outside click, focus leaving, or navigation (state is tied to the path it opened on).
  */
 export function DesktopNav({ data }: { data: DesktopNavData }) {
@@ -125,15 +125,19 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
       <ul className="dnav-list">
         <Dropdown id="solutions" label={AI_NAV_LABEL} active={isActive("/business-solutions") || isActive(AI_HUB)} {...handlers("solutions")}>
           <div className="mega-inner">
-            <div>
-              <p className="mega-group">Save time with AI</p>
-              <ul className="mega-work mt-3">
-                {data.solutions.map((s) => (
-                  <li key={s.slug}>
-                    <NavItem href={s.href} onClick={close} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
-                  </li>
-                ))}
-              </ul>
+            <div className="mega-cols">
+              {data.aiGroups.map((g) => (
+                <div key={g.title}>
+                  <p className="mega-group">{g.title}</p>
+                  <ul className="mt-3 space-y-1">
+                    {g.items.map((s) => (
+                      <li key={s.slug}>
+                        <NavItem href={s.href} onClick={close} title={s.title} desc={s.desc} glyph={s.slug} current={pathname === s.href} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
             <div className="mega-cta">
               <p className="mega-cta-k">Free, no obligation</p>
@@ -176,40 +180,37 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
           </div>
         </Dropdown>
 
-        <Dropdown id="work" label="Work" active={isActive("/work")} {...handlers("work")}>
+        {/* Insights shows from 1440px: the AI menu name needs the room below that. It is always in the footer and mobile menu. */}
+        {[
+          { label: "Work", href: "/work" },
+          { label: "Insights & Guides", href: "/insights" },
+        ].map((l) => (
+          <li key={l.href} className={l.href === "/insights" ? "max-[1439px]:hidden" : undefined}>
+            <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>{l.label}</Link>
+          </li>
+        ))}
+
+        <Dropdown id="about" label="About Us" active={aboutNav.some((l) => isActive(l.href))} {...handlers("about")}>
           <div className="mega-inner">
             <div>
-              <p className="mega-group">Browse our work</p>
+              <p className="mega-group">About Us</p>
               <ul className="mega-work mt-3">
-                {data.work.map((w) => (
-                  <li key={w.id}>
-                    <NavItem href={w.href} onClick={close} title={w.label} desc={w.desc} glyph={w.glyph} count={w.count} />
-                  </li>
+                {aboutNav.map((l) => (
+                  <li key={l.href}><NavItem href={l.href} onClick={close} title={l.label} desc={l.desc} /></li>
                 ))}
               </ul>
             </div>
             <div className="mega-cta">
-              <p className="mega-cta-k">Case studies</p>
-              <p className="mega-cta-t">Real projects, real results</p>
-              <p className="mega-cta-d">Walkthrough videos, the stack we used and what changed for each client.</p>
-              <Link href="/work" onClick={close} className="mega-cta-btn">View all case studies <span aria-hidden="true">→</span></Link>
+              <p className="mega-cta-t">Have a project in mind?</p>
+              <p className="mega-cta-d">Tell us what you need and we will reply within one business day.</p>
+              <Link href="/contact" onClick={close} className="mega-cta-btn">Start a Project <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </Dropdown>
 
-        {/* Insights shows from 1440px: the AI menu name needs the room below that. Careers & Partners lives in the footer and mobile menu: the bar has no room for it at any width. */}
-        {[
-          { label: "Insights & Guides", href: "/insights" },
-          { label: "About Us", href: "/about" },
-          { label: "Reviews", href: "/reviews" },
-          { label: "Contact", href: "/contact" },
-        ].map((l) => (
-          <li key={l.href} className={l.href === "/contact" ? "xl:hidden" : l.href === "/insights" ? "max-[1439px]:hidden" : l.href === "/reviews" ? "max-[1365px]:hidden" : undefined}>
-            <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>
-              {l.label}
-            </Link>
-          </li>
-        ))}
+        <li>
+          <Link href="/contact" aria-current={isActive("/contact") ? "page" : undefined} className={cn("dnav-link", isActive("/contact") && "is-active")}>Contact</Link>
+        </li>
         <li>
           <BookAuditLink className="dnav-link dnav-audit" location="nav">Book a Free Audit</BookAuditLink>
         </li>

@@ -17,8 +17,9 @@ export const services: Service[] = [
     number: "01",
     title: "Web Design & Development",
     shortTitle: "Web Design",
+    cta: "Start Your Website",
     shortDescription:
-      "We design and develop modern, high-performing websites and digital platforms that combine exceptional design, functionality and user experience.",
+      "We design and develop modern, high performing websites and digital platforms that combine exceptional design, functionality and user experience.",
     heroHeadline: "Websites built to earn trust and start conversations.",
     heroDescription:
       "We design and develop responsive websites for businesses that need a professional online presence, from a focused landing page to a full multi page build.",
@@ -89,6 +90,7 @@ export const services: Service[] = [
     number: "02",
     title: "Digital & Sales Marketing",
     shortTitle: "Digital & Sales",
+    cta: "Grow Your Brand",
     shortDescription:
       "Strategic digital marketing designed to increase visibility, attract the right audience, generate qualified leads and support sustainable growth across digital channels.",
     heroHeadline: "A marketing plan you can follow and measure.",
@@ -143,6 +145,7 @@ export const services: Service[] = [
     number: "03",
     title: "Paid Advertising",
     shortTitle: "Paid Advertising",
+    cta: "Launch Your Campaign",
     shortDescription:
       "Reach the right audience with strategically managed advertising campaigns built to generate leads, increase sales and maximize marketing performance.",
     heroHeadline: "Paid campaigns with structure behind every budget decision.",
@@ -197,6 +200,7 @@ export const services: Service[] = [
     number: "04",
     title: "Ecommerce Solutions",
     shortTitle: "Ecommerce",
+    cta: "Build Your Online Store",
     shortDescription:
       "We build modern ecommerce experiences that make it easier for customers to discover products, shop confidently and complete purchases.",
     heroHeadline: "Online stores that make buying feel straightforward.",
@@ -251,6 +255,7 @@ export const services: Service[] = [
     number: "05",
     title: "Video & Content",
     shortTitle: "Video & Content",
+    cta: "Create Your Content",
     shortDescription:
       "Create compelling visual content that captures attention, communicates your message and helps your brand stand out across digital platforms.",
     heroHeadline: "Video and content that tell your story consistently.",
@@ -305,8 +310,9 @@ export const services: Service[] = [
     number: "06",
     title: "AI Agents & Business Automation",
     shortTitle: "AI Agents & Business Automation",
+    cta: "Explore AI Agents",
     shortDescription:
-      "Transform the way you operate with intelligent AI systems, automated workflows and custom-built solutions designed to reduce manual work, improve customer experiences and create more efficient operations.",
+      "Transform the way you operate with intelligent AI systems, automated workflows and custom built solutions designed to reduce manual work, improve customer experiences and create more efficient operations.",
     heroHeadline: "Practical automation for the work that slows your team down.",
     heroDescription:
       "We look at how work really flows through your business, then build small, useful tools and automations where they genuinely help.",
@@ -359,6 +365,7 @@ export const services: Service[] = [
     number: "07",
     title: "Branding & Creative Design",
     shortTitle: "Branding",
+    cta: "Build Your Brand",
     shortDescription:
       "We create distinctive visual identities and creative systems that communicate your brand’s personality, build recognition and establish a consistent presence across digital platforms.",
     heroHeadline: "Identity and creative that make your business recognizable.",

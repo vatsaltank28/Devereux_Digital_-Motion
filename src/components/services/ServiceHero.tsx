@@ -50,20 +50,18 @@ export function ServiceHero({
               <span>{service.bestFor}</span>
             </p>
           )}
-          {!isEditing && (
-            <div className="hero-rise mt-7 flex md:mt-9 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animationDelay: "0.62s" }}>
-              <Magnet padding={70} magnetStrength={3.5} maxOffset={12} wrapperClassName="max-sm:block max-sm:w-full">
-                <LinkButton href={`/contact?service=${service.slug}`} arrow location={`service-hero:${service.slug}`} className="max-sm:w-full">
-                  Start a Project
-                </LinkButton>
-              </Magnet>
-              {(cover || !showVisual) && (
-                <LinkButton href={workHref} variant="secondary" location={`service-hero-work:${service.slug}`} className="max-sm:w-full">
-                  View Our Work
-                </LinkButton>
-              )}
-            </div>
-          )}
+          <div className="hero-rise mt-7 flex md:mt-9 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animationDelay: "0.62s" }}>
+            <Magnet padding={70} magnetStrength={3.5} maxOffset={12} wrapperClassName="max-sm:block max-sm:w-full">
+              <LinkButton href={`/contact?service=${service.slug}`} arrow location={`service-hero:${service.slug}`} className="max-sm:w-full">
+                {service.cta ?? "Start a Project"}
+              </LinkButton>
+            </Magnet>
+            {!isEditing && (cover || !showVisual) && (
+              <LinkButton href={workHref} variant="secondary" location={`service-hero-work:${service.slug}`} className="max-sm:w-full">
+                View Our Work
+              </LinkButton>
+            )}
+          </div>
         </div>
 
         {showVisual && (

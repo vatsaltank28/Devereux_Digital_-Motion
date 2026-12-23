@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { aiPillars } from "@/data/aiAutomation";
-import { getSolution, solutionEnquiry, solutionFrom, solutionHref } from "@/data/aiSolutions";
+import { ctaExplores, getSolution, solutionEnquiry, solutionFrom, solutionHref } from "@/data/aiSolutions";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { ArrowRight } from "@/components/ui/Icons";
@@ -38,8 +38,12 @@ export function AiServiceGroups() {
                         {s.pricing.kind === "monthly" && <span className="text-sm font-medium text-muted"> plus ${s.pricing.setup} one time setup</span>}
                       </p>
                       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <Link href={solutionEnquiry(s.title)} className="btn btn-primary max-sm:w-full" aria-label={`Enquire about this: ${s.title}`}>Enquire about this</Link>
-                        <Link href={solutionHref(slug)} className="btn btn-secondary max-sm:w-full" aria-label={`Full details and pricing: ${s.title}`}>Full details and pricing</Link>
+                        <Link href={ctaExplores(s) ? solutionHref(slug) : solutionEnquiry(s.title)} className="btn btn-primary max-sm:w-full" aria-label={`${s.cta}: ${s.title}`}>{s.cta}</Link>
+                        {ctaExplores(s) ? (
+                          <Link href={solutionEnquiry(s.title)} className="btn btn-secondary max-sm:w-full" aria-label={`Enquire about this: ${s.title}`}>Enquire about this</Link>
+                        ) : (
+                          <Link href={solutionHref(slug)} className="btn btn-secondary max-sm:w-full" aria-label={`Full details and pricing: ${s.title}`}>Full details and pricing</Link>
+                        )}
                       </div>
                     </div>
                     <div className="min-w-0"><SolutionDemo slug={slug} /></div>

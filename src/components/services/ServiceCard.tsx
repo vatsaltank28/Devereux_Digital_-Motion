@@ -55,7 +55,7 @@ export function ServiceCard({ service, className }: { service: Service; classNam
         </p>
       )}
       <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold sm:mt-6" aria-hidden="true">
-        Explore service <ArrowRight size={16} />
+        {service.cta ?? "Explore service"} <ArrowRight size={16} />
       </span>
     </SpotlightCard>
   );

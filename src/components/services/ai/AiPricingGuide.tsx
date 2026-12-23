@@ -27,7 +27,7 @@ export function AiPricingGuide() {
         <h2 id="ai-guide-title" className="t-h2 mt-5 max-w-[20ch]">Three kinds of cost, kept separate.</h2>
         <ul className="ai-guide mt-10">
           <li>
-            <h3 className="t-h4">One-off build</h3>
+            <h3 className="t-h4">One off build</h3>
             <p className="sp-price">From {usd(price.starting.price)}</p>
             <p className="mt-3 text-muted">Paid once. {usd(price.starting.price)} covers one simple workflow between supported tools. Larger builds start higher:</p>
             <ul className="mt-4 grid gap-2 text-[0.95rem]">

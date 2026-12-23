@@ -84,7 +84,7 @@ export function auditMessage(d: AuditData): OutgoingMessage {
     replyTo: d.email,
     subject: `Free audit call request: ${oneLine(d.name)}`,
     text: [
-      `New free audit and strategy call request`,
+      `New free 15 minute audit request`,
       ``,
       `Name: ${oneLine(d.name)}`,
       `Email: ${oneLine(d.email)}`,

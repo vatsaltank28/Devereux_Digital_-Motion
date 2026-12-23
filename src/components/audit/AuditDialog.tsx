@@ -143,14 +143,14 @@ export function AuditDialog({ requestId, location }: { requestId: number; locati
             </span>
             <h2 id={id("title")} className="t-h3 mt-5">Your request has been received.</h2>
             <p className="mx-auto mt-3 max-w-[24rem] text-muted">
-              Thank you. We’ll contact you within one business day to arrange your free 15-minute audit and strategy call.
+              Thank you. We’ll contact you within one business day to arrange your free 15 minute audit.
             </p>
             <button type="button" onClick={close} className="btn btn-secondary mt-7">Close</button>
           </div>
         ) : (
           <form ref={formRef} onSubmit={onSubmit} noValidate aria-busy={status === "sending"}>
-            <h2 id={id("title")} className="audit-title">Book a free audit &amp; strategy call</h2>
-            <p className="mx-auto mt-2 max-w-[24rem] text-center text-muted">15 minutes on what’s working, what isn’t and what to do next.</p>
+            <h2 id={id("title")} className="audit-title">Book a Free 15 Minute Audit</h2>
+            <p className="mx-auto mt-2 max-w-[24rem] text-center text-muted">We’ll look at what’s working, what isn’t and what to do next.</p>
 
             <input type="hidden" name="form-name" value={AUDIT_FORM} />
             <input type="hidden" name="subject" value="New free audit call request" />

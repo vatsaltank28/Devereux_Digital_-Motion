@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { BookAuditLink } from "@/components/ui/BookAuditLink";
+import { ctaLabels } from "@/lib/site";
 import { ArrowRight } from "@/components/ui/Icons";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Stars, ReviewWall } from "@/components/services/ReviewWall";
@@ -86,7 +87,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             <p className="hero-rise t-body mt-4" style={{ animationDelay: "0.5s" }}>{aiHero.note}</p>
             <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={{ animationDelay: "0.6s" }}>
               <BookAuditLink cta className="max-sm:w-full" location="ai-hero">
-                Book a Free Automation Audit
+                {ctaLabels.audit}
               </BookAuditLink>
               <a href="#ai-services" className="btn btn-secondary max-sm:w-full">See every service and demo</a>
             </div>
@@ -295,7 +296,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <BookAuditLink cta className="max-sm:w-full" location="ai-final-cta">
-                Book your free automation audit
+                {ctaLabels.audit}
               </BookAuditLink>
               <Link href={`/contact?service=${SLUG}`} className="btn btn-secondary max-sm:w-full">Send an enquiry</Link>
             </div>

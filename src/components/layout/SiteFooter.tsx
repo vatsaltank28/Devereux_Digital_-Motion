@@ -6,32 +6,32 @@ import { publishedServices } from "@/data/services";
 import { AI_HUB, solutionLinks } from "@/data/aiSolutions";
 import { serviceGroups } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
+import { FooterMenu } from "./FooterMenu";
 import { LocationGlobe } from "./LocationGlobe";
 import { CurrentYear } from "./CurrentYear";
 import { CookieSettingsLink } from "./CookieSettingsLink";
 import { TrustBox } from "@/components/trustpilot/TrustBox";
 import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
 
-const columns: { title: string; href?: string; links: { label: string; href: string }[] }[] = [
-  { title: AI_NAV_LABEL, href: AI_HUB, links: solutionLinks.map((s) => ({ label: s.title, href: s.href })) },
+/** Opened by tapping the heading, like the main menu. */
+const menus = [
+  { title: AI_NAV_LABEL, all: { label: "View all AI services", href: AI_HUB }, links: solutionLinks.map((s) => ({ label: s.title, href: s.href })) },
   {
     title: "Services",
-    href: "/services",
+    all: { label: "View all services", href: "/services" },
     links: serviceGroups
       .flatMap((g) => g.slugs)
       .flatMap((slug) => publishedServices.filter((s) => s.slug === slug))
       .map((s) => ({ label: s.shortTitle, href: `/services/${s.slug}` })),
   },
-  {
-    title: "Explore",
-    links: [
-      { label: "Our Work", href: "/work" },
-      { label: "About Us", href: "/about" },
-      { label: "Client Reviews", href: "/reviews" },
-      { label: "Insights & Guides", href: "/insights" },
-      { label: "Careers & Partners", href: "/careers" },
-    ],
-  },
+];
+
+const explore = [
+  { label: "Our Work", href: "/work" },
+  { label: "About Us", href: "/about" },
+  { label: "Client Reviews", href: "/reviews" },
+  { label: "Insights & Guides", href: "/insights" },
+  { label: "Careers & Partners", href: "/careers" },
 ];
 
 /** Complete footer (PRD §7.3). Contact details and socials render only when approved + configured. */
@@ -74,20 +74,16 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Footer" className="sf-nav">
-            {columns.map((c, i) => (
-              <section key={c.title} className="sf-col" aria-labelledby={`sf-h-${i}`}>
-                <h2 id={`sf-h-${i}`} className="sf-heading">
-                  {c.href ? <Link href={c.href} className="sf-heading-link">{c.title}</Link> : c.title}
-                </h2>
-                <ul className="sf-list">
-                  {c.links.map((l) => (
-                    <li key={l.href}>
-                      <Link className="sf-link link-quiet" href={l.href}>{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {menus.map((m) => <FooterMenu key={m.title} {...m} />)}
+
+            <section className="sf-col" aria-labelledby="sf-h-explore">
+              <h2 id="sf-h-explore" className="sf-heading">Explore</h2>
+              <ul className="sf-list">
+                {explore.map((l) => (
+                  <li key={l.href}><Link className="sf-link link-quiet" href={l.href}>{l.label}</Link></li>
+                ))}
+              </ul>
+            </section>
 
             <section className="sf-col" aria-labelledby="sf-h-touch">
               <h2 id="sf-h-touch" className="sf-heading">Get in touch</h2>

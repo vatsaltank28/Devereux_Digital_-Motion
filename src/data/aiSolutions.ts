@@ -31,6 +31,8 @@ export interface AiSolution {
   slug: SolutionSlug;
   icon: AiIcon;
   title: string;
+  /** The service's own call to action. */
+  cta: string;
   /** One line shown in the menus. */
   menu: string;
   headline: string;
@@ -134,6 +136,7 @@ export const aiSolutions: AiSolution[] = [
     slug: "ai-voice-agents",
     icon: "phone",
     title: "AI Voice Agents",
+    cta: "Explore AI Voice Agents",
     menu: "Never miss a call again. Book more jobs, even at 2am",
     headline: "Every call answered. Even at 2am.",
     description: "A voice agent that picks up, answers questions, qualifies the caller and books the appointment, then passes anything complex to your team.",
@@ -174,6 +177,7 @@ export const aiSolutions: AiSolution[] = [
     slug: "ai-chat-whatsapp-agents",
     icon: "chat",
     title: "AI Chat and WhatsApp Agents",
+    cta: "Explore AI Agents",
     menu: "Answer leads in seconds on web, WhatsApp and Instagram",
     headline: "One assistant. Every inbox.",
     description: "An AI chat agent trained on your services, prices and policies. It replies on your website, WhatsApp, Instagram and Messenger, and hands warm leads to your team.",
@@ -214,6 +218,7 @@ export const aiSolutions: AiSolution[] = [
     slug: "workflow-automation",
     icon: "flow",
     title: "Workflow Automation",
+    cta: "Automate Your Workflow",
     menu: "Get hours back every week. Busywork runs itself",
     headline: "Busywork that runs itself.",
     description: "We replace copying, pasting and chasing with workflows that move leads, orders, invoices and reports between your tools automatically.",
@@ -257,6 +262,7 @@ export const aiSolutions: AiSolution[] = [
     slug: "ai-lead-generation",
     icon: "trend",
     title: "AI Lead Generation",
+    cta: "Get More Qualified Leads",
     menu: "A steady flow of qualified leads without cold calling",
     headline: "More of the right conversations.",
     description: "We find businesses that match your ideal customer, research them, send personal outreach and bring interested replies straight to you.",
@@ -300,6 +306,7 @@ export const aiSolutions: AiSolution[] = [
     slug: "crm-pipeline-setup",
     icon: "pipeline",
     title: "CRM and Pipeline Setup",
+    cta: "Streamline Your Sales",
     menu: "See every deal clearly and stop leads slipping away",
     headline: "See every deal. Lose fewer of them.",
     description: "A CRM set up around how you actually sell, with clear stages, automatic follow ups and a dashboard that shows what needs attention.",
@@ -343,6 +350,7 @@ export const aiSolutions: AiSolution[] = [
     slug: "custom-ai-tools",
     icon: "build",
     title: "Custom AI Tools and Portals",
+    cta: "Discuss Your Project",
     menu: "Your own dashboards and portals that save your team time",
     headline: "The tool your team wishes existed.",
     description: "Internal dashboards, client portals and document tools built around your process, for when off the shelf software does not fit.",
@@ -391,4 +399,7 @@ const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 export const solutionFrom = ({ pricing: p }: AiSolution) => (p.kind === "monthly" ? `From ${usd(p.plans[0]!.price)}/month` : `From ${usd(p.from)}`);
 
 /** The small subset the menus, footer and cards need. */
-export const solutionLinks = aiSolutions.map(({ slug, title, menu }) => ({ slug, title, desc: menu, href: solutionHref(slug) }));
+/** "Explore ..." labels lead to information; every other label opens the enquiry form. */
+export const ctaExplores = (s: AiSolution) => s.cta.startsWith("Explore");
+
+export const solutionLinks = aiSolutions.map(({ slug, title, menu, cta }) => ({ slug, title, cta, desc: menu, href: solutionHref(slug) }));

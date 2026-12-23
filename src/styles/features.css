@@ -162,12 +162,10 @@
 @keyframes wa-ripple { 0% { transform: scale(1); opacity: .45; } 80%, 100% { transform: scale(1.85); opacity: 0; } }
 .wa-fab:focus-visible { outline: 2px solid #25d366; outline-offset: 4px; }
 
-/* Work dropdown: filter list in two columns + case study card */
+/* About dropdown: links in two columns */
 .mega-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; }
-.mega-count { display: grid; flex: none; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .4rem; border: 1px solid var(--color-border-strong); border-radius: .6rem;
-  font: 600 .78rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--color-accent-bright); }
 
-/* Mobile menu: grouped Services and Work accordions */
+/* Mobile menu: grouped accordions */
 .menu-groups { display: grid; gap: 1.1rem; padding-top: .25rem; }
 .menu-sub { display: flex; align-items: flex-start; gap: .75rem; min-height: 3rem; padding: .6rem .5rem; margin-inline: -.5rem; border-radius: .8rem; transition: background-color .2s; }
 .menu-sub:hover, .menu-sub:focus-visible { background: var(--color-surface-2); outline: none; }
@@ -232,9 +230,6 @@
 .nav-item-arrow { color: var(--color-accent-bright); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s cubic-bezier(.22,1,.36,1); }
 .nav-item:hover .nav-item-arrow, .nav-item:focus-visible .nav-item-arrow { opacity: 1; transform: none; }
 .nav-item-desc { display: block; margin-top: .15rem; font-size: .8rem; line-height: 1.4; color: var(--color-text-muted); }
-.nav-item-count { flex: none; align-self: center; padding: .3rem .6rem; border: 1px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-border)); border-radius: 999px;
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-accent-bright); white-space: nowrap; }
-.nav-item-count-k { font-weight: 500; color: var(--color-text-muted); }
 .mega-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem 1.75rem; }
 
 /* Mobile menu groups as soft cards */
@@ -242,7 +237,6 @@
 .menu-groups > div, .menu-groups > ul { padding: .85rem .9rem .5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
 .menu-groups .nav-item { margin-inline: -.45rem; padding: .55rem .45rem; }
 .menu-groups .nav-item-icon { width: 2.4rem; height: 2.4rem; }
-@media (max-width: 419px) { .nav-item-count-k { display: none; } .nav-item-count { padding: .3rem .55rem; } }
 
 /* ── Insights & Guides ───────────────────────────────────────────────────── */
 .insight-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card);

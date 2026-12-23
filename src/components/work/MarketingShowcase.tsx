@@ -12,7 +12,7 @@ export function MarketingShowcase() {
         <SectionLabel>Marketing & growth</SectionLabel>
         <h2 id="marketing-showcase-title" className="t-h2 mt-4 max-w-[18ch]">Marketing that moves beyond visibility.</h2>
         <p className="t-body mt-4 max-w-[42rem]">
-          Different challenges require different strategies. Explore how targeted marketing, creative execution and performance-focused campaigns help products, businesses, software and communities reach their objectives.
+          Different challenges require different strategies. Explore how targeted marketing, creative execution and performance focused campaigns help products, businesses, software and communities reach their objectives.
         </p>
         <ul className="mk-showcase mt-6">
           {demoProjects.map((p) => {

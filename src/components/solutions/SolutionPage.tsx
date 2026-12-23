@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AI_HUB, aiSolutions, solutionEnquiry as contact, solutionHref, type AiSolution } from "@/data/aiSolutions";
+import { AI_HUB, aiSolutions, ctaExplores, solutionEnquiry as contact, solutionHref, type AiSolution } from "@/data/aiSolutions";
 import { getReviews } from "@/data/reviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { AI_NAV_LABEL, ctaLabels } from "@/lib/site";
@@ -116,9 +116,14 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
             <SplitHeading as="h1" trigger="load" delay={0.05} className="t-h1 mt-6 max-w-[14ch]">{s.headline}</SplitHeading>
             <p className="hero-rise t-lead mt-6" style={{ animationDelay: "0.4s" }}>{s.description}</p>
             <div className="hero-rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.5s" }}>
+              {ctaExplores(s) ? (
+                <a href="#included" className="btn btn-primary max-sm:w-full">{s.cta}</a>
+              ) : (
+                <Link href={contact(s.title)} className="btn btn-primary max-sm:w-full">{s.cta}</Link>
+              )}
               <BookAuditLink cta className="max-sm:w-full" location={`${s.slug}-hero`}>{ctaLabels.audit}</BookAuditLink>
-              <a href="#pricing" className="btn btn-secondary max-sm:w-full">See pricing</a>
             </div>
+            <a href="#pricing" className="link-arrow hero-rise mt-3 inline-flex min-h-11 items-center" style={{ animationDelay: "0.55s" }}>See pricing</a>
             <dl className="sp-facts mt-9">
               <div><dt>Starts at</dt><dd>{price}</dd></div>
               <div><dt>Typical setup</dt><dd>{s.timeline}</dd></div>
@@ -129,7 +134,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         </div>
       </header>
 
-      <section aria-labelledby="included-title" className="ai-section border-t border-line">
+      <section id="included" aria-labelledby="included-title" className="ai-section scroll-mt-[var(--header-h)] border-t border-line">
         <div className="wrap-wide">
           <Head id="included-title" label="What you get" title="Everything in the build" />
           <ul className="sp-inc mt-10">
@@ -211,8 +216,8 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
           <div className="ai-cta">
             <SplitHeading id="cta-title" className="t-h2 mx-auto max-w-[18ch]">Let’s see what this could do for you.</SplitHeading>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Link href={contact(s.title)} className="btn btn-primary max-sm:w-full">{ctaExplores(s) ? "Send an enquiry" : s.cta}</Link>
               <BookAuditLink cta className="max-sm:w-full" location={`${s.slug}-cta`}>{ctaLabels.audit}</BookAuditLink>
-              <Link href={contact(s.title)} className="btn btn-secondary max-sm:w-full">Send an enquiry</Link>
             </div>
           </div>
         </div>
