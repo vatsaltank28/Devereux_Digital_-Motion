@@ -98,7 +98,7 @@ export default function AboutPage() {
       <section id="team" aria-labelledby="founder-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
         <div className="wrap-wide grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
-            <SectionLabel>The founder</SectionLabel>
+            <SectionLabel>Meet the team</SectionLabel>
             <SplitHeading id="founder-title" className="t-h2 mt-5 max-w-[18ch]">
               One partner for the whole digital picture.
             </SplitHeading>

@@ -4,8 +4,7 @@ import { Positioning } from "@/components/home/Positioning";
 import { FeaturedAi } from "@/components/home/FeaturedAi";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { ProcessSteps } from "@/components/services/ProcessSteps";
-import { FeaturedReview } from "@/components/home/FeaturedReview";
-import { TrustpilotReviews } from "@/components/home/TrustpilotReviews";
+import { ClientTestimonials } from "@/components/home/ClientTestimonials";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { BookAudit } from "@/components/home/BookAudit";
 import { FinalCTA } from "@/components/home/FinalCTA";
@@ -21,8 +20,7 @@ export default function HomePage() {
       <FeaturedAi />
       <FeaturedWork />
       <ProcessSteps steps={howWeWork.steps} label="How we work" title="From first conversation to launch." />
-      <TrustpilotReviews />
-      <FeaturedReview />
+      <ClientTestimonials />
       <BookAudit />
       <HomeFAQ />
       <FinalCTA location="home-final-cta" />

@@ -119,6 +119,9 @@ export const homeFaqs: Faq[] = [
   home(14, "How do I get started?", "Send a project enquiry or book a free 15 minute audit. We reply to enquiries within one business day and agree the scope in writing before any work begins."),
 ];
 
+/** The most asked questions, shown on the homepage. The full list is at /faq. */
+export const featuredFaqs = [1, 3, 4, 7, 11, 9, 14].flatMap((n) => homeFaqs.filter((f) => f.sortOrder === n));
+
 export function getFaqs(serviceSlug?: string): Faq[] {
   return faqs.filter((f) => f.serviceSlug === serviceSlug).sort((a, b) => a.sortOrder - b.sortOrder);
 }

@@ -31,6 +31,7 @@ const explore = [
   { label: "About Us", href: "/about" },
   { label: "Client Reviews", href: "/reviews" },
   { label: "Insights & Guides", href: "/insights" },
+  { label: "FAQs", href: "/faq" },
   { label: "Careers & Partners", href: "/careers" },
 ];
 
