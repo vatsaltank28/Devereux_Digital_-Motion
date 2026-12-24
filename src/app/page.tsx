@@ -19,7 +19,7 @@ export default function HomePage() {
       <Positioning />
       <FeaturedAi />
       <FeaturedWork />
-      <ProcessSteps steps={howWeWork.steps} label="How we work" title="From first conversation to launch." />
+      <ProcessSteps steps={howWeWork.steps} title="From first conversation to launch." />
       <ClientTestimonials />
       <BookAudit />
       <HomeFAQ />

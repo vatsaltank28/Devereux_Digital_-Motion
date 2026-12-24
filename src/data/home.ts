@@ -43,11 +43,11 @@ export const howWeWork = {
   intro:
     "Every service follows the same backbone, adapted to the job. Details change; the discipline doesn’t.",
   steps: [
-    { title: "Discover", description: "We understand your goals, challenges and requirements.", receive: "Requirements and project brief" },
-    { title: "Strategize", description: "We develop the direction and your project roadmap.", receive: "Recommended solution and roadmap" },
-    { title: "Create", description: "We design and develop the solution to the agreed scope.", receive: "Design, development or implementation" },
-    { title: "Refine", description: "We review, test and improve the deliverables with you.", receive: "Testing, revisions and approval" },
-    { title: "Launch & Grow", description: "We launch the solution and provide any agreed ongoing support.", receive: "Final delivery, handover and optional support" },
+    { title: "Discover", description: "We start by listening: what you want, what is in the way and what the project needs.", receive: "You get a written brief with the requirements." },
+    { title: "Strategize", description: "We work out the right direction before anyone starts building.", receive: "You get our recommended solution and a roadmap." },
+    { title: "Create", description: "We design, develop or implement what we agreed.", receive: "The scope stays in front of us the whole way." },
+    { title: "Refine", description: "We test the work and go through it with you.", receive: "You ask for revisions, and nothing is final until you approve it." },
+    { title: "Launch & Grow", description: "We put it live and hand everything over.", receive: "If you want us to stay on, we can agree ongoing support." },
   ] satisfies ProcessStep[],
 } as const;
 

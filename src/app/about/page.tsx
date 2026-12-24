@@ -158,7 +158,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <ProcessSteps steps={howWeWork.steps} label="Our approach" title="Understand first. Build with purpose." />
+      <ProcessSteps steps={howWeWork.steps} title="Understand first. Build with purpose." />
 
       <section aria-labelledby="standards-title" className="about-standards section-tight border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">
