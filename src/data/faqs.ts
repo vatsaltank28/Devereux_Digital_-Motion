@@ -101,26 +101,57 @@ export const faqs: Faq[] = [
 
 const home = (sortOrder: number, question: string, answer: string): Faq => ({ id: `home-${sortOrder}`, sortOrder, question, answer });
 
-/** Homepage FAQ. Answers stay consistent with the proposal-led policies above. */
-export const homeFaqs: Faq[] = [
-  home(1, "What services do you offer?", "Web design and development, digital and sales marketing, paid advertising, ecommerce, video and content, AI agents and business automation, and branding and creative design. You can use one service or combine several."),
-  home(2, "How does the project process work?", "We move through five stages: Discover, Strategize, Create, Refine, and Launch & Grow. You review the work at agreed checkpoints along the way."),
-  home(3, "How long does a project usually take?", "It depends on scope and on how quickly feedback and content arrive. We confirm a realistic schedule in the written proposal before work begins."),
-  home(4, "What is the estimated project cost?", "Every project is scoped individually. Your proposal sets out what is included, what is not, and how payment is structured."),
-  home(5, "Can you maintain a website after launch?", "Yes. Post launch support and maintenance can be agreed as an option in your proposal, depending on how much help you want."),
-  home(6, "What information do I need to provide?", "A short summary of your goals is enough to start. Your logo, brand assets, existing content and examples you like all help if you have them."),
-  home(7, "Can you work with an existing website?", "Yes. We can improve, optimize or redesign an existing website once we understand how it is built and what it needs to do."),
-  home(8, "Do you offer ongoing marketing services?", "Yes. Digital marketing and paid advertising can run as ongoing work, with channels and reporting agreed in your proposal."),
-  home(9, "Do you work with international clients?", "Yes. We work remotely with clients in different countries, offer calls across time zones and quote in USD."),
-  home(10, "Can I hire you for just one service?", "Yes. Every service works on its own. You can add others later if you need them, and we plan them together so the work fits."),
-  home(11, "Do you build custom AI agents and automation?", "Yes. We build AI voice agents, chat and WhatsApp agents, workflow automation, lead generation systems, CRM setups and custom AI tools around the way you already work."),
-  home(12, "Do you offer monthly packages?", "Yes. Each service has Starter, Growth and Professional monthly packages, shown on its page. They run month to month and can be cancelled with 30 days’ written notice, unless your proposal says otherwise."),
-  home(13, "What payment methods do you accept?", "The payment methods available to you are listed on your invoice. One off projects begin with a deposit and the balance is due on completion. Monthly packages are billed in advance."),
-  home(14, "How do I get started?", "Send a project enquiry or book a free 15 minute call. We reply to enquiries within one business day and agree the scope in writing before any work begins."),
+/** The client's twelve general questions, grouped as on the full FAQ page. */
+export const faqGroups: { id: string; title: string; faqs: Faq[] }[] = [
+  {
+    id: "general",
+    title: "General questions",
+    faqs: [
+      home(1, "What does Devereux Digitals do?", "Devereux Digitals is a US-based digital agency helping brands, businesses, creators, startups and digital platforms build, improve and grow through technology, digital marketing and AI-powered solutions."),
+      home(2, "What services do you offer?", "We offer website design and development, ecommerce solutions, branding and graphic design, digital marketing, AI automation, AI agents and other digital solutions. Visit our Services page to explore each service."),
+      home(3, "Can I hire you for just one service?", "Absolutely. You can work with us on an individual project or combine multiple services into a complete digital solution."),
+      home(4, "Do you work with clients outside the United States?", "Yes. We work with clients internationally, including brands, businesses, creators and startups across different markets."),
+    ],
+  },
+  {
+    id: "projects-pricing",
+    title: "Projects and pricing",
+    faqs: [
+      home(5, "How much do your services cost?", "Pricing depends on the service, project requirements, complexity and deliverables. We offer different starting options, as well as custom quotes for projects that need a more tailored solution."),
+      home(6, "How long does a project take?", "Timelines depend on the type and complexity of the project. We’ll establish an estimated timeline, milestones and deliverables before work begins."),
+      home(7, "How do I get started?", "Start by submitting an enquiry or booking a consultation. Tell us what you’re trying to achieve, and we’ll help identify the right solution and next steps."),
+      home(8, "What if I don’t know exactly what I need?", "That’s completely fine. Tell us about your goals or the problem you’re trying to solve. We’ll help you understand the available options and recommend a suitable direction."),
+    ],
+  },
+  {
+    id: "ai-development-support",
+    title: "AI, development and ongoing support",
+    faqs: [
+      home(9, "Can you build custom websites, apps or software?", "Yes. We work on digital experiences ranging from professional websites and ecommerce stores to web applications and other custom digital products, depending on project requirements."),
+      home(10, "What kind of AI automation can you build?", "We build AI agents and automated workflows for tasks such as customer support, lead qualification, follow-ups, appointment booking, business processes and system integrations. The right solution depends on your needs."),
+      home(11, "Do you provide support after a project is completed?", "Yes. Ongoing support, maintenance and improvements can be discussed and included in an agreed service arrangement, depending on the project."),
+      home(12, "How do I know which solution is right for me?", "You don’t need to figure everything out before contacting us. We’ll learn about your goals, understand your requirements and help determine the most practical approach."),
+    ],
+  },
 ];
 
-/** The most asked questions, shown on the homepage. The full list is at /faq. */
-export const featuredFaqs = [1, 3, 4, 7, 11, 9, 14].flatMap((n) => homeFaqs.filter((f) => f.sortOrder === n));
+export const generalFaqs = faqGroups.flatMap((g) => g.faqs);
+
+/** Homepage order: these four show first, the rest open with "View more questions". */
+const PREVIEW = [2, 5, 6, 7];
+export const homeFaqs: Faq[] = [
+  ...PREVIEW.flatMap((n) => generalFaqs.filter((f) => f.sortOrder === n)),
+  ...generalFaqs.filter((f) => !PREVIEW.includes(f.sortOrder)),
+];
+
+/** Extra details only the site assistant uses. */
+export const assistantFaqs: Faq[] = [
+  home(102, "How does the project process work?", "We move through five stages: Discover, Strategize, Create, Refine, and Launch & Grow. You review the work at agreed checkpoints along the way."),
+  home(106, "What information do I need to provide?", "A short summary of your goals is enough to start. Your logo, brand assets, existing content and examples you like all help if you have them."),
+  home(107, "Can you work with an existing website?", "Yes. We can improve, optimize or redesign an existing website once we understand how it is built and what it needs to do."),
+  home(108, "Do you offer ongoing marketing services?", "Yes. Digital marketing and paid advertising can run as ongoing work, with channels and reporting agreed in your proposal."),
+  home(112, "Do you offer monthly packages?", "Yes. Each service has Starter, Growth and Professional monthly packages, shown on its page. They run month to month and can be cancelled with 30 days’ written notice, unless your proposal says otherwise."),
+];
 
 export function getFaqs(serviceSlug?: string): Faq[] {
   return faqs.filter((f) => f.serviceSlug === serviceSlug).sort((a, b) => a.sortOrder - b.sortOrder);

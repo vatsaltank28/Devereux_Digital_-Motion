@@ -1,4 +1,4 @@
-import { faqs, homeFaqs } from "./faqs";
+import { assistantFaqs, faqs, generalFaqs } from "./faqs";
 import { editsSite } from "./included";
 import { getPricing } from "./pricing";
 import { getService } from "./services";
@@ -123,7 +123,7 @@ const topics: Topic[] = [
         { label: "Home", href: "/" },
         { label: "Services", href: "/services" },
         { label: "Work", href: "/work" },
-        { label: "Insights & Guides", href: "/insights" },
+        { label: "Resources", href: "/resources" },
         { label: "About Us", href: "/about" },
         { label: "AI Agents & Business Automation", href: "/services/ai-business-solutions" },
         { label: "FAQs", href: "/faq" },
@@ -168,7 +168,7 @@ const topics: Topic[] = [
   {
     id: "insights",
     terms: ["insights", "blog", "articles", "article", "guides", "guide", "resources", "tips", "read guides"],
-    answer: { text: ["Our Insights & Guides section has practical articles on websites, ecommerce, software and automation."], links: [{ label: "Open Insights & Guides", href: "/insights" }] },
+    answer: { text: ["Our Resources section has insights, step by step guides and FAQs on websites, ecommerce, software and automation."], links: [{ label: "Insights", href: "/insights" }, { label: "Guides", href: "/guides" }, { label: "FAQs", href: "/faq" }] },
   },
   {
     id: "about",
@@ -416,12 +416,12 @@ const topics: Topic[] = [
 ];
 
 // Left out: entries this file answers more fully, and general-3, which says there is no price list.
-const REPLACED = new Set(["home-1", "home-4", "home-13", "home-14", "general-1", "general-3"]);
+const REPLACED = new Set(["home-1", "home-2", "home-5", "home-7", "general-1", "general-3"]);
 
 export const knowledge: Knowledge = {
   topics,
   services,
-  faqs: [...homeFaqs, ...faqs].filter((f) => !REPLACED.has(f.id)).map(({ id, question, answer, serviceSlug }) => ({ id, question, answer, service: serviceSlug })),
+  faqs: [...generalFaqs, ...assistantFaqs, ...faqs].filter((f) => !REPLACED.has(f.id)).map(({ id, question, answer, serviceSlug }) => ({ id, question, answer, service: serviceSlug })),
   offTopic: [
     "weather", "bitcoin", "crypto", "stock market", "stock price", "recipe", "cook", "president", "prime minister", "election", "politics", "joke", "poem", "song", "lyrics",
     "movie", "football", "cricket", "world cup", "ipl", "homework", "python", "javascript", "math", "capital of", "horoscope", "girlfriend", "boyfriend", "love you", "marry", "dating",

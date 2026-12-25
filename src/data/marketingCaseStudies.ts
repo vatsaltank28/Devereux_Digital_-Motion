@@ -20,6 +20,8 @@ export interface MarketingCaseStudy {
   market: string;
   budgetLabel: string;
   budget: string;
+  /** Heading and intro above the interactive demo (components/work/demos). */
+  demo: { title: string; body: string };
   overview: string;
   challenge: string;
   strategy: string;
@@ -52,6 +54,7 @@ export const marketingCaseStudies = {
     market: "United States, United Kingdom and Canada",
     budgetLabel: "Advertising budget",
     budget: "$5,000",
+    demo: { title: "Follow a customer from ad to subscriber", body: "Play the customer. Click the ad, start a trial, use the product and upgrade, and see what the campaign does at each step." },
     overview:
       "Nexora is a productivity software platform designed to help freelancers, entrepreneurs and small teams manage projects, organize tasks and improve their workflows. The company wanted to expand its international visibility, attract relevant users and convert interested visitors into paying subscribers.",
     challenge:
@@ -123,6 +126,7 @@ export const marketingCaseStudies = {
     market: "United States",
     budgetLabel: "Advertising budget",
     budget: "$3,000",
+    demo: { title: "Shop the campaign yourself", body: "Pick an ad, fill a bag, then buy or walk away. The campaign reacts to what you do." },
     overview:
       "AURELLE is a premium skincare brand selling beauty and skincare products through its ecommerce store. The brand wanted to increase product visibility, attract new customers and generate more consistent online purchases through paid marketing.",
     challenge:
@@ -194,6 +198,7 @@ export const marketingCaseStudies = {
     market: "Global English speaking audiences",
     budgetLabel: "Campaign budget",
     budget: "$1,000",
+    demo: { title: "Launch a campaign, then join the server", body: "Choose the clip and channels, see who joins, then go through the welcome as a new member." },
     overview:
       "VORTEX HUB is a gaming and technology Discord community offering discussions, gaming activities, events and networking opportunities. The community wanted to expand its international presence, attract relevant members and build a more active server.",
     challenge:
@@ -265,6 +270,7 @@ export const marketingCaseStudies = {
     market: "United States",
     budgetLabel: "Advertising budget",
     budget: "$2,500",
+    demo: { title: "Turn a search into a signed client", body: "Search as a prospect, send an enquiry and see it scored, followed up and moved through the pipeline." },
     overview:
       "STRATFORD CONSULTING is a business consultancy offering operational strategy and growth advisory services to small and medium sized businesses. The company wanted to attract decision makers, generate relevant enquiries and convert qualified prospects into paying clients.",
     challenge:

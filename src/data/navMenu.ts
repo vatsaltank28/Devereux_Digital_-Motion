@@ -1,8 +1,9 @@
 import { getService } from "./services";
-import { aiMenuGroups, navDesc, serviceGroups } from "./nav";
+import { aiMenuGroups, navDesc, resourceLinks, serviceGroups } from "./nav";
 
 export interface DesktopNavData {
   groups: { title: string; items: { slug: string; title: string; desc: string }[] }[];
+  resources: { title: string; desc: string; href: string }[];
   aiGroups: { title: string; items: { slug: string; title: string; desc: string; href: string }[] }[];
 }
 
@@ -15,5 +16,6 @@ export const desktopNavData: DesktopNavData = {
       return s ? [{ slug, title: s.title, desc: navDesc[slug] ?? s.bestFor ?? s.shortDescription }] : [];
     }),
   })),
+  resources: resourceLinks,
   aiGroups: aiMenuGroups.map((g) => ({ title: g.title, items: g.items.map(({ slug, title, desc, href }) => ({ slug, title, desc, href })) })),
 };

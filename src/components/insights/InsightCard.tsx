@@ -4,7 +4,7 @@ import { articleCover, categoryOf, readMinutes, type Article } from "@/data/insi
 import { cn } from "@/lib/cn";
 
 /** Blog card (reference: Acceltor "More from the blog"): cover, mono meta line, title, excerpt, Read article. */
-export function InsightCard({ article, className, priority, headingLevel = 3 }: { article: Article; className?: string; priority?: boolean; headingLevel?: 2 | 3 }) {
+export function InsightCard({ article, className, priority, headingLevel = 3, label }: { article: Article; label?: string; className?: string; priority?: boolean; headingLevel?: 2 | 3 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   const cat = categoryOf(article.category);
   return (
@@ -22,7 +22,7 @@ export function InsightCard({ article, className, priority, headingLevel = 3 }: 
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <p className="insight-meta">
-          <span>{cat.short}</span>
+          <span>{label ?? cat.short}</span>
           <span aria-hidden="true">·</span>
           <span>{readMinutes(article)} min read</span>
         </p>

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { AI_FULL_LABEL, AI_NAV_LABEL, primaryNav } from "@/lib/site";
 import { getService } from "@/data/services";
-import { aiMenuGroups, navDesc, serviceGroups } from "@/data/nav";
+import { aiMenuGroups, navDesc, resourceLinks, serviceGroups } from "@/data/nav";
 import { NavItem } from "./NavItem";
 import { ArrowRight, CloseIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
@@ -115,7 +115,18 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
     </div>
   );
 
-  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent };
+  const resourceContent = (
+    <div className="menu-groups">
+      <ul>
+        {resourceLinks.map((r) => (
+          <li key={r.href}><NavItem href={r.href} onClick={onClose} title={r.title} desc={r.desc} current={pathname === r.href} /></li>
+        ))}
+      </ul>
+      <Link href="/resources" onClick={onClose} className="menu-all">View all resources <ArrowRight /></Link>
+    </div>
+  );
+
+  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent, Resources: resourceContent };
 
   return (
     open && (

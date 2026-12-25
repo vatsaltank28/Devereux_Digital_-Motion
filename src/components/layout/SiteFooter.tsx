@@ -4,7 +4,7 @@ import { AI_NAV_LABEL, site, legalNav, ctaLabels } from "@/lib/site";
 import { BookCallLink } from "@/components/ui/BookCallLink";
 import { publishedServices } from "@/data/services";
 import { AI_HUB, solutionLinks } from "@/data/aiSolutions";
-import { serviceGroups } from "@/data/nav";
+import { resourceLinks, serviceGroups } from "@/data/nav";
 import { LogoMark } from "@/components/visuals/LogoMark";
 import { FooterMenu } from "./FooterMenu";
 import { LocationGlobe } from "./LocationGlobe";
@@ -24,6 +24,7 @@ const menus = [
       .flatMap((slug) => publishedServices.filter((s) => s.slug === slug))
       .map((s) => ({ label: s.shortTitle, href: `/services/${s.slug}` })),
   },
+  { title: "Resources", all: { label: "View all resources", href: "/resources" }, links: resourceLinks.map((r) => ({ label: r.title, href: r.href })) },
 ];
 
 const explore = [
@@ -31,8 +32,6 @@ const explore = [
   { label: "About Us", href: "/about" },
   { label: "Meet the Team", href: "/team" },
   { label: "Client Reviews", href: "/reviews" },
-  { label: "Insights & Guides", href: "/insights" },
-  { label: "FAQs", href: "/faq" },
   { label: "Careers & Partners", href: "/careers" },
 ];
 

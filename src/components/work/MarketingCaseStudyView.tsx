@@ -3,6 +3,7 @@ import type { PortfolioProject } from "@/data/portfolio";
 import { showCampaignMetrics, type MarketingCaseStudy } from "@/data/marketingCaseStudies";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { LinkButton } from "@/components/ui/Button";
+import { MarketingDemo } from "./demos/MarketingDemo";
 
 /** Compact marketing case study. Performance figures render only when confirmed (or in local preview). */
 export function MarketingCaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: MarketingCaseStudy; prev: PortfolioProject; next: PortfolioProject }) {
@@ -30,6 +31,7 @@ export function MarketingCaseStudyView({ p, cs, prev, next }: { p: PortfolioProj
               <span className="cs-badge">{cs.categoryName}</span>
               <h1 className="t-h1 mt-3">{p.title}</h1>
               <p className="t-lead mt-3 max-w-[32ch]">{cs.headline}</p>
+              <a href="#demo" className="btn btn-primary mt-6 max-sm:w-full">Try the interactive demo</a>
             </div>
             <dl className="cs-facts lg:col-span-5">
               {facts.map((f) => (
@@ -67,6 +69,14 @@ export function MarketingCaseStudyView({ p, cs, prev, next }: { p: PortfolioProj
           </div>
         </section>
       )}
+
+      <section id="demo" aria-labelledby="demo-title" className="cs-section scroll-mt-[var(--header-h)] border-t border-line">
+        <div className="wrap-wide">
+          <h2 id="demo-title" className="t-h3">{cs.demo.title}</h2>
+          <p className="t-body mt-2 mb-6 max-w-[62ch]">{cs.demo.body}</p>
+          <MarketingDemo slug={p.slug} />
+        </div>
+      </section>
 
       <section aria-label="Campaign story" className="cs-section border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-12">

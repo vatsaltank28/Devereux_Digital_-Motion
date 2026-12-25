@@ -13,6 +13,7 @@ interface FinalCTAProps {
   /** Pre-selects a service in the enquiry form, e.g. "web-design-development". */
   service?: string;
   primaryLabel?: string;
+  callLabel?: string;
   location?: string;
   secondary?: { label: string; href: string };
 }
@@ -23,6 +24,7 @@ export function FinalCTA({
   description = finalCta.description,
   service,
   primaryLabel = ctaLabels.startProject,
+  callLabel = ctaLabels.call,
   location = "final-cta",
   secondary,
 }: FinalCTAProps) {
@@ -50,7 +52,7 @@ export function FinalCTA({
               {secondary.label}
             </LinkButton>
           ) : (
-            <BookCallLink cta className="max-sm:w-full" location={`${location}-call`}>{ctaLabels.call}</BookCallLink>
+            <BookCallLink cta className="max-sm:w-full" location={`${location}-call`}>{callLabel}</BookCallLink>
           )}
         </Reveal>
         {site.contact.email && (

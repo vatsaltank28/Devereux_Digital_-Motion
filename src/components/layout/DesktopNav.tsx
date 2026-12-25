@@ -11,7 +11,7 @@ import { cn } from "@/lib/cn";
 
 const AI_HUB = "/services/ai-business-solutions";
 
-type MenuId = "services" | "solutions";
+type MenuId = "services" | "solutions" | "resources";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -189,6 +189,19 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
             <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>{l.label}</Link>
           </li>
         ))}
+
+        <Dropdown id="resources" label="Resources" active={["/resources", "/insights", "/guides", "/faq"].some(isActive)} {...handlers("resources")}>
+          <div className="mega-inner mega-inner--links">
+            <ul className="mega-links">
+              {data.resources.map((r) => (
+                <li key={r.href}><NavItem href={r.href} onClick={close} title={r.title} desc={r.desc} current={pathname === r.href} /></li>
+              ))}
+            </ul>
+            <div className="mega-foot">
+              <Link href="/resources" onClick={close} className="mega-foot-link">View all resources <span aria-hidden="true">→</span></Link>
+            </div>
+          </div>
+        </Dropdown>
 
         <li>
           <BookCallLink className="dnav-link dnav-call" location="nav">Book a Free Call</BookCallLink>

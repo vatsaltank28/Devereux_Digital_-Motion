@@ -64,7 +64,7 @@ export function SiteHeader({ navData }: { navData: DesktopNavData }) {
         <div className="wrap-wide flex h-[var(--header-h)] items-center justify-between">
           <Link href="/" className="flex min-h-11 items-center gap-3 rounded-full" aria-label={`${site.name} home`}>
             <LogoMark />
-            <span className="hidden whitespace-nowrap font-display text-[1.15rem] font-semibold tracking-tight md:inline">{site.name}</span>
+            <span className="hidden whitespace-nowrap font-display text-[1.15rem] font-semibold tracking-tight md:inline lg:hidden min-[1360px]:inline">{site.name}</span>
           </Link>
 
           <DesktopNav data={navData} />

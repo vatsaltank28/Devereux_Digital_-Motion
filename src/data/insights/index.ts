@@ -26,6 +26,18 @@ const blockText = (b: Block): string => {
   }
 };
 
+/** Guides walk through how to build something; everything else is an insight that helps with a decision. */
+const GUIDES = new Set([
+  "anatomy-of-high-converting-business-website", "build-professional-website-paying-customers",
+  "anatomy-of-high-converting-ecommerce-store", "online-store-automated-orders-payments-inventory", "automated-ecommerce-operations-after-order", "ecommerce-retention-repeat-customers",
+  "whatsapp-enquiry-to-paying-customer", "ai-receptionist-enquiries-bookings", "connect-website-crm-whatsapp-email",
+  "customer-portal-business-operations", "building-saas-product-idea-to-platform",
+]);
+export type ArticleKind = "insights" | "guides";
+export const kindOf = (a: Article): ArticleKind => (GUIDES.has(a.slug) ? "guides" : "insights");
+export const kindLabel: Record<ArticleKind, string> = { insights: "Insights", guides: "Guides" };
+export const articlesOf = (kind: ArticleKind) => articles.filter((a) => kindOf(a) === kind);
+
 export const wordCount = (a: Article) =>
   [...a.intro, ...a.takeaways, ...a.sections.flatMap((s) => [s.title, ...s.blocks.map(blockText)]), ...a.faqs.flatMap((f) => [f.q, f.a]), ...a.conclusion]
     .join(" ")

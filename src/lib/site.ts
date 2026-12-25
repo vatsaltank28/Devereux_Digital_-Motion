@@ -61,6 +61,7 @@ export const primaryNav: NavItem[] = [
   { label: "Work", href: "/work" },
   { label: "About Us", href: "/about" },
   { label: "Meet the Team", href: "/team" },
+  { label: "Resources", href: "/resources" },
 ];
 
 export const legalNav: NavItem[] = [

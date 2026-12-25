@@ -1,7 +1,5 @@
-import Link from "next/link";
-import { featuredFaqs } from "@/data/faqs";
+import { homeFaqs } from "@/data/faqs";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { ArrowRight } from "@/components/ui/Icons";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
 
 export function HomeFAQ() {
@@ -10,10 +8,10 @@ export function HomeFAQ() {
       <div className="wrap-wide">
         <div className="text-center">
           <SectionLabel>FAQ</SectionLabel>
-          <h2 id="home-faq-title" className="t-h2 mt-4">Questions, answered.</h2>
+          <h2 id="home-faq-title" className="t-h2 mt-4">Got questions before getting started?</h2>
+          <p className="mt-4 text-muted">A few quick answers to help you make your next move.</p>
         </div>
-        <div className="mx-auto mt-8 max-w-[56rem] md:mt-10"><FAQAccordion faqs={featuredFaqs} /></div>
-        <p className="mt-8 text-center"><Link href="/faq" className="btn btn-secondary"><span>View all FAQs</span><ArrowRight /></Link></p>
+        <div className="mx-auto mt-8 max-w-[56rem] md:mt-10"><FAQAccordion faqs={homeFaqs} initialCount={4} /></div>
       </div>
     </section>
   );

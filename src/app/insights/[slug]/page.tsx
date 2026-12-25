@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articles, articleCover, categoryOf, getArticle, readMinutes, relatedArticles } from "@/data/insights";
+import { articles, articleCover, categoryOf, getArticle, kindLabel, kindOf, readMinutes, relatedArticles } from "@/data/insights";
 import { getService } from "@/data/services";
 import { site } from "@/lib/site";
 import { buildMetadata, breadcrumbJsonLd } from "@/lib/seo";
@@ -33,6 +33,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
   if (!a) notFound();
 
   const cat = categoryOf(a.category);
+  const kind = kindOf(a);
   const service = getService(cat.service);
   const related = relatedArticles(a);
   const url = `${site.url}/insights/${a.slug}`;
@@ -47,7 +48,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Insights & Guides", path: "/insights" },
+          { name: kindLabel[kind], path: `/${kind}` },
           { name: a.title, path: `/insights/${a.slug}` },
         ])}
       />
@@ -77,7 +78,7 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
       <article>
         <header className="art-hero pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+2.5rem)]">
           <div className="wrap-wide">
-            <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Insights", href: "/insights" }, { name: cat.short, href: `/insights#${cat.id}` }]} />
+            <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: kindLabel[kind], href: `/${kind}` }, { name: cat.short, href: `/${kind}#${cat.id}` }]} />
             <p className="insight-meta mt-5"><span>{cat.label}</span><span aria-hidden="true">·</span><span>{readMinutes(a)} min read</span></p>
             <h1 className="art-title mt-3">{a.title}</h1>
             <p className="t-body mt-4 max-w-[62ch]">{a.description}</p>
@@ -155,8 +156,8 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
             </aside>
 
             <p className="mt-8">
-              <Link href={`/insights#${cat.id}`} className="link-quiet inline-flex min-h-11 items-center text-sm">
-                Back to {cat.short} guides
+              <Link href={`/${kind}#${cat.id}`} className="link-quiet inline-flex min-h-11 items-center text-sm">
+                Back to {cat.short} {kind}
               </Link>
             </p>
           </div>
@@ -177,8 +178,8 @@ export default async function ArticlePage({ params }: { params: Promise<Params> 
         <section aria-labelledby="more-title" className="section-tight border-t border-line">
           <div className="wrap-wide">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3 md:mb-7">
-              <h2 id="more-title" className="t-h2">More from Insights & Guides.</h2>
-              <Link href="/insights" className="link-arrow inline-flex min-h-11 items-center text-sm">All guides</Link>
+              <h2 id="more-title" className="t-h2">More to read.</h2>
+              <Link href="/resources" className="link-arrow inline-flex min-h-11 items-center text-sm">All resources</Link>
             </div>
             <ul className="svc-cs">
               {related.map((r) => (

@@ -69,7 +69,7 @@ const chips = new Set(answers.flatMap((a) => a.suggestions ?? []));
 for (const p of ["/", "/contact", "/work", ...knowledge.services.map((s) => `/services/${s.slug}`)]) startersFor(p).forEach((c) => chips.add(c));
 for (const c of chips) if (reply(c).topic === "fallback") problems.push(`chip leads nowhere: "${c}"`);
 
-const pages = new Set(["/", "/services", "/work", "/insights", "/about", "/team", "/reviews", "/faq", "/careers", "/contact", "/privacy", "/terms", ...knowledge.services.map((s) => `/services/${s.slug}`)]);
+const pages = new Set(["/", "/services", "/work", "/insights", "/guides", "/resources", "/about", "/team", "/reviews", "/faq", "/careers", "/contact", "/privacy", "/terms", ...knowledge.services.map((s) => `/services/${s.slug}`)]);
 for (const { href } of answers.flatMap((a) => a.links ?? [])) {
   if (!href.startsWith("/")) continue;
   const url = new URL(href, "http://x");

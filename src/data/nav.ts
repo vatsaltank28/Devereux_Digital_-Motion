@@ -14,6 +14,13 @@ export const serviceGroups: { title: string; slugs: string[] }[] = [
   { title: "Grow your brand", slugs: ["branding-creative-design", "video-content"] },
 ];
 
+/** Resources menu (header, phone menu and footer). */
+export const resourceLinks = [
+  { title: "Guides", desc: "Step by step help for planning and building.", href: "/guides" },
+  { title: "Insights", desc: "Practical ideas on AI, websites and growth.", href: "/insights" },
+  { title: "FAQs", desc: "Clear answers before we get started.", href: "/faq" },
+];
+
 /** AI menu, arranged in the same three groups as the AI Agents & Business Automation page. */
 export const aiMenuGroups = aiPillars.map((g) => ({
   title: g.title,
