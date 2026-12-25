@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { BookAuditLink } from "@/components/ui/BookAuditLink";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
@@ -121,7 +121,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
               ) : (
                 <Link href={contact(s.title)} className="btn btn-primary max-sm:w-full">{s.cta}</Link>
               )}
-              <BookAuditLink cta className="max-sm:w-full" location={`${s.slug}-hero`}>{ctaLabels.audit}</BookAuditLink>
+              <BookCallLink cta className="max-sm:w-full" location={`${s.slug}-hero`}>{ctaLabels.call}</BookCallLink>
             </div>
             <a href="#pricing" className="link-arrow hero-rise mt-3 inline-flex min-h-11 items-center" style={{ animationDelay: "0.55s" }}>See pricing</a>
             <dl className="sp-facts mt-9">
@@ -217,7 +217,7 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
             <SplitHeading id="cta-title" className="t-h2 mx-auto max-w-[18ch]">Let’s see what this could do for you.</SplitHeading>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href={contact(s.title)} className="btn btn-primary max-sm:w-full">{ctaExplores(s) ? "Send an enquiry" : s.cta}</Link>
-              <BookAuditLink cta className="max-sm:w-full" location={`${s.slug}-cta`}>{ctaLabels.audit}</BookAuditLink>
+              <BookCallLink cta className="max-sm:w-full" location={`${s.slug}-cta`}>{ctaLabels.call}</BookCallLink>
             </div>
           </div>
         </div>

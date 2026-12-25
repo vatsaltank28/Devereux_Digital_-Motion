@@ -52,7 +52,7 @@ export const viewport: Viewport = {
 import { JsFlag } from "@/components/layout/JsFlag";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { DeferredUI } from "@/components/layout/DeferredUI";
-import { AuditDialogHost } from "@/components/audit/AuditDialogHost";
+import { ProposalWidget } from "@/components/proposal/ProposalWidget";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { desktopNavData } from "@/data/navMenu";
 import { TrustpilotScript } from "@/components/trustpilot/TrustpilotScript";
@@ -124,7 +124,7 @@ gtag('config', 'G-7BM1XJJ4K6');
         <BackToTop />
         <WhatsAppButton />
         <DeferredUI />
-        <AuditDialogHost />
+        <ProposalWidget />
         <TrustpilotScript />
         <script
           type="application/ld+json"

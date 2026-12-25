@@ -27,9 +27,9 @@ const ICONS = {
 } as const;
 
 const CHIPS = [
-  { text: "“Orders doubled this month”", sub: "Marketing client’s message", tone: "pink", icon: "trend", cls: "hs-chip--1", href: "/#review-digital-marketing" },
-  { text: "5 star reviews", sub: "Public on Trustpilot", tone: "white", icon: "star", cls: "hs-chip--2", href: "/#trustpilot" },
-  { text: "$20K client deal from ads", sub: "Advertising client’s message", tone: "cobalt", icon: "deal", cls: "hs-chip--3", href: "/#review-paid-advertising" },
+  { text: "“Orders doubled this month”", sub: "Marketing client’s message", tone: "pink", icon: "trend", cls: "hs-chip--1", href: "/reviews#review-digital-marketing" },
+  { text: "5 star reviews", sub: "Public on Trustpilot", tone: "white", icon: "star", cls: "hs-chip--2", href: "/reviews" },
+  { text: "$20K client deal from ads", sub: "Advertising client’s message", tone: "cobalt", icon: "deal", cls: "hs-chip--3", href: "/reviews#review-paid-advertising" },
 ] as const;
 
 export function HeroShowcase() {

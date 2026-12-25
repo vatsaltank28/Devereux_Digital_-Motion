@@ -1,4 +1,4 @@
-import { BookAuditLink } from "@/components/ui/BookAuditLink";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 import Link from "next/link";
 import { homeStage } from "@/data/stage";
 import { ctaLabels } from "@/lib/site";
@@ -15,14 +15,15 @@ export function HomeHero() {
 
       <div className="wrap-wide grid items-center gap-10 pb-14 pt-[calc(var(--header-h)+2.5rem)] lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-[calc(var(--header-h)+4rem)]">
         <div className="lg:col-span-6">
-          <h1 id="hero-title" className="font-display text-[clamp(2.1rem,1.35rem+2.7vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.04em]">
-            <span className="block">Ideas Don&rsquo;t Build Themselves.</span> <span className="home-accent-text block">We Make Them Happen.</span>
+          <h1 id="hero-title" className="font-display text-[clamp(2rem,1.3rem+2.3vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.04em]">
+            We build the digital experiences, technology and growth systems behind <span className="home-accent-text">ambitious brands.</span>
           </h1>
           <p className="t-lead mt-6 max-w-[35rem]">
-            We design, develop and grow digital experiences, intelligent systems and brands for businesses, creators, startups and ambitious ideas.
+            We help businesses, brands, creators and startups build, launch and scale through design, development, marketing and intelligent automation.
           </p>
+          <p className="mt-4 text-[0.95rem] font-medium text-muted">Serving businesses and brands globally</p>
           <div className="mt-8">
-            <BookAuditLink cta className="max-sm:w-full" location="hero">{ctaLabels.audit}</BookAuditLink>
+            <BookCallLink cta className="max-sm:w-full" location="hero">{ctaLabels.call}</BookCallLink>
             <div className="mt-3 flex flex-wrap gap-x-7 gap-y-1 max-sm:justify-center">
               <Link href="/contact" className="link-arrow inline-flex min-h-11 items-center">Start a Project <ArrowRight /></Link>
               <Link href="/work" className="link-arrow inline-flex min-h-11 items-center">Explore Our Work <ArrowRight /></Link>

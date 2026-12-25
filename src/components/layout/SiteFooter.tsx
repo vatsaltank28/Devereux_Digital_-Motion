@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ContactIcons } from "@/components/ui/ContactLinks";
 import { AI_NAV_LABEL, site, legalNav, ctaLabels } from "@/lib/site";
-import { BookAuditLink } from "@/components/ui/BookAuditLink";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 import { publishedServices } from "@/data/services";
 import { AI_HUB, solutionLinks } from "@/data/aiSolutions";
 import { serviceGroups } from "@/data/nav";
@@ -29,6 +29,7 @@ const menus = [
 const explore = [
   { label: "Our Work", href: "/work" },
   { label: "About Us", href: "/about" },
+  { label: "Meet the Team", href: "/team" },
   { label: "Client Reviews", href: "/reviews" },
   { label: "Insights & Guides", href: "/insights" },
   { label: "FAQs", href: "/faq" },
@@ -70,7 +71,7 @@ export function SiteFooter() {
             />
             <div className="sf-cta flex flex-wrap gap-3">
               <Link href="/contact" className="btn btn-primary btn-sm">{ctaLabels.startProject}</Link>
-              <BookAuditLink cta className="btn-sm" location="footer">{ctaLabels.audit}</BookAuditLink>
+              <BookCallLink cta className="btn-sm" location="footer">{ctaLabels.call}</BookCallLink>
             </div>
           </div>
 
@@ -90,7 +91,7 @@ export function SiteFooter() {
               <h2 id="sf-h-touch" className="sf-heading">Get in touch</h2>
               <ul className="sf-list">
                 <li><Link className="sf-link link-quiet" href="/contact#enquiry">{ctaLabels.startProject}</Link></li>
-                <li><BookAuditLink className="sf-link link-quiet" location="footer-nav">Free Consultation</BookAuditLink></li>
+                <li><BookCallLink className="sf-link link-quiet" location="footer-nav">Book a Free Call</BookCallLink></li>
                 <li><Link className="sf-link link-quiet" href="/contact">Contact Us</Link></li>
                 <li><LocationGlobe /></li>
               </ul>

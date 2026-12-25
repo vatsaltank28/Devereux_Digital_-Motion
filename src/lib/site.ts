@@ -29,11 +29,8 @@ export const site = {
     /** City only: the business has no physical address yet. */
     address: "New York, United States" as string | null,
   },
-  /**
-   * Every audit call to action opens the request form (AuditDialog), which emails the details to us.
-   * This address is the fallback for new tabs and visitors without JavaScript.
-   */
-  auditHref: "/contact#book-audit",
+  /** Calendly page behind every "Book a Free 15 Minute Call" action. */
+  bookingUrl: clean(process.env.NEXT_PUBLIC_CALENDLY_URL) ?? "https://calendly.com/devereuxdigitals1/free-business-audit",
   /** Shown in the footer. */
   location: "New York, United States",
   social: [
@@ -51,28 +48,19 @@ export interface NavItem {
   href: string;
 }
 
-/** Pages grouped under "About Us" in the menus. */
-export const aboutNav: (NavItem & { desc: string })[] = [
-  { label: "Our Agency", href: "/about", desc: "Who we are and how we work." },
-  { label: "Meet the Team", href: "/about#team", desc: "The people behind the work." },
-  { label: "Reviews", href: "/reviews", desc: "What clients say about working with us." },
-  { label: "Careers & Partners", href: "/careers", desc: "Join us or partner with us." },
-];
-
 /** Short name of the unified AI offering, used in every menu, breadcrumb and footer. */
 export const AI_NAV_LABEL = "AI Agents & Business Automation";
 /** Full name, used as the page heading and in titles. */
 export const AI_FULL_LABEL = "AI Agents & Business Automation";
 
-/** Primary navigation (client reference: Home, Services, About Us, Contact, Work added per PRD §6). */
+/** Primary navigation. Insights, Reviews, Careers and Contact stay live and are linked from the footer. */
 export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: AI_NAV_LABEL, href: "/services/ai-business-solutions" },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
-  { label: "Insights & Guides", href: "/insights" },
   { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Meet the Team", href: "/team" },
 ];
 
 export const legalNav: NavItem[] = [
@@ -85,5 +73,5 @@ export const ctaLabels = {
   discuss: "Let’s Discuss Your Project",
   talk: "Let’s Talk",
   explore: "Explore Our Services",
-  audit: "Book a Free 15 Minute Audit",
+  call: "Book a Free 15 Minute Call",
 } as const;

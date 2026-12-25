@@ -1,0 +1,69 @@
+/* Branded gradient button, and the "Request Proposal" tab with its form panel (components/proposal). */
+
+/* Cobalt to brand pink, deepened so white text stays readable along the whole gradient. */
+.btn-call {
+  min-width: 0;
+  border-color: rgb(255 255 255 / .38);
+  background: linear-gradient(100deg, #2f5fff 0%, #7a35e0 55%, #d4186c 100%) border-box;
+  color: #fff;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  box-shadow: 0 14px 34px -14px rgb(122 53 224 / .75);
+  transition: transform var(--motion-micro) var(--ease-out), box-shadow var(--motion-ui) var(--ease-out), filter var(--motion-ui) var(--ease-out);
+}
+.btn-call:hover { filter: brightness(1.08); box-shadow: 0 18px 44px -14px rgb(212 24 108 / .7); }
+.btn-call:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+.btn-call-lg { --btn-h: 4.25rem; padding-inline: 2.1rem; font-size: clamp(1.05rem, .95rem + .4vw, 1.25rem); }
+
+/* ── Request Proposal tab: docked to the bottom left edge, always visible ── */
+.pr-root { --pr-bottom: max(1rem, env(safe-area-inset-bottom)); --pr-tab-h: 3.25rem; }
+.pr-tab { position: fixed; z-index: 50; left: 0; bottom: var(--pr-bottom); display: inline-flex; align-items: center; height: var(--pr-tab-h); padding: 0 1.35rem 0 max(1.1rem, env(safe-area-inset-left));
+  border: 1px solid rgb(255 255 255 / .3); border-left: 0; border-radius: 0 999px 999px 0; background: linear-gradient(100deg, #2f5fff 0%, #7a35e0 60%, #d4186c 100%) border-box; color: #fff;
+  font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 12px 30px -12px rgb(122 53 224 / .8); transform-origin: 0 100%; transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+.pr-tab:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+.pr-tab:active { transform: scale(.97); }
+@media (min-width: 768px) {
+  .pr-root { --pr-bottom: 1.5rem; --pr-tab-h: 3.75rem; }
+  .pr-tab { padding: 0 1.9rem 0 1.6rem; font-size: 1.15rem; }
+}
+@media (hover: hover) { .pr-tab:hover, .pr-root.is-open .pr-tab { transform: scale(1.09); box-shadow: 0 20px 44px -14px rgb(212 24 108 / .75); } }
+
+/* Panel: bottom sheet on phones, a card that grows out of the tab from 768px. */
+.pr-panel { position: fixed; z-index: 66; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; max-height: 88dvh; overflow: hidden; border: 1px solid var(--color-border-strong); border-bottom: 0; border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-surface); color: var(--color-text); box-shadow: 0 32px 80px -24px rgb(0 0 0 / .65); visibility: hidden; transform: translateY(100%); transition: transform .38s var(--ease-out), opacity .22s var(--ease-out), visibility 0s .38s; }
+.pr-root.is-open .pr-panel { visibility: visible; transform: none; transition-delay: 0s; }
+.pr-scrim { position: fixed; inset: 0; z-index: 65; background: rgb(3 5 18 / .66); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.pr-root.is-open .pr-scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (min-width: 768px) {
+  .pr-scrim { display: none; }
+  .pr-panel { z-index: 58; left: 1.5rem; right: auto; bottom: calc(var(--pr-bottom) + var(--pr-tab-h) + 1.1rem); width: 34rem; max-height: calc(100dvh - var(--header-h) - var(--pr-bottom) - var(--pr-tab-h) - 1.9rem);
+    border-bottom: 1px solid var(--color-border-strong); border-radius: 1.5rem; opacity: 0; transform: translateY(1.5rem) scale(.55); transform-origin: 0 100%; }
+  .pr-root.is-open .pr-panel { opacity: 1; }
+}
+
+.pr-head { display: flex; flex: none; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.25rem 1rem .9rem 1.25rem; }
+.pr-title { font-family: var(--font-display); font-size: clamp(1.45rem, 1.3rem + .7vw, 1.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; }
+.pr-close { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; cursor: pointer; }
+.pr-close:hover { background: var(--color-hover); }
+.pr-close:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; }
+.pr-body { position: relative; flex: 1; min-height: 12rem; overflow-y: auto; overscroll-behavior: contain; padding: .25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) { .pr-head { padding: 1.4rem 1.2rem .9rem 1.6rem; } .pr-body { padding: .25rem 1.6rem 1.4rem; } }
+.pr-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+.pr-fields .field { gap: .35rem; }
+.pr-fields .field-input { min-height: 2.9rem; }
+@media (min-width: 768px) { .pr-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pr-wide { grid-column: 1 / -1; } }
+.pr-textarea { padding-block: .7rem; line-height: 1.5; resize: vertical; }
+.pr-select { appearance: none; padding-right: 2.75rem; background-image: linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%), linear-gradient(-45deg, transparent 50%, var(--color-text-muted) 50%); background-position: right 1.3rem center, right .95rem center; background-size: .375rem .375rem; background-repeat: no-repeat; text-overflow: ellipsis; }
+
+/* The tab owns the bottom left corner: the cookie notice sits above it, and phones move "back to top" out of the middle. */
+.ck { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem); }
+@media (min-width: 768px) { .ck { bottom: 6.25rem; } }
+@media (max-width: 767px) { .to-top { left: 1rem; margin-left: 0; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-tab, .pr-panel, .pr-scrim { transition: none; }
+  .pr-tab:hover, .pr-root.is-open .pr-tab, .pr-panel { transform: none; }
+}
+@media print { .pr-root { display: none; } }

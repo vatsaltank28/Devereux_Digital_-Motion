@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { AUDIT_FORM, auditSchema, type AuditData } from "@/lib/audit-schema";
+import { PROPOSAL_FIELDS, PROPOSAL_FORM, proposalSchema, type ProposalData } from "@/lib/proposal-schema";
 import { attachmentError, enquirySchema, flattenErrors, MAX_ATTACHMENT_BYTES, type EnquiryData } from "@/lib/enquiry-schema";
-import { auditMessage, deliverMessage, enquiryMessage, rateLimited, turnstileEnabled, verifyTurnstile, type EnquiryAttachment } from "@/lib/enquiry-server";
+import { deliverMessage, enquiryMessage, proposalMessage, rateLimited, turnstileEnabled, verifyTurnstile, type EnquiryAttachment } from "@/lib/enquiry-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,11 +28,11 @@ function fromForm(form: FormData) {
   };
 }
 
-/** Same for the free audit call form. */
-function fromAuditForm(form: FormData) {
+/** Same for the proposal form. */
+function fromProposalForm(form: FormData) {
   const text = (k: string) => { const v = form.get(k); return typeof v === "string" ? v : ""; };
   return {
-    ...Object.fromEntries(["service", "name", "email", "website", "budget", "phone"].map((k) => [k, text(k)])),
+    ...Object.fromEntries(PROPOSAL_FIELDS.map((k) => [k, text(k)])),
     nickname: text("bot-field"),
     startedAt: Number(text("startedAt")) || undefined,
   };
@@ -50,13 +50,13 @@ export async function POST(request: Request) {
 
   let payload: unknown;
   let file: File | undefined;
-  let isAudit = false;
+  let isProposal = false;
   try {
     if (request.headers.get("content-type")?.startsWith("multipart/form-data")) {
       const form = await request.formData();
-      isAudit = form.get("form-name") === AUDIT_FORM;
-      payload = isAudit ? fromAuditForm(form) : fromForm(form);
-      const f = isAudit ? null : form.get("attachment");
+      isProposal = form.get("form-name") === PROPOSAL_FORM;
+      payload = isProposal ? fromProposalForm(form) : fromForm(form);
+      const f = isProposal ? null : form.get("attachment");
       if (f instanceof File && f.size > 0) file = f;
     } else {
       payload = await request.json();
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     return json({ ok: false, code: "bad_request", message: "We couldn’t read that submission. Please try again." }, 400);
   }
 
-  const parsed = (isAudit ? auditSchema : enquirySchema).safeParse(payload);
+  const parsed = (isProposal ? proposalSchema : enquirySchema).safeParse(payload);
   if (!parsed.success) {
     return json({ ok: false, code: "validation", message: "Please check the highlighted fields.", fieldErrors: flattenErrors(parsed.error) }, 422);
   }
@@ -93,8 +93,8 @@ export async function POST(request: Request) {
     attachment = { filename: file.name.replace(/[^\w.\- ]+/g, "_").slice(-120), content: Buffer.from(await file.arrayBuffer()).toString("base64") };
   }
 
-  // isAudit chose the schema above, so it also tells us which shape was parsed.
-  const message = isAudit ? auditMessage(data as AuditData) : enquiryMessage(data as EnquiryData);
+  // isProposal chose the schema above, so it also tells us which shape was parsed.
+  const message = isProposal ? proposalMessage(data as ProposalData) : enquiryMessage(data as EnquiryData);
   const result = await deliverMessage(message, attachment);
 
   if (result.kind === "delivered") return json({ ok: true, delivered: true }, 200);

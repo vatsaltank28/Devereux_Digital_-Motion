@@ -5,8 +5,11 @@
 }
 :root[data-theme="light"] { --logo-1: #0a5bff; --logo-2: #05339c; --logo-3: #06154d; --logo-4: #0a2a80; }
 
-/* Menu footer: keep clear of the phone's home bar and browser toolbar. */
-.menu-foot { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+/* Full screen menu: one large close button, top right. */
+.menu-close { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-right: -.35rem; border: 1px solid var(--color-border-strong); border-radius: 999px; background: var(--color-surface-2); color: var(--color-text); touch-action: manipulation; transition: border-color .2s, transform .15s; }
+.menu-close:hover { border-color: var(--color-text); }
+.menu-close:active { transform: scale(.94); }
+.menu-close:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; }
 
 /* Header: nav tabs + toggle (+ CTA from xl) must fit 1024 to 1439px. */
 @media (min-width: 1024px) and (max-width: 1439px) {

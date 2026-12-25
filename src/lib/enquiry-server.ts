@@ -1,5 +1,5 @@
 import "server-only";
-import type { AuditData } from "./audit-schema";
+import type { ProposalData } from "./proposal-schema";
 import type { EnquiryData } from "./enquiry-schema";
 import { serviceOptions } from "./enquiry-schema";
 
@@ -62,7 +62,7 @@ export interface EnquiryAttachment { filename: string; content: string }
 
 /** What is sent, whichever form it came from. */
 export interface OutgoingMessage {
-  type: "project_enquiry" | "audit_call";
+  type: "project_enquiry" | "proposal_request";
   replyTo: string;
   subject: string;
   text: string;
@@ -78,20 +78,23 @@ function withoutInternals(data: Record<string, unknown>): Record<string, unknown
   return fields;
 }
 
-export function auditMessage(d: AuditData): OutgoingMessage {
+export function proposalMessage(d: ProposalData): OutgoingMessage {
   return {
-    type: "audit_call",
+    type: "proposal_request",
     replyTo: d.email,
-    subject: `Free audit call request: ${oneLine(d.name)}`,
+    subject: `Proposal request: ${oneLine(d.name)}`,
     text: [
-      `New free 15 minute audit request`,
+      `New proposal request`,
       ``,
       `Name: ${oneLine(d.name)}`,
       `Email: ${oneLine(d.email)}`,
-      `Phone: ${oneLine(d.phone)}`,
-      `Needs help with: ${d.service}`,
-      `Website: ${oneLine(d.website) || "Not provided"}`,
-      `Monthly marketing budget: ${d.budget || "Not provided"}`,
+      `Phone: ${oneLine(d.phone) || "Not provided"}`,
+      `Company: ${oneLine(d.company) || "Not provided"}`,
+      `Service: ${d.service}`,
+      `Budget: ${d.budget || "Not provided"}`,
+      ``,
+      `Project details:`,
+      d.message,
     ].join("\n"),
     fields: withoutInternals(d),
   };

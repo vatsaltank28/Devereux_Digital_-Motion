@@ -116,7 +116,7 @@ export const homeFaqs: Faq[] = [
   home(11, "Do you build custom AI agents and automation?", "Yes. We build AI voice agents, chat and WhatsApp agents, workflow automation, lead generation systems, CRM setups and custom AI tools around the way you already work."),
   home(12, "Do you offer monthly packages?", "Yes. Each service has Starter, Growth and Professional monthly packages, shown on its page. They run month to month and can be cancelled with 30 days’ written notice, unless your proposal says otherwise."),
   home(13, "What payment methods do you accept?", "The payment methods available to you are listed on your invoice. One off projects begin with a deposit and the balance is due on completion. Monthly packages are billed in advance."),
-  home(14, "How do I get started?", "Send a project enquiry or book a free 15 minute audit. We reply to enquiries within one business day and agree the scope in writing before any work begins."),
+  home(14, "How do I get started?", "Send a project enquiry or book a free 15 minute call. We reply to enquiries within one business day and agree the scope in writing before any work begins."),
 ];
 
 /** The most asked questions, shown on the homepage. The full list is at /faq. */

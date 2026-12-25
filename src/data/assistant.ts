@@ -18,7 +18,7 @@ const link = {
   contact: { label: "Open the enquiry form", href: "/contact" },
   services: { label: "View all services", href: "/services" },
   work: { label: "View our work", href: "/work" },
-  audit: { label: "Book a free audit", href: site.auditHref },
+  call: { label: "Book a free call", href: site.bookingUrl },
   terms: { label: "Read our terms", href: "/terms" },
   privacy: { label: "Privacy Policy", href: "/privacy" },
 } satisfies Record<string, AssistantLink>;
@@ -163,7 +163,7 @@ const topics: Topic[] = [
   {
     id: "reviews",
     terms: ["reviews", "review", "testimonials", "feedback from clients", "trust", "rating", "legit", "client reviews"],
-    answer: { text: ["Thank you for asking. You can read client reviews on our homepage, including screenshots of the original messages."], links: [{ label: "Read client reviews", href: "/#reviews" }, link.work] },
+    answer: { text: ["Thank you for asking. You can read client reviews on our reviews page, including screenshots of the original messages."], links: [{ label: "Read client reviews", href: "/reviews" }, link.work] },
   },
   {
     id: "insights",
@@ -183,7 +183,7 @@ const topics: Topic[] = [
   {
     id: "location",
     terms: ["location", "located", "address", "office", "where are you based", "based", "country", "new york"],
-    answer: { text: [`We are based in ${site.location}, and we work with clients worldwide.`, "If you would like to arrange a conversation, the simplest way is to book a free audit or send us a message."], links: [link.audit, ...direct] },
+    answer: { text: [`We are based in ${site.location}, and we work with clients worldwide.`, "If you would like to arrange a conversation, the simplest way is to book a free call or send us a message."], links: [link.call, ...direct] },
   },
 
   // ── Getting things done ─────────────────────────────────────────────────
@@ -201,7 +201,7 @@ const topics: Topic[] = [
           .join("\n"),
         "The final price depends on your project and is confirmed in your proposal before any work begins.",
       ],
-      links: [{ label: "Request a quote", href: "/contact" }, link.audit],
+      links: [{ label: "Request a quote", href: "/contact" }, link.call],
       suggestions: services.slice(0, 3).map((s) => `How much does ${getService(s.slug)!.shortTitle} cost?`),
     },
     forService: priceFor,
@@ -215,22 +215,22 @@ const topics: Topic[] = [
         "1. Choose the service you need.\n2. Share your goals, timeline and contact details.\n3. We reply within one business day.",
         "There is no obligation at any stage.",
       ],
-      links: [link.contact, link.audit],
+      links: [link.contact, link.call],
       suggestions: ["What information do I need to provide?", "How do payments work?"],
     },
     forService: (slug) => ({
       text: ["We would be delighted to hear about your project. I can open the enquiry form with this service already selected. It takes about two minutes, and we reply within one business day."],
-      links: [{ label: `Start a ${getService(slug)?.shortTitle ?? "new"} project`, href: `/contact?service=${slug}` }, link.audit],
+      links: [{ label: `Start a ${getService(slug)?.shortTitle ?? "new"} project`, href: `/contact?service=${slug}` }, link.call],
       suggestions: ["What information do I need to provide?", "How do payments work?"],
     }),
   },
   {
-    id: "audit",
-    terms: ["audit", "free audit", "book", "booking", "book call", "book audit", "call", "appointment", "schedule", "meeting", "consultation", "calendly", "demo", "free consultation"],
+    id: "call",
+    terms: ["audit", "free call", "free audit", "book", "booking", "book call", "book audit", "call", "appointment", "schedule", "meeting", "consultation", "calendly", "demo", "free consultation"],
     answer: {
-      text: ["Certainly. Our audit is a free 15 minute call about your website, marketing and growth. Fill in the short form and we will contact you to arrange a time that suits you. There is no obligation."],
-      links: [link.audit],
-      suggestions: ["The booking form is not opening", "How do I start a project?"],
+      text: ["Certainly. We offer a free 15 minute call about your website, marketing and growth. Choose a time that suits you on our booking page. There is no obligation."],
+      links: [link.call],
+      suggestions: ["The booking page is not opening", "How do I start a project?"],
     },
   },
   {
@@ -354,7 +354,7 @@ const topics: Topic[] = [
     terms: ["booking page not opening", "booking form not opening", "booking not", "calendly not", "book not", "not book", "booking problem", "booking error", "audit not", "no slots"],
     answer: {
       text: ["I am sorry about that. Please refresh the page and try the button below again. If it still does not open, message us directly and we will arrange a time for you."],
-      links: [link.audit, ...direct.slice(0, 2)],
+      links: [link.call, ...direct.slice(0, 2)],
     },
   },
   {
@@ -444,5 +444,5 @@ export function startersFor(path: string): string[] {
   if (slug) return services.find((s) => s.slug === slug)!.answer.suggestions ?? [];
   if (path === "/contact") return ["What information do I need to provide?", "When will I hear back?", "The form is not working"];
   if (path.startsWith("/work")) return ["How do I start a project?", "How much does it cost?", "Can I read client reviews?"];
-  return ["What services do you offer?", "How much does it cost?", "Book a free audit", "Help me find a page"];
+  return ["What services do you offer?", "How much does it cost?", "Book a free call", "Help me find a page"];
 }

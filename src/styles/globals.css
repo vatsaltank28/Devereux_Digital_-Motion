@@ -9,7 +9,7 @@
 @import "./home.css";
 @import "./interactions.css";
 @import "./assistant.css";
-@import "./audit.css";
+@import "./proposal.css";
 
 /* Expose tokens to Tailwind utilities (bg-surface-2, text-muted, border-line …) */
 @theme inline {
@@ -1204,4 +1204,4 @@ html.js .stats-grid.is-in .stat-cell dd { opacity: 1; transform: none;
 .soon-bar > span { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: inherit; background: var(--color-accent-bright, #4f8cff); animation: soon-load 1.6s ease-in-out infinite; }
 @keyframes soon-load { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
 @media (prefers-reduced-motion: reduce) { .soon-bar > span { animation: none; width: 60%; } }
-.dnav-audit { color: var(--color-accent-bright, #4f8cff); }
+.dnav-call { color: var(--color-accent-bright, #4f8cff); }

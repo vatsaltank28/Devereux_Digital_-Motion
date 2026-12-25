@@ -1,17 +1,17 @@
 "use client";
-import { BookAuditLink } from "@/components/ui/BookAuditLink";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DesktopNavData } from "@/data/navMenu";
 import { NavItem } from "./NavItem";
-import { aboutNav, AI_FULL_LABEL, AI_NAV_LABEL } from "@/lib/site";
+import { AI_FULL_LABEL, AI_NAV_LABEL } from "@/lib/site";
 import { cn } from "@/lib/cn";
 
 const AI_HUB = "/services/ai-business-solutions";
 
-type MenuId = "services" | "solutions" | "about";
+type MenuId = "services" | "solutions";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -75,7 +75,7 @@ function Dropdown({ id, label, open, active, onOpen, onToggle, onLeave, onDismis
 }
 
 /**
- * Always visible desktop navigation (lg and up) with AI Agents & Business Automation, Services and About Us dropdowns.
+ * Always visible desktop navigation (lg and up) with AI Agents & Business Automation and Services dropdowns.
  * Closes on Escape, outside click, focus leaving, or navigation (state is tied to the path it opened on).
  */
 export function DesktopNav({ data }: { data: DesktopNavData }) {
@@ -180,39 +180,18 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
           </div>
         </Dropdown>
 
-        {/* Insights shows from 1440px: the AI menu name needs the room below that. It is always in the footer and mobile menu. */}
         {[
           { label: "Work", href: "/work" },
-          { label: "Insights & Guides", href: "/insights" },
+          { label: "About Us", href: "/about" },
+          { label: "Meet the Team", href: "/team" },
         ].map((l) => (
-          <li key={l.href} className={l.href === "/insights" ? "max-[1439px]:hidden" : undefined}>
+          <li key={l.href}>
             <Link href={l.href} aria-current={isActive(l.href) ? "page" : undefined} className={cn("dnav-link", isActive(l.href) && "is-active")}>{l.label}</Link>
           </li>
         ))}
 
-        <Dropdown id="about" label="About Us" active={aboutNav.some((l) => isActive(l.href))} {...handlers("about")}>
-          <div className="mega-inner">
-            <div>
-              <p className="mega-group">About Us</p>
-              <ul className="mega-work mt-3">
-                {aboutNav.map((l) => (
-                  <li key={l.href}><NavItem href={l.href} onClick={close} title={l.label} desc={l.desc} /></li>
-                ))}
-              </ul>
-            </div>
-            <div className="mega-cta">
-              <p className="mega-cta-t">Have a project in mind?</p>
-              <p className="mega-cta-d">Tell us what you need and we will reply within one business day.</p>
-              <Link href="/contact" onClick={close} className="mega-cta-btn">Start a Project <span aria-hidden="true">→</span></Link>
-            </div>
-          </div>
-        </Dropdown>
-
         <li>
-          <Link href="/contact" aria-current={isActive("/contact") ? "page" : undefined} className={cn("dnav-link", isActive("/contact") && "is-active")}>Contact</Link>
-        </li>
-        <li>
-          <BookAuditLink className="dnav-link dnav-audit" location="nav">Book a Free Audit</BookAuditLink>
+          <BookCallLink className="dnav-link dnav-call" location="nav">Book a Free Call</BookCallLink>
         </li>
       </ul>
     </nav>

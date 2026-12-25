@@ -2,7 +2,7 @@ import { finalCta } from "@/data/home";
 import { site, ctaLabels } from "@/lib/site";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { Reveal } from "@/components/motion/Reveal";
-import { BookAuditLink } from "@/components/ui/BookAuditLink";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 import { LinkButton } from "@/components/ui/Button";
 import Magnet from "@/components/reactbits/Magnet";
 import { SignalLines } from "@/components/visuals/SignalLines";
@@ -50,7 +50,7 @@ export function FinalCTA({
               {secondary.label}
             </LinkButton>
           ) : (
-            <BookAuditLink cta className="max-sm:w-full" location={`${location}-audit`}>{ctaLabels.audit}</BookAuditLink>
+            <BookCallLink cta className="max-sm:w-full" location={`${location}-call`}>{ctaLabels.call}</BookCallLink>
           )}
         </Reveal>
         {site.contact.email && (

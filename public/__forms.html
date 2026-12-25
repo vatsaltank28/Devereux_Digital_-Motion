@@ -28,17 +28,18 @@
       <input type="file" name="attachment" />
       <input type="checkbox" name="consent" />
     </form>
-    <!-- Free audit call request. Field names must match AuditDialog. -->
-    <form name="audit-call" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="audit-call" />
-      <input type="hidden" name="subject" value="New free audit call request" />
+    <!-- Request Proposal panel. Field names must match ProposalForm. -->
+    <form name="proposal" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="proposal" />
+      <input type="hidden" name="subject" value="New proposal request" />
       <input name="bot-field" />
-      <input type="text" name="service" />
       <input type="text" name="name" />
       <input type="email" name="email" />
-      <input type="text" name="website" />
-      <input type="text" name="budget" />
       <input type="tel" name="phone" />
+      <input type="text" name="company" />
+      <input type="text" name="service" />
+      <input type="text" name="budget" />
+      <textarea name="message"></textarea>
     </form>
     <!-- Careers / Partners waitlist. Field names must match WaitlistForm. -->
     <form name="waitlist" data-netlify="true" netlify-honeypot="bot-field" hidden>

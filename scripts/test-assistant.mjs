@@ -27,7 +27,7 @@ const cases = [
   ["do you do shopify?", "service:ecommerce-solutions"], ["can you run google ads for me", "service:paid-advertising"], ["i want a chatbot for my business", "service:ai-business-solutions"],
   ["where can I find your portfolio", "work"], ["show me your previous work", "work"], ["take me to the contact page", "contact"], ["how can i contact you", "contact"],
   ["I want to talk to a human", "contact"], ["where is the menu", "navigate"], ["help me find a page", "navigate"], ["go to home page", "home"], ["open blog", "insights"],
-  ["are you hiring", "careers"], ["where are you located", "location"], ["book a call", "audit"], ["Book a free audit", "audit"], ["how do i start a project", "start"],
+  ["are you hiring", "careers"], ["where are you located", "location"], ["book a call", "call"], ["Book a free call", "call"], ["how do i start a project", "start"],
   ["what is your refund policy", "refund"], ["can i cancel my monthly package", "cancel"], ["how do payments work", "payment"], ["how long does it take", "timeline"], ["my project is urgent", "timeline"],
   ["the form is not working", "form-help"], ["i can't submit the form", "form-help"], ["my enquiry won't send", "form-help"], ["did you receive my enquiry", "confirmation-help"],
   ["booking page is not opening", "booking-help"], ["the page is not loading", "loading-help"], ["website is very slow", "loading-help"], ["the video is not playing", "loading-help"],
@@ -69,7 +69,7 @@ const chips = new Set(answers.flatMap((a) => a.suggestions ?? []));
 for (const p of ["/", "/contact", "/work", ...knowledge.services.map((s) => `/services/${s.slug}`)]) startersFor(p).forEach((c) => chips.add(c));
 for (const c of chips) if (reply(c).topic === "fallback") problems.push(`chip leads nowhere: "${c}"`);
 
-const pages = new Set(["/", "/services", "/work", "/insights", "/about", "/faq", "/careers", "/contact", "/privacy", "/terms", ...knowledge.services.map((s) => `/services/${s.slug}`)]);
+const pages = new Set(["/", "/services", "/work", "/insights", "/about", "/team", "/reviews", "/faq", "/careers", "/contact", "/privacy", "/terms", ...knowledge.services.map((s) => `/services/${s.slug}`)]);
 for (const { href } of answers.flatMap((a) => a.links ?? [])) {
   if (!href.startsWith("/")) continue;
   const url = new URL(href, "http://x");

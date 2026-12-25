@@ -1,16 +1,12 @@
 "use client";
-import { BookAuditLink } from "@/components/ui/BookAuditLink";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { aboutNav, AI_FULL_LABEL, AI_NAV_LABEL, primaryNav, site, ctaLabels } from "@/lib/site";
+import { AI_FULL_LABEL, AI_NAV_LABEL, primaryNav } from "@/lib/site";
 import { getService } from "@/data/services";
 import { aiMenuGroups, navDesc, serviceGroups } from "@/data/nav";
-import { LogoMark } from "@/components/visuals/LogoMark";
 import { NavItem } from "./NavItem";
-import { LinkButton } from "@/components/ui/Button";
-import { AppIcons } from "@/components/ui/ContactLinks";
 import { ArrowRight, CloseIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
 
@@ -119,24 +115,7 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
     </div>
   );
 
-  /** The page is scroll locked while the menu is open, so an anchor on the current page is scrolled to after it closes. */
-  const followAbout = (href: string) => {
-    onClose();
-    const [path, hash] = href.split("#");
-    if (hash && path === pathname) setTimeout(() => document.getElementById(hash)?.scrollIntoView(), 60);
-  };
-
-  const aboutContent = (
-    <div className="menu-groups">
-      <ul className="sm:col-span-full">
-        {aboutNav.map((l) => (
-          <li key={l.href}><NavItem href={l.href} onClick={() => followAbout(l.href)} title={l.label} desc={l.desc} /></li>
-        ))}
-      </ul>
-    </div>
-  );
-
-  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent, "About Us": aboutContent };
+  const panels: Record<string, React.ReactNode> = { [AI_NAV_LABEL]: solutionContent, Services: serviceContent };
 
   return (
     open && (
@@ -148,31 +127,16 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
           aria-label="Site navigation"
           className="menu-panel fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bg"
         >
-          {/* Overlay top bar: logo, primary CTA and a square close control */}
-          <div className="border-b border-line">
-            <div className="wrap-wide flex h-[var(--header-h)] shrink-0 items-center justify-between gap-3">
-              <Link href="/" onClick={onClose} className="flex min-h-11 items-center gap-3" aria-label={`${site.name} home`}>
-                <LogoMark animateOnMount={false} />
-                <span className="hidden font-display text-[1.15rem] font-semibold tracking-tight md:inline">{site.name}</span>
-              </Link>
-              <div className="flex items-center gap-2.5">
-                <LinkButton href="/contact" onClick={onClose} location="menu-top" size="sm">
-                  {ctaLabels.startProject}
-                </LinkButton>
-                <button
-                  ref={closeRef}
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close menu"
-                  className="grid size-11 place-items-center rounded-xl border border-line-strong transition-colors hover:border-[var(--color-text)]"
-                >
-                  <CloseIcon size={20} />
-                </button>
-              </div>
+          {/* Only the close control: it stays in the corner while a long menu scrolls. */}
+          <div className="sticky top-0 z-10 bg-bg">
+            <div className="wrap-wide flex justify-end py-2.5">
+              <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className="menu-close">
+                <CloseIcon size={24} />
+              </button>
             </div>
           </div>
 
-          <div className="wrap-wide flex-1 pb-8 pt-2">
+          <div className="wrap-wide flex-1 pb-[calc(2rem+env(safe-area-inset-bottom))]">
             <nav aria-label="Primary">
               <ul>
                 {primaryNav.map((link, i) => {
@@ -211,13 +175,6 @@ export function NavigationOverlay({ open, onClose, triggerRef }: NavigationOverl
             </nav>
           </div>
 
-          <div className="menu-foot wrap-wide flex shrink-0 flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <LinkButton href="/contact" arrow onClick={onClose} location="menu" className="w-full sm:w-auto">
-              {ctaLabels.startProject}
-            </LinkButton>
-            <BookAuditLink cta className="w-full sm:w-auto" location="menu" onClick={onClose}>{ctaLabels.audit}</BookAuditLink>
-            <AppIcons className="justify-center sm:justify-end" />
-          </div>
         </div>
       )
   );
