@@ -17,11 +17,10 @@ const listeners = new Set<() => void>();
 /** Saved answers may be damaged or from an older version of the page: keep what still fits and drop the rest. */
 function restore(saved: StudioState): StudioState {
   const kind = (v: unknown) => (Array.isArray(v) ? "list" : typeof v);
-  const fits = (key: string, v: unknown) =>
-    key === "budget" ? v === null || typeof v === "number" : key === "channels" ? v === null || Array.isArray(v) : v !== null && kind(v) === kind(emptyProfile[key as keyof Profile]);
+  const fits = (key: string, v: unknown) => v !== null && kind(v) === kind(emptyProfile[key as keyof Profile]);
   const profile = { ...emptyProfile, ...Object.fromEntries(Object.entries(saved.profile).filter(([k, v]) => k in emptyProfile && fits(k, v))) } as Profile;
   if (profile.business !== "custom" && !businessOf(profile)) profile.business = "";
-  return { started: saved.started === true, reached: Number(saved.reached) || 0, step: firstGap(profile, saved.step), profile };
+  return { started: saved.started === true, reached: Math.min(Number(saved.reached) || 0, steps.length - 1), step: firstGap(profile, saved.step), profile };
 }
 
 function read(): StudioState {

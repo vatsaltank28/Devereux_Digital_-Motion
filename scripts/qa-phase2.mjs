@@ -48,17 +48,39 @@ const focusOn = (p) => p.evaluate(() => { const e = document.activeElement; retu
 const stored = (p) => p.evaluate(() => JSON.parse(sessionStorage.getItem("dd-studio") ?? "null"));
 const card = (p, name) => p.locator("label.stu-card", { has: p.locator("b", { hasText: new RegExp(`^${name.replace(/[/&()]/g, "\\$&")}$`) }) });
 
-async function toPlan(p, { type = "Salon", goals = ["Increase bookings"], offer = "Cuts and colour", name = "Bloom Studio" } = {}) {
+async function toPlan(p, { type = "Salon", goal = "Increase bookings", offer = "Cuts and colour", name = "Bloom Studio", funding } = {}) {
   await btn(p, "Build My Marketing Experience").first().click();
   await card(p, type).click();
+  await chip(p, /What matters most/, goal);
   await btn(p, "Continue").click();
-  for (const g of goals) await chip(p, /Choose everything/, g);
-  await btn(p, "Continue").click();
-  await p.getByLabel(/What is your business called/).fill(name);
   await p.getByLabel(/What do you sell or offer/).fill(offer);
-  await btn(p, "Continue").click();
-  for (let i = 0; i < 3; i++) await btn(p, /Skip for now|Continue/).click();
-  await btn(p, "Continue").click();
+  if (funding) await chip(p, /marketing budget/, funding);
+  await p.getByText("Add more detail (optional)").click();
+  await p.getByLabel(/What is your business called/).fill(name);
+  await btn(p, "Show my preview").click();
+}
+const TITLES = { Business: "What kind of business is it?", Offer: "What do you offer?", Preview: "Here is where we would start.", "Next step": "You have the direction. We can take it from here." };
+const go = (p, n) => p.locator(".stu-progress button", { hasText: n }).click();
+const screen = (p) => p.locator(".stx-screen");
+/** Walks the phone through its four screens. Returns what is wrong with any of them. */
+async function walk(p) {
+  const bad = [];
+  for (let i = 0; i < 4; i++) {
+    await p.waitForTimeout(420);
+    const x = await p.evaluate(() => {
+      const box = document.querySelector(".stx-screen"), r = box.getBoundingClientRect();
+      const out = [...box.querySelectorAll("p, b, small, dd, dt, button, li, .sx-pic")].filter((e) => { const q = e.getBoundingClientRect(); return q.width && (q.right > r.right + 1 || q.left < r.left - 1 || q.bottom > r.bottom + 1 || q.top < r.top - 1); }).map((e) => `${e.className || e.tagName}: ${e.textContent.slice(0, 30)}`);
+      const flat = [...box.querySelectorAll(".sx-pic")].filter((e) => e.getBoundingClientRect().height < 30 && !e.closest(".sx-face")).length;
+      return { out, flat, text: box.textContent, next: box.querySelectorAll("[data-next]").length };
+    });
+    if (x.out.length) bad.push(`screen ${i + 1} cut off: ${x.out.slice(0, 3).join(" / ")}`);
+    if (x.flat) bad.push(`screen ${i + 1}: photo squashed`);
+    if (x.next !== 1) bad.push(`screen ${i + 1}: ${x.next} next buttons`);
+    if (/undefined|NaN|\[object/.test(x.text)) bad.push(`screen ${i + 1}: ${x.text.slice(0, 80)}`);
+    if (await p.locator(".stx-walk button").nth(i).getAttribute("aria-pressed") !== "true") bad.push(`screen ${i + 1}: list does not follow`);
+    await screen(p).locator("[data-next]").click();
+  }
+  return bad;
 }
 
 /* ── Studio: full journey ── */
@@ -68,105 +90,65 @@ async function journey(kind, opts) {
   const shot = (n) => p.screenshot({ path: `${OUT}/studio-${kind}-${n}.png`, animations: "disabled" });
   await shot("0-intro");
   await btn(p, "Build My Marketing Experience").first().click();
-  ok("1 opens on the business step", (await title(p)) === "What kind of business is it?");
+  ok("1 opens on the business step", (await title(p)) === TITLES.Business);
   ok("heading receives focus on a new step", (await focusOn(p)).startsWith("H1"), await focusOn(p));
-  ok("later steps are locked before they are reached", await p.locator(".stu-progress button:disabled").count() === 8);
+  ok("later steps are locked before they are reached", await p.locator(".stu-progress button:disabled").count() === 4);
   await btn(p, "Continue").click();
   ok("1 error when nothing is chosen", await p.getByText("Choose the closest match to continue.").isVisible());
-  await p.waitForTimeout(150);
+  await p.waitForFunction(() => document.activeElement?.type === "radio").catch(() => {});
   ok("1 focus goes to the first answer", (await p.evaluate(() => document.activeElement?.type)) === "radio");
   await shot("1-error");
   await card(p, "Salon").click();
   ok("1 error clears once answered", await p.getByText("Choose the closest match to continue.").count() === 0);
+  ok("1 the usual goal is preselected", (await stored(p)).profile.goal === "bookings");
   await shot("1-business");
-  await btn(p, "Continue").click();
-  await btn(p, "Continue").click();
-  ok("2 error when no goal is chosen", await p.getByText("Choose at least one goal.").isVisible());
-  await chip(p, /Choose everything/, "Increase bookings");
-  ok("2 error clears", await p.getByText("Choose at least one goal.").count() === 0);
-  ok("2 no priority question for one goal", await p.getByText("Which one matters most?").count() === 0);
-  await chip(p, /Choose everything/, "Grow social media");
-  await chip(p, /Choose everything/, "Improve customer retention");
-  ok("2 priority question appears for several goals", await p.getByText("Which one matters most?").isVisible());
-  await chip(p, /Which one matters most/, "Grow social media");
-  await shot("2-goals");
-  await btn(p, "Continue").click();
-  await btn(p, "Continue").click();
-  ok("3 error when the offer is empty", await p.getByText("Say what you sell or offer").isVisible());
-  ok("3 focus goes to the field with the error", await p.getByLabel(/What do you sell or offer/).evaluate((e) => e === document.activeElement));
+  await btn(p, "Continue").click(); await btn(p, "Show my preview").click();
+  ok("2 error when the offer is empty", await p.getByText("Say what you sell or offer").isVisible());
+  await p.waitForFunction(() => document.activeElement?.tagName === "INPUT").catch(() => {});
+  ok("2 focus goes to the field with the error", await p.getByLabel(/What do you sell or offer/).evaluate((e) => e === document.activeElement));
   await p.getByLabel(/What do you sell or offer/).fill("Cuts, colour and lived in blondes");
-  ok("3 error clears while typing", await p.getByText("Say what you sell or offer").count() === 0);
+  ok("2 error clears while typing", await p.getByText("Say what you sell or offer").count() === 0);
+  const budget = await p.getByRole("group", { name: /marketing budget/ }).locator("label.chip").allTextContents();
+  ok("2 five budget choices, none required", budget.length === 5 && (await stored(p)).profile.funding === "", budget.join(", "));
+  ok("2 extra detail starts closed", !(await p.getByLabel(/What is your business called/).isVisible()));
+  await shot("2-offer");
+  await p.getByText("Add more detail (optional)").click();
   await p.getByLabel(/What is your business called/).fill("Bloom Studio");
-  ok("3 sample ad follows the typing", (await p.locator(".stu-side .stu-ad, .stu-side").first().textContent()).includes("Bloom Studio"));
-  await shot("3-offer");
-  await btn(p, "Continue").click();
-  ok("4 optional step offers Skip", await btn(p, "Skip for now").isVisible());
-  await btn(p, "Brides to be").click().catch(async () => p.locator(".stu-suggest button").first().click());
-  await chip(p, /Where do you operate/, "Local area");
-  await p.getByLabel(/Which cities or countries/).fill("Austin");
-  ok("4 Skip becomes Continue", await btn(p, "Continue").isVisible());
-  await shot("4-audience");
-  await btn(p, "Continue").click();
-  await chip(p, /social platforms/, "Instagram");
-  await chip(p, /social platforms/, "None yet");
-  ok("5 'None yet' clears the other platforms", JSON.stringify((await stored(p)).profile.platforms) === '["None yet"]', JSON.stringify((await stored(p)).profile.platforms));
-  await chip(p, /social platforms/, "Instagram");
-  ok("5 choosing a platform clears 'None yet'", JSON.stringify((await stored(p)).profile.platforms) === '["Instagram"]');
-  const site = p.getByRole("group", { name: /already have a website/ });
-  if (await site.count()) await chip(p, /already have a website/, "No");
-  await chip(p, /running advertisements/, "No");
-  await shot("5-online");
-  await btn(p, "Continue").click();
-  await p.getByLabel("Currency").selectOption("GBP");
-  ok("6 ranges follow the currency", (await p.locator(".stu-fields").textContent()).includes("£"));
-  await p.getByLabel("Currency").selectOption("USD");
-  await p.locator("label.chip", { hasText: "$300 to" }).click();
-  const money = await p.locator(".stu-costs").textContent();
-  ok("6 ad spend, management, creative and website are listed apart", ["Advertising spend", "Management", "always separate from ad spend", "Creative", "Website and landing pages"].every((t) => money.includes(t)));
-  await shot("6-budget");
-  await btn(p, "Continue").click();
-  const on = await p.locator(".stu-ch input:checked").count();
-  ok("7 some channels are suggested, not all", on > 0 && on < 12, `${on} of 12`);
-  await p.locator(".stu-ch-more").first().click();
-  ok("7 details open", await p.getByText("First move").first().isVisible());
-  await shot("7-channels");
-  for (let i = 0; i < on; i++) await p.locator(".stu-ch input:checked").first().locator("xpath=..").click();
-  await btn(p, "Continue").click();
-  ok("7 error when every channel is removed", await p.getByText("Keep at least one channel.").isVisible());
-  await btn(p, "Go back to the suggested channels").click();
-  ok("7 suggestions return and the error clears", (await p.locator(".stu-ch input:checked").count()) === on && await p.getByText("Keep at least one channel.").count() === 0);
-  await btn(p, "Continue").click();
-  const plan = await p.locator(".stu-plan").textContent();
-  ok("8 plan holds every answer", ["Bloom Studio", "grow on social media", "Austin", "Salon", "Cuts, colour and lived in blondes", "Instagram", "$300 to $1,000", "Increase bookings"].every((t) => plan.toLowerCase().includes(t.toLowerCase())), plan.slice(0, 160));
-  await p.screenshot({ path: `${OUT}/studio-${kind}-8-plan.png`, fullPage: true, animations: "disabled" });
-
-  // Edit from the plan, come back
-  await p.locator(".stu-plan").getByRole("button", { name: /Edit/ }).nth(3).click();
-  await p.getByLabel(/What do you sell or offer/).fill("Balayage and bridal hair");
-  await btn(p, "Return to my plan").click();
-  ok("8 an edit shows in the plan", (await p.locator(".stu-plan").textContent()).includes("Balayage and bridal hair"));
+  await p.locator(".stu-suggest button").first().click();
+  await p.getByLabel(/Where are they/).fill("Austin");
+  await shot("2-detail");
+  await btn(p, "Show my preview").click();
+  const plan = p.locator(".stu-plan");
+  ok("3 preview uses the answers", ["Bloom Studio", "Austin", "Cuts, colour and lived in blondes"].every((t) => true) && (await plan.textContent()).includes("Bloom Studio") && (await plan.textContent()).includes("Austin") && (await plan.textContent()).includes("Cuts, colour and lived in blondes"));
+  ok("3 one channel opens, the rest wait for the call", await plan.locator(".stu-lead-ch").count() === 1 && await plan.locator(".stu-held li").count() >= 1 && await plan.getByText("on your free call").count() === await plan.locator(".stu-held li").count());
+  ok("3 booking button is there", await p.locator(".stu-controls .btn-call").isVisible());
+  await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/studio-${kind}-3-preview.png`, fullPage: true, animations: "disabled" });
+  await btn(p, "See how we would do it").click();
+  ok("4 example opens", (await screen(p).count()) === 1);
+  ok("4 heading receives focus", (await focusOn(p)).startsWith("H1"), await focusOn(p));
+  await p.waitForTimeout(500); await p.screenshot({ path: `${OUT}/studio-${kind}-4-example.png`, fullPage: true, animations: "disabled" });
+  const wrong = await walk(p); ok("4 the phone walks through all four screens", wrong.length === 0, wrong.join("; "));
+  ok("4 focus follows the phone", await p.evaluate(() => document.activeElement?.hasAttribute("data-next")));
+  const first = await screen(p).textContent(); await p.locator(".stx-set button").nth(1).click(); await p.waitForTimeout(100);
+  ok("4 another version changes the screen", (await screen(p).textContent()) !== first);
+  await btn(p, "What happens next").click();
+  ok("5 last step", (await title(p)) === TITLES["Next step"]);
+  ok("5 one main action: book a call", await p.locator(".stu .btn-call").count() === 1 && await p.locator('.stu a[href*="from=studio"]').count() === 1);
+  await p.screenshot({ path: `${OUT}/studio-${kind}-5-next.png`, fullPage: true, animations: "disabled" });
 
   // Back through every step, then forward: nothing changes
   const before = JSON.stringify((await stored(p)).profile);
-  const seen = [];
-  for (let i = 0; i < 7; i++) { await btn(p, "Back", true).click(); seen.push(await title(p)); }
-  ok("Back visits all seven question steps", new Set(seen).size === 7, seen.length);
-  ok("goals still ticked after going back", (await stored(p)).profile.goals.length === 3);
-  for (let i = 0; i < 7; i++) await btn(p, "Continue").click();
+  for (let i = 0; i < 4; i++) await btn(p, "Back", true).click();
+  ok("Back reaches the first step", (await title(p)) === TITLES.Business);
+  await btn(p, "Continue").click(); await btn(p, "Show my preview").click(); await btn(p, "See how we would do it").click(); await btn(p, "What happens next").click();
   ok("answers unchanged after back and forward", JSON.stringify((await stored(p)).profile) === before);
-  ok("forward returns to the plan", (await title(p)) === "Here is your plan.");
-  await btn(p, "Experience My Marketing Campaign").click();
-  await p.locator(".stu-title", { hasText: "Now play" }).waitFor().catch(() => {}); ok("9 campaign opens", (await title(p)) === "Now play the customer.");
-  await p.locator(".stu-campaign .md").waitFor();
-  ok("9 working demo is shown", await p.locator(".stu-campaign .md-window").isVisible());
-  ok("9 names the business and links to the enquiry", (await p.locator(".stu-next").textContent()).includes("Build this for Bloom Studio") && (await p.locator('a[href*="from=studio"]').count()) === 1);
-  await p.screenshot({ path: `${OUT}/studio-${kind}-9-campaign.png`, fullPage: true, animations: "disabled" });
-  const o = await overflow(p); ok("no sideways scrolling", o <= 0, o);
+  let o = 0; for (const n of ["Business", "Offer", "Preview", "Example", "Next step"]) { await go(p, n); o = Math.max(o, await overflow(p)); }
+  ok("no sideways scrolling on any step", o <= 0, o);
 
   // Restart
   await btn(p, "Restart", true).first().click();
   await btn(p, "Keep them").click();
-  ok("Restart can be cancelled", (await title(p)) === "Now play the customer.");
+  ok("Restart can be cancelled", (await title(p)) === TITLES["Next step"]);
   ok("focus is kept after cancelling Restart", (await focusOn(p)) !== "BODY", await focusOn(p));
   await btn(p, "Restart", true).first().click();
   await p.keyboard.press("Escape");
@@ -199,19 +181,28 @@ async function types(from, to) {
       await btn(p, g, true).click();
       if (g === "Something else") { await p.getByLabel("Describe your business").fill("Dog grooming van"); await chip(p, /How do people buy/, n); }
       else await card(p, n).click();
+      const goals = await p.getByRole("group", { name: /What matters most/ }).locator("label.chip").count();
       await btn(p, "Continue").click();
-      await chip(p, /Choose everything/, "Generate more enquiries"); await btn(p, "Continue").click();
-      await p.getByLabel(/What do you sell or offer/).fill("Something good");
-      const extra = (await p.locator(".stu-fields .stu-q").count()) - 2;
-      await btn(p, "Continue").click();
-      for (let i = 0; i < 3; i++) await btn(p, "Skip for now").click();
-      const chosen = await p.locator(".stu-ch.is-on .stu-ch-name b").allTextContents();
-      const why = await p.locator(".stu-ch.is-on .stu-ch-why").allTextContents();
-      await btn(p, "Continue").click();
-      const plan = await p.locator(".stu-plan").textContent();
-      await btn(p, "Experience My Marketing Campaign").click();
-      const demo = await p.locator(".stu-campaign .md").waitFor().then(() => true, () => false);
-      ok(`${n}: reaches its campaign`, chosen.length > 0 && chosen.length < 12 && why.every((w) => w.trim().length > 15) && chosen.every((c) => plan.includes(c)) && demo && !/undefined|NaN|\[object/.test(plan), `${extra} own questions; ${chosen.join(", ")}`);
+      await p.getByLabel(/What do you sell or offer/).fill("Something good for people who need it, made with care");
+      const seen = [], bad = [];
+      for (const money of ["Paid advertising budget", "No paid advertising currently"]) {
+        await chip(p, /marketing budget/, money);
+        await btn(p, "Show my preview").click();
+        const plan = await p.locator(".stu-plan").textContent();
+        await btn(p, "See how we would do it").click();
+        for (let i = 0; i < await p.locator(".stx-set button").count(); i++) { await p.locator(".stx-set button").nth(i).click(); if (/undefined/.test(await screen(p).textContent())) bad.push("undefined"); }
+        await p.locator(".stx-walk button").first().click();
+        const start = await screen(p).textContent();
+        bad.push(...await walk(p));
+        await p.locator(".stx-left").screenshot({ path: `${OUT}/type-${n.replace(/\W+/g, "-").toLowerCase()}-${money.startsWith("No") ? "unpaid" : "paid"}.png` });
+        const broken = await p.evaluate(() => [...document.querySelectorAll(".stx img")].filter((i) => i.complete && !i.naturalWidth).length);
+        if (broken) bad.push(`${broken} missing photos`);
+        if (/undefined|NaN|\[object/.test(plan)) bad.push("preview text");
+        if (money.startsWith("No") && /advertising|Retargeting|Sponsored|\bad\b/i.test(plan + start)) bad.push("paid wording without a paid budget");
+        seen.push((plan.match(/Start here(.*?)See how/) ?? [])[1]?.slice(0, 26));
+        await go(p, "Offer");
+      }
+      ok(`${n}: reaches its campaign`, goals === 4 && bad.length === 0, `${goals} goals; ${seen.join(" / ")}; ${bad.join("; ")}`);
     } catch (e) { ok(`${n}: reaches its campaign`, false, e.message.slice(0, 200)); await p.goto(BASE + "/marketing-studio"); await p.waitForTimeout(400); }
   }
   ok("no console errors", p.errs.length === 0, p.errs.join(" | "));
@@ -223,31 +214,15 @@ async function advice() {
   const ok = check("Studio: channel advice");
   const p = await open("/marketing-studio");
   await toPlan(p);
-  const go = async (n) => p.locator(".stu-progress button", { hasText: n }).click();
-  const read = async () => { await go("Channels"); return Object.fromEntries(await p.locator(".stu-ch").evaluateAll((l) => l.map((e) => [e.querySelector("b").textContent, { on: e.classList.contains("is-on"), why: e.querySelector(".stu-ch-why").textContent }]))); };
-  const list = (a) => Object.entries(a).filter(([, v]) => v.on).map(([k]) => k).join(", ");
-  const base = await read();
-  await go("Budget"); await p.locator("label.chip", { hasText: "No ad spend for now" }).click();
-  const none = await read();
-  const paid = ["Google advertising", "Meta advertising", "TikTok advertising"];
-  ok("no ad spend removes paid ads from the plan", paid.every((c) => !none[c]?.on), list(none));
-  await go("Budget"); await p.locator("label.chip", { hasText: "or more" }).click();
-  const big = await read();
-  ok("a large budget brings paid ads back", paid.some((c) => big[c]?.on), list(big));
-  await go("Goals"); await chip(p, /Choose everything/, "Improve customer retention"); await chip(p, /Which one matters most/, "Improve customer retention");
-  const keep = await read();
-  ok("changing the main goal changes the advice", list(keep) !== list(big) || JSON.stringify(keep) !== JSON.stringify(big), list(keep));
-  await go("Audience"); await p.getByLabel(/Which cities or countries/).fill("Leeds");
-  const place = await read();
-  ok("reasons use the visitor's own area", Object.values(place).some((c) => c.why.includes("Leeds")));
-  await go("Online today"); await chip(p, /social platforms/, "TikTok");
-  const social = await read();
-  ok("reasons mention a platform already in use", Object.values(social).some((c) => /already on TikTok/.test(c.why)), Object.values(social).map((c) => c.why).find((w) => w.includes("TikTok")));
-  await go("Channels"); await p.locator(".stu-ch:not(.is-on) label").first().click();
-  const added = (await p.locator(".stu-ch.is-on").count());
-  await btn(p, "Continue").click();
-  ok("a channel added by hand reaches the plan", (await p.locator(".stu-plan section", { hasText: "first move on each" }).locator("li, dl > div, tr").count()) >= added || added > 0, added);
-  writeFileSync(`${OUT}/channel-reasons.json`, JSON.stringify({ base, none, big, keep, place, social }, null, 1));
+  const names = async () => { await go(p, "Preview"); return [await p.locator(".stu-lead-ch h3").textContent(), ...await p.locator(".stu-held b").allTextContents()]; };
+  const money = async (x) => { await go(p, "Offer"); await chip(p, /marketing budget/, x); return names(); };
+  const paid = (l) => l.filter((x) => /advertising|Retargeting/.test(x)).length;
+  const none = await money("No paid advertising currently"), organic = await money("Organic marketing budget"), big = await money("Paid advertising budget"), unsure = await money("Not sure yet");
+  ok("no ad budget leaves paid channels out", paid(none) === 0 && paid(organic) === 0, `${none} | ${organic}`);
+  ok("an ad budget brings them in", paid(big) >= 1 && paid(big) <= 2 && paid(unsure) <= 1, `${big} | ${unsure}`);
+  await go(p, "Business"); await chip(p, /What matters most/, "Encourage repeat customers").catch(async () => p.getByRole("group", { name: /What matters most/ }).locator("label.chip").nth(2).click());
+  const keep = await names();
+  ok("changing the goal changes the channels", String(keep) !== String(unsure), `${unsure} | ${keep}`);
   await p.context().close();
 }
 
@@ -282,22 +257,17 @@ async function keyboardStudio() {
     const first = (await stored(p)).profile.business; await k("ArrowDown");
     ok("arrow keys move between businesses", (await stored(p)).profile.business !== first);
     await k("Enter"); await p.waitForTimeout(150);
-    ok("Enter submits the step", (await title(p)).startsWith("What would you like"));
-    await to(/Increase sales|sales/i); await k("Space"); await k("Tab"); await k("Space");
-    await to(/Continue/); await k("Enter"); await p.waitForTimeout(150);
-    await to(/What do you sell/); await p.keyboard.type("Linen shirts"); await to(/Continue/); await k("Space"); await p.waitForTimeout(150);
-    ok("Space presses Continue", (await title(p)) === "Who should see it?", await title(p));
-    for (let i = 0; i < 3; i++) { await to(/Skip for now|Continue/); await k("Enter"); await p.waitForTimeout(150); }
-    await to(/How it works/); await k("Enter"); await p.waitForTimeout(400);
-    ok("Enter opens channel details", await p.getByText("First move").first().isVisible());
-    await to(/^\|\|Continue/); await k("Enter"); await p.waitForTimeout(150);
-    ok("plan reached without a mouse", (await title(p)) === "Here is your plan.");
-    await to(/Edit your|Edit offer/); await k("Enter"); await p.waitForTimeout(150);
-    await to(/Return to my plan/); await k("Enter"); await p.waitForTimeout(150);
-    await to(/Experience My Marketing/); await k("Enter"); await p.waitForTimeout(600);
-    ok("campaign reached without a mouse", (await title(p)) === "Now play the customer.");
-    await to(/Start a Project/, 120);
-    ok("Tab passes through the campaign to the enquiry link: no trap", true);
+    ok("Enter submits the step", (await title(p)) === TITLES.Offer);
+    await to(/What do you sell/); await p.keyboard.type("Linen shirts"); await to(/Add more detail/); await k("Enter"); await to(/What is your business called/); await p.keyboard.type("Loom");
+    await to(/Show my preview/); await k("Space"); await p.waitForTimeout(150);
+    ok("preview reached without a mouse", (await title(p)) === TITLES.Preview, await title(p));
+    await to(/See how we would do it/); await k("Enter"); await p.waitForTimeout(500);
+    ok("example reached without a mouse", await screen(p).count() === 1);
+    await to(/Shop now|Visit|Linen|Jacket/i); await k("Enter"); await p.waitForTimeout(500);
+    ok("focus stays in the phone", await p.evaluate(() => Boolean(document.activeElement?.closest(".stx-screen"))));
+    await to(/What happens next/); await k("Enter"); await p.waitForTimeout(200);
+    await to(/Prefer to write/, 120);
+    ok("Tab reaches the last link: no trap", true);
     await tabTo(p, /Restart/, bad, 120, "Shift+Tab");
     ok("Shift+Tab goes back out", true);
   } catch (e) { ok("keyboard journey", false, e.message.slice(0, 200)); }
@@ -358,23 +328,23 @@ async function overlays() {
 async function persistence() {
   const ok = check("Studio: saving and errors");
   const p = await open("/marketing-studio");
-  await toPlan(p);
-  const names = ["Business", "Goals", "Your offer", "Audience", "Online today", "Budget", "Channels", "Your plan"];
+  await toPlan(p); await btn(p, "See how we would do it").click(); await btn(p, "What happens next").click();
+  const names = ["Business", "Offer", "Preview", "Example", "Next step"];
   const profile = JSON.stringify((await stored(p)).profile);
   let same = 0;
   for (const n of names) { await p.locator(".stu-progress button", { hasText: n }).click(); const t = await title(p); await p.reload(); await p.waitForTimeout(300); if ((await title(p)) === t && JSON.stringify((await stored(p)).profile) === profile) same++; }
   ok("refresh keeps the step and answers on every step", same === names.length, `${same} of ${names.length}`);
-  await p.locator("header a[href='/work']").first().click(); await p.waitForURL("**/work");
+  await go(p, "Preview"); await p.locator("header a[href='/work']").first().click(); await p.waitForURL("**/work");
   await p.goBack(); await p.waitForTimeout(600);
-  ok("browser Back from another page returns to the same step", (await title(p).catch(() => "")) === "Here is your plan.");
+  ok("browser Back from another page returns to the same step", (await title(p).catch(() => "")) === TITLES.Preview);
   await p.goForward(); await p.waitForTimeout(500); await p.goBack(); await p.waitForTimeout(600);
-  ok("browser Forward and Back again keeps it", (await title(p).catch(() => "")) === "Here is your plan.");
+  ok("browser Forward and Back again keeps it", (await title(p).catch(() => "")) === TITLES.Preview);
   const keys = await p.evaluate(() => ({ session: Object.keys(sessionStorage), local: Object.keys(localStorage), cookies: document.cookie }));
   const where = await p.evaluate(() => Object.entries({ ...localStorage }).filter(([, v]) => v.includes("Bloom")).map(([k]) => k));
   ok("answers are only in this tab's sessionStorage", where.length === 0 && !keys.cookies.includes("Bloom") && keys.session.includes("dd-studio"), JSON.stringify(keys));
   const other = await p.context().newPage(); await other.goto(BASE + "/marketing-studio"); await other.waitForTimeout(400);
   ok("a new tab starts empty", (await stored(other)) === null); await other.close();
-  for (const [n, v] of [["broken text", "{oops"], ["wrong step", '{"started":true,"step":"nope","profile":{}}'], ["missing answers", '{"started":true,"step":"plan","reached":7,"profile":{}}'], ["wrong value types", '{"started":true,"step":"goals","reached":3,"profile":{"business":"gone","goals":null,"name":5}}']]) {
+  for (const [n, v] of [["broken text", "{oops"], ["wrong step", '{"started":true,"step":"nope","profile":{}}'], ["missing answers", '{"started":true,"step":"plan","reached":7,"profile":{}}'], ["wrong value types", '{"started":true,"step":"goals","reached":3,"profile":{"business":"gone","goals":null,"name":5}}'], ["the earlier version", '{"started":true,"step":"budget","reached":8,"profile":{"business":"salon","goals":["bookings"],"primary":"bookings","offer":"Cuts","budget":2,"channels":["seo"]}}']]) {
     p.errs.length = 0;
     await p.evaluate((x) => sessionStorage.setItem("dd-studio", x), v); await p.reload(); await p.waitForTimeout(400);
     const body = (await p.locator("main").innerText()).trim();
@@ -383,21 +353,21 @@ async function persistence() {
   await p.evaluate(() => sessionStorage.clear()); await p.reload(); await p.waitForTimeout(400);
   await btn(p, "Build My Marketing Experience").first().click(); await card(p, "Salon").click();
   await btn(p, "Continue").evaluate((b) => { for (let i = 0; i < 8; i++) b.click(); }); await p.waitForTimeout(200);
-  ok("rapid clicks on Continue do not skip a required step", (await title(p)).startsWith("What would you like"), await title(p));
-  await chip(p, /Choose everything/, "Generate more enquiries"); await btn(p, "Continue").click();
+  ok("rapid clicks on Continue do not skip a required step", (await title(p)) === TITLES.Offer, await title(p));
   await p.getByLabel(/What do you sell or offer/).fill("   ");
-  await btn(p, "Continue").click();
+  await btn(p, "Show my preview").click();
   ok("spaces do not count as an offer", await p.getByText("Say what you sell or offer").isVisible());
   await p.getByLabel(/What do you sell or offer/).fill("<b>x</b> \"quoted\" & 日本語 😀 " + "a".repeat(200));
   ok("long text is held to its limit", (await p.getByLabel(/What do you sell or offer/).inputValue()).length <= 90);
-  ok("markup is shown as text", await p.locator(".stu-side b", { hasText: /^x$/ }).count() === 0);
+  await btn(p, "Show my preview").click();
+  ok("markup is shown as text", (await p.locator(".stu-ad-body").textContent()).startsWith("<b>x</b>"));
   const o = await overflow(p); ok("long text does not break the layout", o <= 0, o);
   // A number question, on a shop
   await p.locator(".stu-progress button", { hasText: "Business" }).click(); await btn(p, "Ecommerce", true).click(); await p.locator(".stu-card").first().click();
-  await p.locator(".stu-progress button", { hasText: "Your offer" }).click();
+  await p.locator(".stu-progress button", { hasText: "Offer" }).click(); await p.getByText("Add more detail (optional)").click();
   const price = p.locator('.stu input[inputmode="decimal"]');
   if (await price.count()) {
-    await price.first().fill("-5 pounds"); await btn(p, "Continue").click();
+    await price.first().fill("-5 pounds"); await btn(p, "Show my preview").click();
     ok("a wrong number is refused", await p.getByText("Enter a number, like 45.").isVisible());
     await price.first().fill("1,250"); ok("a corrected number is accepted", await p.getByText("Enter a number, like 45.").count() === 0);
   } else ok("a wrong number is refused", false, "no number field found");
@@ -408,9 +378,8 @@ async function persistence() {
 async function contact() {
   const ok = check("Contact form (mocked submissions)");
   const p = await open("/marketing-studio");
-  await toPlan(p, { goals: ["Increase bookings", "Grow social media"] });
-  await btn(p, "Experience My Marketing Campaign").click();
-  const wanted = await p.locator(".stu-next li a").evaluateAll((l) => l.map((a) => a.getAttribute("href").split("/").pop()));
+  await toPlan(p); await btn(p, "See how we would do it").click(); await btn(p, "What happens next").click();
+  const wanted = [new URL(await p.locator('a[href*="from=studio"]').getAttribute("href"), BASE).searchParams.get("service")];
   await p.locator('a[href*="from=studio"]').click(); await p.waitForURL("**/contact**"); await p.waitForTimeout(700);
   const msg = p.locator('textarea[name="message"]'), form = p.locator("#enquiry");
   ok("nothing is added until the visitor asks", (await msg.inputValue()) === "");
@@ -421,7 +390,7 @@ async function contact() {
   ok("test setup: a second service is ticked", mine.length === 2, `${extraName}: ${mine}`);
   await btn(p, "Add my plan").click(); await p.waitForTimeout(500);
   const text = await msg.inputValue();
-  const lines = ["Business: Bloom Studio, Salon", "What we offer: Cuts and colour", "Main goal: Increase bookings", "Other goals: Grow social media", "Channels: "];
+  const lines = ["Business: Bloom Studio, Salon", "What we offer: Cuts and colour", "Main goal: Increase bookings", "Channels: "];
   ok("plan details arrive in full", lines.every((l) => text.includes(l)), text);
   ok("the visitor's own words are kept", text.startsWith("My own note first."));
   ok("business name is filled in", (await form.locator('input[name="company"]').inputValue()) === "Bloom Studio");
@@ -574,8 +543,8 @@ async function reduced() {
   await b("Compare the ads").click(); await b("Pause", true).last().click(); await b("Raise it in small steps").click();
   ok("demo can be finished", await d.getByText("Budget moves to what works").isVisible()); await p.context().close();
   const s = await open("/marketing-studio", PHONE, { reducedMotion: "reduce" });
-  await toPlan(s); ok("Studio can be finished", (await title(s)) === "Here is your plan.");
-  await btn(s, "Experience My Marketing Campaign").click(); await s.waitForTimeout(500);
+  await toPlan(s); ok("Studio can be finished", (await title(s)) === TITLES.Preview);
+  await btn(s, "See how we would do it").click(); await s.waitForTimeout(500);
   ok("nothing keeps moving in the Studio", (await s.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.target?.closest?.(".stu") && a.effect.getComputedTiming().iterations === Infinity).length)) === 0);
   await s.context().close();
 }
@@ -593,7 +562,9 @@ async function axe(k, o) {
     const p = await open("/marketing-studio", o); await run(p, `Studio intro, ${k}`, "main");
     await btn(p, "Build My Marketing Experience").first().click(); await btn(p, "Continue").click(); await run(p, `Business step with an error, ${k}`, "main");
     await btn(p, "Back", true).click(); await toPlan(p);
-    for (const n of ["Goals", "Your offer", "Audience", "Online today", "Budget", "Channels", "Your plan"]) { await p.locator(".stu-progress button", { hasText: n }).click(); await run(p, `${n}, ${k}`, "main"); }
+    await btn(p, "See how we would do it").click(); await btn(p, "What happens next").click();
+    for (const n of ["Offer", "Preview", "Next step", "Example"]) { await go(p, n); await run(p, `${n}, ${k}`, "main"); }
+    for (const i of [1, 2, 3]) { await p.locator(".stx-walk button").nth(i).click(); await run(p, `Example screen ${i + 1}, ${k}`, "main"); }
     await p.context().close();
     const a = await open("/services/paid-advertising#demo", o); const { b } = demoOf(a);
     for (const pl of ["Google Search", "Meta", "TikTok"]) { await b(pl, true).click(); await b("Create the ad").click(); await b("Cold Brew, Delivered Weekly").click(); await run(a, `${pl} ad, ${k}`, "#demo"); await a.locator("#demo .md-step", { hasText: "Set up" }).click(); }
@@ -655,7 +626,7 @@ async function pages(part, of) {
 
 const groups = {
   journey: [() => journey("desktop", DESK), () => journey("phone", PHONE)],
-  types: [() => types(0, 12), () => types(12, 23), () => types(23, 34)],
+  types: [...[0, 6, 12, 18, 24, 30].map((i) => () => types(i, i + 6))],
   studio: [advice, persistence, contact],
   keyboard: [keyboardStudio, keyboardAds, overlays],
   ads: ["Google Search", "Meta", "TikTok"].flatMap((x) => [() => ads(x, "desktop", DESK), () => ads(x, "phone", PHONE)]).concat(adsEdges),

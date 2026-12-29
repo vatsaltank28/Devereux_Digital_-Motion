@@ -6,7 +6,7 @@ import "@/styles/studio.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Interactive Marketing Studio",
-  description: "Answer a few questions about your business and see which marketing channels fit, why they fit and how a campaign could work. Free, with no account needed.",
+  description: "Answer four quick questions and see which marketing channels fit your business, with a sample campaign you can tap through. Free, with no account needed.",
   path: "/marketing-studio",
 });
 

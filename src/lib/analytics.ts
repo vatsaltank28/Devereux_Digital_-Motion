@@ -26,6 +26,7 @@ export type AnalyticsEvent =
   | "assistant_topic"
   | "studio_start"
   | "studio_step"
+  | "studio_example"
   | "demo_start"
   | "demo_complete"
   | "planner_use";

@@ -230,7 +230,7 @@ export function ProjectEnquiryForm({
     setValues((v) => ({
       ...v,
       company: v.company || profile.name.trim(),
-      service: [...new Set([...v.service.split(",").filter(Boolean), ...servicesFor(profile).map((s) => s.slug)])].join(","),
+      service: [...new Set([...v.service.split(",").filter(Boolean), ...servicesFor(profile)])].join(","),
       message: [v.message.trim(), brief(profile)].filter(Boolean).join("\n\n").slice(0, 4000),
     }));
     setErrors((cur) => ({ ...cur, service: undefined, message: undefined }));
@@ -348,7 +348,7 @@ export function ProjectEnquiryForm({
       {fromStudio && (
         <div role="status" className="flex flex-col gap-3 rounded-2xl border border-line-strong p-4 sm:flex-row sm:items-center sm:justify-between">
           <p ref={planRef} tabIndex={-1} className="text-[0.95rem] outline-none">
-            {plan === "offer" ? "Add your Marketing Studio plan to this enquiry? You can edit it before sending."
+            {plan === "offer" ? "Add your Marketing Studio answers to this enquiry? You can edit it before sending."
               : plan === "added" ? "Your plan is in the project details below. Check it before you send."
               : "We could not find a plan in this browser tab. You can describe your project below instead."}
           </p>

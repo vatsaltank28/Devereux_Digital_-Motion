@@ -88,7 +88,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
           <div className="wrap-wide grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
             <div>
               <h2 id="studio-band-title" className="t-h3">What would this look like for your business?</h2>
-              <p className="t-body mt-3">Answer a few questions in the Marketing Studio and get a plan with the channels that fit, and why.</p>
+              <p className="t-body mt-3">Answer four quick questions in the Marketing Studio and see where we would start, with a sample campaign for your kind of business.</p>
             </div>
             <LinkButton href="/marketing-studio" arrow location={`studio-band:${service.slug}`} className="max-sm:w-full">Build My Marketing Experience</LinkButton>
           </div>

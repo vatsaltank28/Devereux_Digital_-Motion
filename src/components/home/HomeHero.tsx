@@ -1,4 +1,5 @@
 import { BookCallLink } from "@/components/ui/BookCallLink";
+import { RatingLine } from "@/components/ui/RatingLine";
 import Link from "next/link";
 import { homeStage } from "@/data/stage";
 import { ctaLabels } from "@/lib/site";
@@ -24,6 +25,7 @@ export function HomeHero() {
           <p className="mt-4 text-[0.95rem] font-medium text-muted">Serving businesses and brands globally</p>
           <div className="mt-8">
             <BookCallLink cta className="max-sm:w-full" location="hero">{ctaLabels.call}</BookCallLink>
+            <RatingLine className="mt-3 max-sm:w-full max-sm:justify-center" />
             <div className="mt-3 flex flex-wrap gap-x-7 gap-y-1 max-sm:justify-center">
               <Link href="/contact" className="link-arrow inline-flex min-h-11 items-center">Start a Project <ArrowRight /></Link>
               <Link href="/work" className="link-arrow inline-flex min-h-11 items-center">Explore Our Work <ArrowRight /></Link>

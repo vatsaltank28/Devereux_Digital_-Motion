@@ -1,29 +1,36 @@
 import Link from "next/link";
-import { getArticle } from "@/data/insights";
-import { InsightCard } from "@/components/insights/InsightCard";
+import { getArticle, kindOf, readMinutes } from "@/data/insights";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ArrowRight } from "@/components/ui/Icons";
 
-const FEATURED = [
-  { label: "AI & Automation", slug: "ai-agents-vs-traditional-automation" },
-  { label: "Web & Technology", slug: "website-redesign-vs-rebuild" },
-  { label: "Digital Growth", slug: "website-not-generating-leads" },
-];
+const FEATURED = ["build-professional-website-paying-customers", "ai-receptionist-enquiries-bookings", "website-redesign-vs-rebuild"];
 
+/** Knowledge hub: heading and browse button, then stacked text cards. No cover images here, at the client's request. */
 export function HomeInsights() {
   return (
     <section aria-labelledby="home-insights-title" className="section-tight border-t border-line">
-      <div className="wrap-wide">
-        <SectionLabel>Latest from Devereux</SectionLabel>
-        <h2 id="home-insights-title" className="t-h2 mt-4 max-w-[22ch]">Insights for building and growing smarter.</h2>
-        <p className="mt-4 text-muted">Practical ideas on AI, digital experiences and online growth.</p>
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {FEATURED.map(({ label, slug }) => {
+      <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-5">
+          <SectionLabel>Knowledge hub</SectionLabel>
+          <h2 id="home-insights-title" className="t-h2 mt-4 max-w-[12ch]">Guides that help you decide</h2>
+          <p className="mt-6"><Link href="/resources" className="btn btn-secondary"><span>Browse all guides &amp; articles</span><ArrowRight /></Link></p>
+        </div>
+        <ul className="grid gap-4 lg:col-span-7">
+          {FEATURED.map((slug) => {
             const a = getArticle(slug);
-            return a && <li key={slug} className="flex"><InsightCard article={a} label={label} className="w-full" /></li>;
+            return a && (
+              <li key={slug}>
+                <article className="hub-card group">
+                  <p className="hub-tag">{kindOf(a) === "guides" ? "Guide" : "Article"}</p>
+                  <h3 className="mt-3 font-display text-lg font-semibold leading-snug tracking-[-0.01em] sm:text-xl">
+                    <Link href={`/insights/${a.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">{a.title}</Link>
+                  </h3>
+                  <p className="mt-3 text-sm font-semibold text-accent-bright">{readMinutes(a)} min read <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">→</span></p>
+                </article>
+              </li>
+            );
           })}
         </ul>
-        <p className="mt-8"><Link href="/insights" className="btn btn-secondary"><span>Explore all insights</span><ArrowRight /></Link></p>
       </div>
     </section>
   );

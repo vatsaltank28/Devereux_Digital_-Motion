@@ -2,14 +2,17 @@
 
 import { useEffect, useRef, useState, type ComponentType, type FormEvent } from "react";
 import { businesses } from "@/data/studio/businesses";
-import { businessOf, closestDemo, emptyProfile, firstGap, problems, steps, type Profile, type StepId } from "@/data/studio/strategy";
+import { businessOf, chosenChannels, emptyProfile, firstGap, problems, steps, type Profile, type StepId } from "@/data/studio/strategy";
+import { BookCallLink } from "@/components/ui/BookCallLink";
 import { Button } from "@/components/ui/Button";
+import { ctaLabels } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { studio, useStudio, type StudioState } from "./store";
 import { AdPreview, Journey } from "./Campaign";
-import { CampaignView, PlanView } from "./Plan";
-import { AudienceStep, BudgetStep, BusinessStep, ChannelsStep, GoalsStep, headings, OfferStep, PresenceStep, type StepProps } from "./steps";
+import { ExampleView } from "./Example";
+import { NextView, PreviewView } from "./Plan";
+import { BusinessStep, DetailsStep, headings, type StepProps } from "./steps";
 
 export function Studio() {
   const s = useStudio();
@@ -20,16 +23,16 @@ export function Studio() {
 
 const sample = (business: string, tab: string, change: Partial<Profile>) => ({ tab, biz: businesses.find((b) => b.id === business)!, p: { ...emptyProfile, business, ...change } as Profile });
 const SAMPLES = [
-  sample("salon", "Salon", { name: "Fern & Co", offer: "Haircuts, colour and bridal styling", places: "Austin", goals: ["bookings"], primary: "bookings", channels: ["google", "organic", "leads", "email"] }),
-  sample("clothing", "Online shop", { name: "Loomhouse", offer: "Relaxed everyday clothing in organic cotton", goals: ["sales"], primary: "sales", channels: ["meta", "content", "retargeting", "email"] }),
-  sample("saas", "Software", { name: "Taskline", offer: "Project management for small teams", goals: ["subscriptions"], primary: "subscriptions", channels: ["google", "content", "cro", "email"], answers: { freeTrial: "Yes" } }),
-  sample("gaming", "Community", { name: "Night Shift", offer: "Friendly tournaments every Friday", goals: ["community"], primary: "community", channels: ["tiktok", "content", "leads", "community"] }),
+  sample("salon", "Salon", { name: "Fern & Co", offer: "Haircuts, colour and bridal styling", places: "Austin", goal: "bookings" }),
+  sample("clothing", "Online shop", { name: "Loomhouse", offer: "Relaxed everyday clothing in organic cotton", goal: "sales", funding: "both" }),
+  sample("saas", "Software", { name: "Taskline", offer: "Project management for small teams", goal: "subscriptions", answers: { freeTrial: "Yes" } }),
+  sample("gaming", "Community", { name: "Night Shift", offer: "Friendly tournaments every Friday", goal: "community" }),
 ];
 
 const PARTS = [
-  { title: "Tell us about the business", text: "Tap through a few short questions. Anything you are unsure about can be skipped." },
-  { title: "See a plan with reasons", text: "Get the channels that fit, why they fit, and the ones that can wait." },
-  { title: "Step into a campaign", text: "Play the customer in a working campaign and see what happens behind each click." },
+  { title: "Answer four questions", text: "Your business, your goal, your offer and your budget. The budget question can be skipped." },
+  { title: "See where we would start", text: "Get the channels that fit, how they work together and a sample ad in your own words." },
+  { title: "Walk through a campaign", text: "Tap through a sample campaign for your kind of business, the way a customer would." },
 ];
 
 function Intro({ s }: { s: StudioState }) {
@@ -60,15 +63,15 @@ function Intro({ s }: { s: StudioState }) {
               {SAMPLES.map((x, n) => <button key={x.tab} type="button" aria-pressed={n === i} onClick={() => setI(n)}>{x.tab}</button>)}
             </div>
             <div className="stu-show-stage">
-              <div key={i} className="stu-show-ad"><AdPreview p={p} biz={biz} /></div>
-              <Journey p={p} biz={biz} />
+              <div key={i} className="stu-show-ad"><AdPreview p={p} biz={biz} priority={i === 0} /></div>
+              <Journey biz={biz} picked={chosenChannels(p)} />
             </div>
           </div>
         </div>
       </section>
       <section id="how-it-works" aria-labelledby="how-title" className="section scroll-mt-[var(--header-h)] border-t border-line">
         <div className="wrap-wide">
-          <h2 id="how-title" className="t-h2 max-w-[18ch]">Three parts, a few minutes.</h2>
+          <h2 id="how-title" className="t-h2 max-w-[18ch]">Three parts, about two minutes.</h2>
           <ol className="stu-parts">{PARTS.map((x) => <li key={x.title}><h3 className="t-h4">{x.title}</h3><p className="t-body mt-2">{x.text}</p></li>)}</ol>
           <Button arrow className="mt-10 max-sm:w-full" onClick={start}>{resumed ? "Continue where you left off" : "Build My Marketing Experience"}</Button>
         </div>
@@ -79,11 +82,7 @@ function Intro({ s }: { s: StudioState }) {
 
 /* ── Guided questions ── */
 
-const VIEWS: Partial<Record<StepId, ComponentType<StepProps>>> = { business: BusinessStep, goals: GoalsStep, offer: OfferStep, audience: AudienceStep, presence: PresenceStep, budget: BudgetStep, channels: ChannelsStep };
-
-/** Whether an optional step has been answered at all: decides between "Skip for now" and "Continue". */
-const touched = (step: StepId, p: Profile) =>
-  step === "audience" ? Boolean(p.audience.trim() || p.reach || p.places.trim()) : step === "presence" ? Boolean(p.website || p.platforms.length || p.ads) : step === "budget" ? p.budget !== null || p.assets.length > 0 : true;
+const VIEWS: Partial<Record<StepId, ComponentType<StepProps>>> = { business: BusinessStep, details: DetailsStep };
 
 function Flow({ s }: { s: StudioState }) {
   const { step, profile: p } = s;
@@ -139,12 +138,7 @@ function Flow({ s }: { s: StudioState }) {
   };
 
   const View = VIEWS[step];
-  const demo = biz && closestDemo(biz.model);
-  const heading =
-    step === "plan" ? { title: "Here is your plan.", text: "Check it, change anything, then see a campaign running." }
-    : step === "campaign" ? { title: "Now play the customer.", text: demo ? `This is a working sample campaign for ${demo.name}, ${demo.what}. It is the closest match to how your customers buy.` : "" }
-    : headings[step]!;
-  const planned = s.reached >= steps.findIndex((x) => x.id === "plan") && index < steps.findIndex((x) => x.id === "channels");
+  const heading = step === "example" ? null : headings[step];
 
   return (
     <div className="stu wrap-wide">
@@ -168,31 +162,22 @@ function Flow({ s }: { s: StudioState }) {
         )}
       </div>
 
-      <form ref={form} noValidate onSubmit={next} className={cn("stu-body", View && biz && "has-side")}>
-        <div className="stu-main">
-          <div key={step} className="stu-in">
-            <h1 ref={title} tabIndex={-1} className="stu-title">{heading.title}</h1>
-            <p className="stu-lead">{heading.text}</p>
-            <div className={cn("stu-fields", !View && "is-wide")}>
-              {View && <View p={p} errors={errors} />}
-              {step === "plan" && biz && <PlanView p={p} biz={biz} edit={go} />}
-              {step === "campaign" && biz && <CampaignView p={p} biz={biz} />}
-            </div>
-          </div>
-          <div className="stu-controls">
-            <Button variant="secondary" onClick={() => (index ? go(steps[index - 1]!.id) : toIntro(studio.leave))}>Back</Button>
-            {step === "plan" ? <Button type="submit" arrow>Experience My Marketing Campaign</Button>
-              : step !== "campaign" && <Button type="submit" arrow>{touched(step, p) ? "Continue" : "Skip for now"}</Button>}
-            {planned && <button type="button" className="stu-text" onClick={() => go("plan")}>Return to my plan</button>}
-          </div>
+      <form ref={form} noValidate onSubmit={next} className="stu-body">
+        <div key={step} className="stu-in">
+          {heading && <h1 ref={title} tabIndex={-1} className="stu-title">{heading.title}</h1>}
+          {heading?.text && <p className="stu-lead">{heading.text}</p>}
+          {View && <div className="stu-fields"><View p={p} errors={errors} /></div>}
+          {step === "preview" && biz && <PreviewView p={p} biz={biz} onExample={() => go("example")} />}
+          {step === "example" && biz && <ExampleView p={p} biz={biz} titleRef={title} />}
+          {step === "next" && biz && <NextView p={p} biz={biz} />}
         </div>
-        {View && biz && (
-          <aside className="stu-side" aria-label="Your campaign so far">
-            <h2 className="stu-sub">Your campaign so far</h2>
-            <AdPreview p={p} biz={biz} />
-            <Journey p={p} biz={biz} />
-          </aside>
-        )}
+        <div className="stu-controls">
+          {step === "preview" && <BookCallLink cta className="max-sm:w-full" location="studio-preview">{ctaLabels.call}</BookCallLink>}
+          <Button variant="secondary" onClick={() => (index ? go(steps[index - 1]!.id) : toIntro(studio.leave))}>Back</Button>
+          {step === "business" && <Button type="submit" arrow>Continue</Button>}
+          {step === "details" && <Button type="submit" arrow>Show my preview</Button>}
+          {step === "example" && <Button type="submit" arrow>What happens next</Button>}
+        </div>
       </form>
     </div>
   );

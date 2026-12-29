@@ -124,37 +124,23 @@ export const objectives = [
 ] as const;
 export type ObjectiveId = (typeof objectives)[number]["id"];
 
-export const platforms = ["Instagram", "Facebook", "TikTok", "YouTube", "LinkedIn", "X", "Pinterest", "Discord", "WhatsApp"] as const;
-export const NO_PLATFORM = "None yet";
+/** The goals that make sense for each way of buying, most common first. */
+export const goalsFor: Record<Model, ObjectiveId[]> = {
+  booking: ["bookings", "customers", "repeat", "awareness"],
+  visit: ["customers", "repeat", "social", "awareness"],
+  lead: ["enquiries", "customers", "traffic", "awareness"],
+  store: ["sales", "repeat", "traffic", "awareness"],
+  signup: ["subscriptions", "traffic", "retention", "awareness"],
+  join: ["community", "retention", "social", "awareness"],
+  audience: ["social", "customers", "community", "awareness"],
+};
 
-export const assetOptions = [
-  { id: "brand", label: "Brand identity", hint: "Logo, colours and fonts" },
-  { id: "photos", label: "Product photography", hint: "Good photos of what you sell" },
-  { id: "videos", label: "Videos", hint: "Clips you could use in ads or posts" },
-  { id: "database", label: "Customer database", hint: "Emails or numbers of people who agreed to hear from you" },
+/** Optional. The first two leave paid channels out of the preview. */
+export const fundings = [
+  { id: "none", label: "No paid advertising currently" },
+  { id: "organic", label: "Organic marketing budget" },
+  { id: "paid", label: "Paid advertising budget" },
+  { id: "both", label: "Combined marketing budget" },
+  { id: "unsure", label: "Not sure yet" },
 ] as const;
-export type AssetId = (typeof assetOptions)[number]["id"];
-
-/** Monthly advertising budget tiers. The tier is stored, so changing currency keeps the choice. */
-export const currencies = {
-  USD: [300, 1000, 3000, 10000],
-  GBP: [250, 800, 2500, 8000],
-  EUR: [300, 1000, 3000, 10000],
-  CAD: [400, 1400, 4000, 14000],
-  AUD: [450, 1500, 4500, 15000],
-  AED: [1000, 4000, 11000, 37000],
-  INR: [10000, 30000, 100000, 300000],
-} as const;
-export type Currency = keyof typeof currencies;
-/** -1 = not sure, 0 = no ad spend, 1 to 5 = the ranges between the numbers above. */
-export type BudgetTier = -1 | 0 | 1 | 2 | 3 | 4 | 5;
-
-export function budgetLabel(tier: BudgetTier, currency: Currency): string {
-  const f = (n: number) => new Intl.NumberFormat(currency === "INR" ? "en-IN" : "en-US", { style: "currency", currency, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(n).replace(/\u00a0/g, " ");
-  const c = currencies[currency];
-  if (tier === -1) return "Not sure yet";
-  if (tier === 0) return "No ad spend for now";
-  if (tier === 1) return `Under ${f(c[0])}`;
-  if (tier === 5) return `${f(c[3])} or more`;
-  return `${f(c[tier - 2]!)} to ${f(c[tier - 1]!)}`;
-}
+export type Funding = (typeof fundings)[number]["id"];

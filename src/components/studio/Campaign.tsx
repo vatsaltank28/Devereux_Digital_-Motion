@@ -1,20 +1,22 @@
-import { adFor, channels, chosenChannels, journeys, nameOf, type Profile } from "@/data/studio/strategy";
+import Image from "next/image";
+import { adFor, channels, creativeOf, journeys, nameOf, organicOnly, type ChannelId, type Profile } from "@/data/studio/strategy";
 import type { Business } from "@/data/studio/businesses";
-import { StudioGlyph } from "./StudioGlyph";
 
 /** Sample ad, written from the visitor's own answers. */
-export function AdPreview({ p, biz }: { p: Profile; biz: Business }) {
+export function AdPreview({ p, biz, priority }: { p: Profile; biz: Business; priority?: boolean }) {
   const ad = adFor(p, biz);
   const name = nameOf(p);
+  const [shot] = creativeOf(p).shots;
+  const unpaid = organicOnly(p);
   return (
-    <figure className="stu-ad" aria-label={`Sample ad for ${name}`}>
+    <figure className="stu-ad" aria-label={`Sample ${unpaid ? "post" : "ad"} for ${name}`}>
       <div className="stu-ad-by">
         <span aria-hidden="true">{name.charAt(0).toUpperCase()}</span>
-        <p><b>{name}</b><small>Sponsored</small></p>
+        <p><b>{name}</b><small>{unpaid ? "Sample post" : "Sponsored"}</small></p>
       </div>
       <p className="stu-ad-body">{ad.body}</p>
-      <div key={biz.id} className="stu-ad-art" data-model={biz.model}>
-        <StudioGlyph name={biz.id} size={150} />
+      <div className="stu-ad-art">
+        <Image src={`/studio/${shot!.img}.jpg`} alt={shot!.alt} fill sizes="560px" priority={priority} style={{ objectPosition: `${shot!.x}% 35%` }} />
         <p>{ad.hook}</p>
       </div>
       <div className="stu-ad-foot">
@@ -25,9 +27,8 @@ export function AdPreview({ p, biz }: { p: Profile; biz: Business }) {
   );
 }
 
-/** The four moments between seeing the ad and coming back, with the channels that cover each. */
-export function Journey({ p, biz, wide }: { p: Profile; biz: Business; wide?: boolean }) {
-  const picked = p.goals.length ? chosenChannels(p) : [];
+/** The four moments between seeing the business and coming back, with the channels that cover each when given. */
+export function Journey({ biz, picked = [], wide }: { biz: Business; picked?: ChannelId[]; wide?: boolean }) {
   return (
     <ol key={biz.model} className={wide ? "stu-journey is-wide" : "stu-journey"}>
       {journeys[biz.model].map((label, i) => {

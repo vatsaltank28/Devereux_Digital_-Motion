@@ -1,6 +1,7 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
 import { BookCallLink } from "@/components/ui/BookCallLink";
+import { RatingLine } from "@/components/ui/RatingLine";
 import { ctaLabels } from "@/lib/site";
 import { CheckIcon } from "@/components/ui/Icons";
 
@@ -25,6 +26,8 @@ export function BookCall() {
                 Book a free 15 minute call. We’ll look at where you are now, identify opportunities and help you understand the best next steps.
               </p>
               <BookCallLink cta className="btn-call-lg mt-9 max-sm:w-full" location="home-call">{ctaLabels.call}</BookCallLink>
+              <p className="mt-5 text-muted">Next step: pick a time that suits you.</p>
+              <RatingLine className="mt-1" />
             </div>
             <Reveal className="lg:col-span-5">
               <ul className="space-y-4">

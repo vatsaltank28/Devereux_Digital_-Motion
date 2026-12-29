@@ -1,87 +1,85 @@
 "use client";
 
 import Link from "next/link";
-import { budgetLabel, type Business } from "@/data/studio/businesses";
-import { approach, channels, chosenChannels, closestDemo, nameOf, servicesFor, summary, websiteOf, type Profile, type StepId } from "@/data/studio/strategy";
-import { getService } from "@/data/services";
-import { LinkButton } from "@/components/ui/Button";
-import { MarketingDemo } from "@/components/work/demos/MarketingDemo";
+import type { Business } from "@/data/studio/businesses";
+import { approach, channels, chosenChannels, creativeOf, formatOf, goalOf, nameOf, organicOnly, servicesFor, type Profile } from "@/data/studio/strategy";
+import { searchIdea } from "@/data/studio/creative";
+import { Logo } from "@/components/solutions/usePlayer";
+import { BookCallLink } from "@/components/ui/BookCallLink";
+import { Button } from "@/components/ui/Button";
+import { ctaLabels } from "@/lib/site";
 import { AdPreview, Journey } from "./Campaign";
 
-/** Everything the visitor said, as one page they can check and correct. */
-export function PlanView({ p, biz, edit }: { p: Profile; biz: Business; edit: (s: StepId) => void }) {
-  const { goal, others } = summary(p);
-  const place = p.places.trim();
-  const site = websiteOf(p);
-  const facts: { step: StepId; label: string; value: string }[] = [
-    { step: "business", label: "Business", value: biz.label },
-    { step: "goals", label: "Also aiming for", value: others.map((o) => o.label).join(", ") || "One clear goal" },
-    { step: "offer", label: "Offer", value: p.offer.trim() },
-    { step: "audience", label: "Audience", value: [p.audience.trim(), p.reach, place].filter(Boolean).join(", ") || "Not set" },
-    { step: "presence", label: "Online today", value: [site && `Website: ${site.toLowerCase()}`, p.platforms.join(", ")].filter(Boolean).join(". ") || "Not set" },
-    { step: "budget", label: "Monthly ad spend", value: p.budget === null ? "Not set" : budgetLabel(p.budget, p.currency) },
-  ];
+interface Props { p: Profile; biz: Business }
+
+/** Direction for free: the approach, the journey and the channels. Only the first channel opens fully; the rest is for the call. */
+export function PreviewView({ p, biz, onExample }: Props & { onExample: () => void }) {
+  const [lead, ...rest] = chosenChannels(p).map((id) => channels[id]);
+  const unpaid = organicOnly(p);
   return (
     <div className="stu-plan">
       <p className="stu-statement">
-        <b>{nameOf(p)}</b> wants to <b>{goal}</b>{p.audience.trim() && <> by reaching <b>{p.audience.trim()}</b></>}{place && <> in <b>{place}</b></>}.
+        <b>{nameOf(p)}</b> wants to <b>{goalOf(p)}</b>{p.audience.trim() && <> by reaching <b>{p.audience.trim()}</b></>}{p.places.trim() && <> in <b>{p.places.trim()}</b></>}.
       </p>
       <div className="stu-plan-grid">
         <div className="stu-plan-main">
           <section aria-labelledby="plan-approach">
-            <h3 id="plan-approach" className="stu-sub">The approach</h3>
+            <h2 id="plan-approach" className="stu-sub">The approach</h2>
             <p className="stu-approach">{approach(p, biz)}</p>
           </section>
           <section aria-labelledby="plan-journey">
-            <h3 id="plan-journey" className="stu-sub">The customer journey</h3>
-            <Journey p={p} biz={biz} wide />
+            <h2 id="plan-journey" className="stu-sub">How a customer gets to you</h2>
+            <Journey biz={biz} wide />
           </section>
           <section aria-labelledby="plan-channels">
-            <div className="stu-sub-row">
-              <h3 id="plan-channels" className="stu-sub">Channels, and the first move on each</h3>
-              <button type="button" className="stu-text" onClick={() => edit("channels")}>Edit<span className="sr-only"> channels</span></button>
+            <h2 id="plan-channels" className="stu-sub">Recommended channels</h2>
+            <div className="stu-lead-ch">
+              <small>Start here</small>
+              <h3>{lead!.logo && <Logo name={lead!.logo} size={22} />}{lead!.name}</h3>
+              <p>{lead!.first}</p>
+              <Button arrow className="mt-5 max-sm:w-full" onClick={onExample}>See how we would do it</Button>
             </div>
-            <dl className="stu-moves">
-              {chosenChannels(p).map((id) => <div key={id}><dt>{channels[id].name}</dt><dd>{channels[id].first}</dd></div>)}
-            </dl>
+            <ul className="stu-held">
+              {rest.map((c) => <li key={c.id}><b>{c.logo && <Logo name={c.logo} size={18} />}{c.name}</b><span>We’ll map this out on your free call</span></li>)}
+            </ul>
           </section>
-          <section aria-labelledby="plan-facts">
-            <h3 id="plan-facts" className="stu-sub">Your answers</h3>
-            <dl className="stu-facts">
-              {facts.map((f) => (
-                <div key={f.label}>
-                  <dt>{f.label}</dt>
-                  <dd>{f.value}</dd>
-                  <dd className="stu-fact-edit"><button type="button" className="stu-text" onClick={() => edit(f.step)}>Edit<span className="sr-only"> {f.label.toLowerCase()}</span></button></dd>
-                </div>
-              ))}
-            </dl>
+          <section aria-labelledby="plan-full">
+            <h2 id="plan-full" className="stu-sub">Part of your full strategy</h2>
+            <p className="mt-2 text-muted">{unpaid ? "Schedule, targeting and timeline" : "Budget split, targeting and timeline"}. We work these out with you, using your real numbers.</p>
           </section>
         </div>
-        <aside aria-label="Your sample ad"><AdPreview p={p} biz={biz} /></aside>
+        <aside aria-labelledby="plan-ad">
+          <h2 id="plan-ad" className="stu-sub mb-3">Your sample {unpaid ? "post" : "ad"}</h2>
+          <AdPreview p={p} biz={biz} />
+        </aside>
       </div>
     </div>
   );
 }
 
-/** The closest playable campaign, then the services that would build the visitor's own. */
-export function CampaignView({ p, biz }: { p: Profile; biz: Business }) {
-  const demo = closestDemo(biz.model);
-  const services = servicesFor(p).flatMap((s) => { const sv = getService(s.slug); return sv ? [{ ...s, title: sv.title }] : []; });
-  const [first] = services;
+/** What the visitor has, what we take on, and one main action. */
+export function NextView({ p, biz }: Props) {
+  const [lead, ...rest] = chosenChannels(p).map((id) => channels[id]);
+  const names = new Intl.ListFormat("en", { type: "conjunction" }).format(rest.map((c) => (/^(SEO|Meta|Google|TikTok)/.test(c.name) ? c.name : c.name.toLowerCase())));
+  const [service] = servicesFor(p);
+  const { idea } = formatOf(lead!.id, biz.model) === "search" ? searchIdea : creativeOf(p);
   return (
-    <div className="stu-campaign">
-      <MarketingDemo slug={demo.slug} />
-      <section aria-labelledby="stu-services" className="stu-next">
-        <div>
-          <h3 id="stu-services" className="t-h3">Build this for {nameOf(p) === "Your business" ? "your business" : nameOf(p)}</h3>
-          <p className="t-body mt-3">Send your plan with an enquiry and we will reply with what we would do first. You can read and edit everything before it is sent.</p>
-          <LinkButton href={`/contact?from=studio${first ? `&service=${first.slug}` : ""}#enquiry-form`} arrow location="studio-campaign" className="mt-6 max-sm:w-full">Start a Project</LinkButton>
-        </div>
-        <ul>
-          {services.map((s) => <li key={s.slug}><Link href={`/services/${s.slug}`}><b>{s.title}</b><span>{s.why}</span></Link></li>)}
-        </ul>
-      </section>
+    <div className="stu-end">
+      <div className="stu-end-grid">
+        <section aria-labelledby="end-have">
+          <h2 id="end-have" className="stu-sub">What you have now</h2>
+          <ul><li>Where to start: {lead!.name}</li><li>One creative idea: {idea}</li><li>The path your customers take</li><li>The channels to add next</li></ul>
+        </section>
+        <section aria-labelledby="end-we" className="stu-end-we">
+          <h2 id="end-we" className="stu-sub">What we do for you</h2>
+          <ul><li>A full plan for {names}</li><li>Targeting, {organicOnly(p) ? "schedule" : "budget split"} and timeline</li><li>The creative, pages and tracking, built</li><li>Running it, checking it and improving it</li></ul>
+        </section>
+      </div>
+      <div className="stu-book">
+        <BookCallLink cta className="btn-call-lg max-sm:w-full" location="studio-next">{ctaLabels.call}</BookCallLink>
+        <p>Free, 15 minutes, no obligation.</p>
+        <Link href={`/contact?from=studio&service=${service}#enquiry-form`} className="stu-text inline-flex items-center">Prefer to write? Send us your answers</Link>
+      </div>
     </div>
   );
 }
