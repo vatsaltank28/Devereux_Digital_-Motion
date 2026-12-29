@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:assistant": "node --no-warnings scripts/test-assistant.mjs",
+    "test:studio": "node --no-warnings scripts/test-studio.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check": "npm run typecheck && npm run lint && npm run build"
   },

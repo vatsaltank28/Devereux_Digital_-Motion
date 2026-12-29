@@ -19,7 +19,7 @@ const nextSteps = [
   { title: "Proposal", body: "A clear plan with deliverables, timeline and price, so you can decide with confidence." },
 ];
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[]; package?: string | string[]; addons?: string | string[] }> }) {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string | string[]; package?: string | string[]; addons?: string | string[]; from?: string | string[] }> }) {
   const params = await searchParams;
   const one = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v)?.slice(0, 200);
   const service = one(params.service);
@@ -65,7 +65,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </div>
 
         <div id="enquiry-form" className="scroll-mt-[calc(var(--header-h)+1rem)] lg:col-span-7">
-          <ProjectEnquiryForm defaultService={service} selectedPackage={pkg} selectedAddOns={addons} />
+          <ProjectEnquiryForm defaultService={service} selectedPackage={pkg} selectedAddOns={addons} fromStudio={one(params.from) === "studio"} />
         </div>
       </div>
     </div>

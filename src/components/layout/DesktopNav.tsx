@@ -175,6 +175,7 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
             </div>
             <div className="mega-foot">
               <Link href="/services" onClick={close} className="mega-foot-link">Explore everything we do <span aria-hidden="true">→</span></Link>
+              <Link href="/marketing-studio" onClick={close} className="mega-foot-link">Try the Marketing Studio <span aria-hidden="true">→</span></Link>
               <Link href="/work" onClick={close} className="mega-foot-link text-accent-bright">See real client results <span aria-hidden="true">→</span></Link>
             </div>
           </div>

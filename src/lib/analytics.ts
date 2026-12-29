@@ -22,7 +22,9 @@ export type AnalyticsEvent =
   | "phone_click"
   | "whatsapp_click"
   | "assistant_open"
-  | "assistant_topic";
+  | "assistant_topic"
+  | "studio_start"
+  | "studio_step";
 
 type Props = Record<string, string | number | boolean | undefined>;
 

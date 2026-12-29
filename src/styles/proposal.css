@@ -66,4 +66,6 @@
   .pr-tab, .pr-panel, .pr-scrim { transition: none; }
   .pr-tab:hover, .pr-root.is-open .pr-tab, .pr-panel { transform: none; }
 }
+/* Phones: out of the way while reading. Keyboard focus always brings it back. */
+@media (max-width: 767px) { .pr-root[data-away]:not(.is-open) .pr-tab:not(:focus-visible) { transform: translateX(-110%); box-shadow: none; } }
 @media print { .pr-root { display: none; } }

@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/privacy",
 });
 
-const EFFECTIVE_DATE = "November 22, 2026";
+const EFFECTIVE_DATE = "December 29, 2026";
 
 const Section = ({ n, title, children }: { n: number; title: string; children: ReactNode }) => (
   <section className="border-t border-line pt-8">
@@ -157,6 +157,9 @@ export default function PrivacyPage() {
             <Section n={5} title="Cookies and website analytics">
               <p>
                 Our website uses cookies and similar technologies to support essential functionality, understand website performance and improve user experience. For example, we store your light or dark theme preference and your cookie choices in your browser so the site works the way you left it.
+              </p>
+              <p>
+                If you use our Marketing Studio, your answers are kept only in the browser tab you are using and are cleared when you choose Restart or close the tab. They are not sent to us unless you add them to an enquiry and submit it.
               </p>
               <p>
                 We use Google Analytics 4, provided by Google, with Google Consent Mode. Google Analytics cookies, such as _ga, are set only if you allow Statistics cookies. Advertising storage and advertising signals are enabled only if you allow Marketing cookies.

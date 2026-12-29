@@ -29,6 +29,7 @@ const menus = [
 
 const explore = [
   { label: "Our Work", href: "/work" },
+  { label: "Marketing Studio", href: "/marketing-studio" },
   { label: "About Us", href: "/about" },
   { label: "Meet the Team", href: "/team" },
   { label: "Client Reviews", href: "/reviews" },

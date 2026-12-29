@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...positioning.map((g) => entry(groupHref(g.id), 0.8)),
     ...publishedServices.map((s) => entry(`/services/${s.slug}`, 0.8)),
     ...aiSolutions.map((s) => entry(solutionHref(s.slug), 0.8)),
+    entry("/marketing-studio", 0.8),
     entry("/work", 0.8),
     ...portfolio.filter((p) => !p.demo || p.demo.resultsConfirmed).map((p) => entry(`/work/${p.slug}`, 0.6)),
     entry("/resources", 0.7),

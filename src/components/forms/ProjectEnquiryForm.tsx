@@ -108,7 +108,10 @@ export function ProjectEnquiryForm({
   defaultService,
   selectedPackage,
   selectedAddOns = [],
+  fromStudio = false,
 }: {
+  /** Arrived from the Marketing Studio: offers to add those answers. They are only added when the visitor asks. */
+  fromStudio?: boolean;
   defaultService?: string;
   selectedPackage?: string;
   selectedAddOns?: string[];
@@ -139,8 +142,12 @@ export function ProjectEnquiryForm({
   const openedAt = useRef(0);
   const [status, setStatus] = useState<"idle" | "sending" | "delivered" | "error">("idle");
   const [serverError, setServerError] = useState("");
+  const [plan, setPlan] = useState<"offer" | "added" | "missing">("offer");
+  const planRef = useRef<HTMLParagraphElement>(null);
   const started = useRef(false);
   const [errors, setErrors] = useState<Errors>({});
+  /** The summary waits for a send attempt: appearing on blur, it pushed the form down under the visitor's next click. */
+  const [attempted, setAttempted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
@@ -176,6 +183,7 @@ export function ProjectEnquiryForm({
     if (status === "sending") return;
     const errs = validate(values);
     setErrors(errs);
+    setAttempted(true);
     if (Object.keys(errs).length) {
       const first = fieldOrder.find((f) => errs[f]);
       if (first) formRef.current?.querySelector<HTMLElement>(`[data-field="${first}"], [name="${first}"]:not([type="hidden"])`)?.focus();
@@ -208,6 +216,25 @@ export function ProjectEnquiryForm({
       setStatus("error");
       setServerError("We couldn’t reach our server. Check your connection and try again. Your details are still in the form.");
     }
+  };
+
+  // The button goes away once used, so focus moves to the message that replaces it.
+  const settlePlan = (result: "added" | "missing") => {
+    setPlan(result);
+    requestAnimationFrame(() => planRef.current?.focus({ preventScroll: true }));
+  };
+  const addPlan = async () => {
+    const [{ studio }, { brief, businessOf, servicesFor }] = await Promise.all([import("@/components/studio/store"), import("@/data/studio/strategy")]);
+    const { profile } = studio.read();
+    if (!businessOf(profile)) return settlePlan("missing");
+    setValues((v) => ({
+      ...v,
+      company: v.company || profile.name.trim(),
+      service: [...new Set([...v.service.split(",").filter(Boolean), ...servicesFor(profile).map((s) => s.slug)])].join(","),
+      message: [v.message.trim(), brief(profile)].filter(Boolean).join("\n\n").slice(0, 4000),
+    }));
+    setErrors((cur) => ({ ...cur, service: undefined, message: undefined }));
+    settlePlan("added");
   };
 
   const errorCount = Object.values(errors).filter(Boolean).length;
@@ -317,7 +344,18 @@ export function ProjectEnquiryForm({
         </div>
       </div>
 
-      {errorCount > 0 && (
+      {fromStudio && (
+        <div role="status" className="flex flex-col gap-3 rounded-2xl border border-line-strong p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p ref={planRef} tabIndex={-1} className="text-[0.95rem] outline-none">
+            {plan === "offer" ? "Add your Marketing Studio plan to this enquiry? You can edit it before sending."
+              : plan === "added" ? "Your plan is in the project details below. Check it before you send."
+              : "We could not find a plan in this browser tab. You can describe your project below instead."}
+          </p>
+          {plan === "offer" && <Button variant="secondary" size="sm" className="shrink-0" onClick={addPlan}>Add my plan</Button>}
+        </div>
+      )}
+
+      {attempted && errorCount > 0 && (
         <div role="alert" className="flex gap-3 rounded-xl border border-danger/50 bg-danger/10 p-4 text-[0.95rem]">
           <AlertIcon className="mt-0.5 shrink-0 text-danger" />
           <p>{`Please fix ${errorCount} ${errorCount === 1 ? "field" : "fields"} below, then send your enquiry again.`}</p>

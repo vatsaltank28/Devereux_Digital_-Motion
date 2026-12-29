@@ -43,7 +43,7 @@ export function useLater() {
 
 interface FrameProps extends DemoProps {
   title: string;
-  brand: "nexora" | "aurelle" | "vortex" | "stratford";
+  brand: "nexora" | "aurelle" | "vortex" | "stratford" | "ads";
   steps: string[];
   journey: ReturnType<typeof useJourney>;
   /** Address or app name above the screen. */
@@ -55,6 +55,9 @@ interface FrameProps extends DemoProps {
   children: ReactNode;
 }
 
+/** Restart rebuilds the whole demo, so the new Restart button takes the focus the old one had. */
+let refocus = false;
+
 /** The demo window: progress tabs, the customer's screen, and what the campaign does behind it. */
 export function DemoFrame({ title, brand, steps, journey, place, hint, panel, children, onRestart }: FrameProps) {
   const { step, reached, log, go } = journey;
@@ -62,6 +65,8 @@ export function DemoFrame({ title, brand, steps, journey, place, hint, panel, ch
   const tabs = useRef<HTMLOListElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const last = useRef(step);
+  const restart = useRef<HTMLButtonElement>(null);
+  const inside = useRef(false);
 
   // The button that was pressed disappears with its screen, so focus moves to the new one.
   useEffect(() => {
@@ -75,6 +80,15 @@ export function DemoFrame({ title, brand, steps, journey, place, hint, panel, ch
     screen.current.scrollTop = 0;
     screen.current.focus({ preventScroll: true });
   }, [step]);
+  // Same when a button inside the screen is removed or switched off by its own press: keyboard users stay in place.
+  useEffect(() => {
+    const at = document.activeElement;
+    if (inside.current && (!at || at === document.body || at.matches(":disabled"))) screen.current?.focus({ preventScroll: true });
+  });
+  useEffect(() => {
+    if (refocus) restart.current?.focus({ preventScroll: true });
+    refocus = false;
+  }, []);
   useEffect(() => {
     if (list.current) list.current.scrollTop = list.current.scrollHeight;
   }, [log]);
@@ -91,13 +105,13 @@ export function DemoFrame({ title, brand, steps, journey, place, hint, panel, ch
             </li>
           ))}
         </ol>
-        <button type="button" onClick={onRestart} className="md-restart"><AiGlyph name="refresh" size={16} />Restart</button>
+        <button ref={restart} type="button" onClick={() => { refocus = true; onRestart(); }} className="md-restart"><AiGlyph name="refresh" size={16} />Restart</button>
       </div>
 
       <div className="md-grid">
         <div className="md-window" data-brand={brand}>
           <div className="md-place"><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><span>{place}</span></div>
-          <div ref={screen} tabIndex={-1} role="region" aria-label={`Customer screen: ${steps[step]}`} className="md-screen">
+          <div ref={screen} tabIndex={-1} role="region" aria-label={`Customer screen: ${steps[step]}`} onFocus={() => { inside.current = true; }} onBlur={() => { inside.current = false; }} className="md-screen">
             <div key={step} className="md-in">{children}</div>
           </div>
         </div>
@@ -107,12 +121,12 @@ export function DemoFrame({ title, brand, steps, journey, place, hint, panel, ch
           {panel}
           <div className="md-events">
             <h3>What the campaign records</h3>
-            <ol ref={list} role="log" aria-label="Campaign events" tabIndex={0}>
+            <div role="log" aria-label="Campaign events" className="contents"><ol ref={list} aria-label="Campaign events" tabIndex={0}>
               {log.length === 0 && <li className="is-empty">Events appear here as you use the demo.</li>}
               {log.map((e) => (
                 <li key={e.text}>{e.logo ? <Logo name={e.logo} size={16} /> : <AiGlyph name={e.icon ?? "check"} size={18} />}<span>{e.text}</span></li>
               ))}
-            </ol>
+            </ol></div>
           </div>
         </aside>
       </div>

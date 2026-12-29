@@ -45,6 +45,19 @@ export function ProposalWidget() {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  // Phones: the tab steps aside while the visitor scrolls down to read, and returns when they scroll up (proposal.css).
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      rootRef.current?.toggleAttribute("data-away", y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
