@@ -12,22 +12,24 @@ import { ProjectCard } from "@/components/work/ProjectCard";
  * Renders nothing for services without case studies.
  */
 export function ServiceCaseStudies({ slug, serviceTitle, spotlight }: { slug: string; serviceTitle: string; spotlight?: MediaImage }) {
-  // Digital marketing leads with its four client campaigns, in the same card style as other services.
+  // Digital marketing leads with its four demonstration projects, in the same card style as other services.
   const studies = slug === "digital-marketing" ? demoProjects : projectsForService(slug).filter((p) => p.caseStudy);
   if (studies.length === 0) return null;
+  const demonstration = studies.every((p) => p.demo && !p.demo.resultsConfirmed);
   const cat = studies[0]!.category;
   return (
     <section id="case-studies" aria-labelledby="case-studies-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
       <div className="wrap-wide">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3 md:mb-8">
           <div>
-            <SectionLabel>{`${serviceTitle} case studies`}</SectionLabel>
+            <SectionLabel>{`${serviceTitle} ${demonstration ? "projects" : "case studies"}`}</SectionLabel>
             <h2 id="case-studies-title" className="t-h2 mt-4">
-              Real projects, live results.
+              {demonstration ? "Walk through a campaign." : "Real projects, live results."}
             </h2>
+            {demonstration && <p className="t-body mt-3 max-w-[56ch]">Four demonstration projects with fictional brands and sample figures, each with a demo you can play.</p>}
           </div>
           <Link href={`/work?category=${cat}`} className="link-arrow inline-flex min-h-11 items-center text-sm">
-            All {studies.length > 1 ? `${studies.length} ` : ""}case studies
+            All {studies.length > 1 ? `${studies.length} ` : ""}{demonstration ? "projects" : "case studies"}
           </Link>
         </div>
         <ul className={studies.length === 4 ? "svc-cs svc-cs-4" : "svc-cs"}>

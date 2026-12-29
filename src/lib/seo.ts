@@ -20,8 +20,10 @@ export const defaultShareImage = { url: "/og-image-v3.jpg", width: 1536, height:
  */
 export function buildMetadata({ title, description, path, noindex, image }: MetaInput): Metadata {
   const url = `${site.url}${path}`;
+  // Search results cut titles at about 65 characters, so long ones go without the brand suffix.
+  const long = `${title} | ${site.name}`.length > 65;
   return {
-    title,
+    title: long ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
     robots: noindex ? { index: false, follow: false } : undefined,

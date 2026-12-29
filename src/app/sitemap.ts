@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...aiSolutions.map((s) => entry(solutionHref(s.slug), 0.8)),
     entry("/marketing-studio", 0.8),
     entry("/work", 0.8),
-    ...portfolio.filter((p) => !p.demo || p.demo.resultsConfirmed).map((p) => entry(`/work/${p.slug}`, 0.6)),
+    ...portfolio.map((p) => entry(`/work/${p.slug}`, 0.6)),
     entry("/resources", 0.7),
     entry("/insights", 0.8),
     entry("/guides", 0.8),

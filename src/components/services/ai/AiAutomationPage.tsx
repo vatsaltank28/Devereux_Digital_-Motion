@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Service } from "@/data/types";
-import { getAdjacentServices } from "@/data/services";
 import { serviceWork } from "@/data/media";
 import { getPricing } from "@/data/pricing";
 import {
@@ -22,6 +21,7 @@ import { ToolMark } from "@/components/services/ToolLogos";
 import { toolsForService } from "@/data/tools";
 import { AiPricingGuide } from "./AiPricingGuide";
 import { ServicePricing } from "@/components/services/ServicePricing";
+import { RelatedServices } from "../RelatedServices";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
 import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
 import { UseCaseInfographics } from "@/components/solutions/UseCaseInfographics";
@@ -59,7 +59,6 @@ export function AiAutomationPage({ service }: { service: Service }) {
   const price = getPricing(SLUG);
   const crm = serviceWork[SLUG]?.find((m) => m.src.endsWith("04.jpg"));
   const aiReview = trustpilotReviews.find((r) => /automat/i.test(r.title));
-  const { prev, next } = getAdjacentServices(SLUG);
 
   return (
     <div className="ai-page">
@@ -307,22 +306,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
         </div>
       </section>
 
-      <nav aria-label="Other services" className="border-t border-line">
-        <div className="wrap-wide grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {[
-            { dir: "Previous service", s: prev },
-            { dir: "Next service", s: next },
-          ].map(({ dir, s }, i) => (
-            <Link key={dir} href={`/services/${s.slug}`} className="arrow-host group flex items-center justify-between gap-6 py-8 transition-colors hover:text-accent-bright sm:px-8 sm:first:pl-0 sm:last:pr-0">
-              <span>
-                <span className="t-caption block">{dir}</span>
-                <span className="t-h4 mt-1 block">{s.title}</span>
-              </span>
-              <ArrowRight className={i === 0 ? "rotate-180" : undefined} />
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <RelatedServices slug={SLUG} />
     </div>
   );
 }

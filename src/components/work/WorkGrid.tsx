@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import { activeCategories, demoProjects, realProjects, spotlightProjects, type PortfolioCategory } from "@/data/portfolio";
 
-// Client marketing campaigns sit in "Marketing & Advertising" (listed first there) and at the end of All.
+// Marketing demonstration projects sit in "Marketing & Advertising" (listed first there) and at the end of All.
 const portfolio = [...realProjects, ...demoProjects];
 const marketingFirst = [...demoProjects, ...realProjects];
 import { track } from "@/lib/analytics";

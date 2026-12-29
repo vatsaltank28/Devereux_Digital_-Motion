@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPricing } from "@/data/pricing";
 import { publishedServices } from "@/data/services";
 import { Reveal } from "@/components/motion/Reveal";
 import { ArrowUpRight } from "@/components/ui/Icons";
@@ -15,7 +16,7 @@ export function ServiceCardGrid() {
       {publishedServices.map((service, i) => (
         <li key={service.slug} className="flex">
           <Reveal className="flex w-full" delay={(i % 4) * 0.06}>
-            <ServiceCard service={service} className="w-full" />
+            <ServiceCard service={service} from={getPricing(service.slug)?.starting} className="w-full" />
           </Reveal>
         </li>
       ))}

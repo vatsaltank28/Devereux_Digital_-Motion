@@ -9,7 +9,7 @@ export function ProjectCard({ project, className, priority, headingLevel = 3 }: 
   const thumb = coverImage(project.media[0]);
   const cs = project.caseStudy;
   const demo = project.demo;
-  const badge = demo ? "Marketing" : cs?.badge ?? (project.kind === "collection" ? "Work samples" : categoryLabel(project.category));
+  const badge = demo ? (demo.resultsConfirmed ? "Marketing" : "Demonstration project") : cs?.badge ?? (project.kind === "collection" ? "Work samples" : categoryLabel(project.category));
   const tags = demo ? [demo.categoryName] : cs?.tags ?? project.tech;
   return (
     <article className={cn("project-card group", className)}>
@@ -38,7 +38,7 @@ export function ProjectCard({ project, className, priority, headingLevel = 3 }: 
         <p className="mt-2 line-clamp-2 text-[0.92rem] leading-relaxed text-muted">{project.summary}</p>
         <p className="mt-3 text-[0.85rem] leading-snug"><span className="text-subtle">What we did: </span><span className="font-semibold">{projectService(project)}</span></p>
         <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-accent-bright" aria-hidden="true">
-          {demo || cs ? "View case study" : "View project"} <span className="transition-transform group-hover:translate-x-0.5">→</span>
+          {demo ? "View project and demo" : cs ? "View case study" : "View project"} <span className="transition-transform group-hover:translate-x-0.5">→</span>
         </span>
       </div>
     </article>

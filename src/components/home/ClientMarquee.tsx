@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 
-/** `hidden` = no confirmed public name yet, so the logo is shown without one. `href` only when a case study exists. */
+/** `hidden` = no confirmed public name yet, so the logo is shown without one. `href` only when a case study exists.
+ * Real clients only: the marketing demonstration brands (marketingCaseStudies.ts) must not be listed here. */
 const CLIENTS: { name: string; src: string; href?: string; hidden?: boolean }[] = [
   { name: "Aven Row", src: "/clients/aven-row.png", href: "/work/aven-row-fashion-store" },
-  { name: "Nexora", src: "/clients/nexora.png", href: "/work/nexora" },
   { name: "Caspara", src: "/clients/caspara.png", href: "/work/caspara-product-page-redesign" },
   { name: "ezCater", src: "/clients/ezcater.png", href: "/work/ezcater" },
   { name: "Apparel n Bags", src: "/clients/apparel-n-bags.png", href: "/work/apparelnbags" },

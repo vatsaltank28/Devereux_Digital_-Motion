@@ -27,6 +27,8 @@ export function StratfordDemo({ onRestart }: DemoProps) {
   const j = useJourney();
   const { step, go, note } = j;
   const [search, setSearch] = useState<number | null>(null);
+  /** The search that brought them to the page. A filtered search never does. */
+  const [matched, setMatched] = useState(0);
   const [name, setName] = useState("Jordan Lee");
   const [role, setRole] = useState<(typeof ROLES)[number] | null>(null);
   const [size, setSize] = useState<(typeof SIZES)[number] | null>(null);
@@ -36,6 +38,7 @@ export function StratfordDemo({ onRestart }: DemoProps) {
   const [column, setColumn] = useState(2);
 
   const s = SEARCHES[search ?? 0]!;
+  const from = SEARCHES[matched]!;
   const score = Math.min(100,
     (role ? POINTS[0][ROLES.indexOf(role)]! : 0) + (size ? POINTS[1][SIZES.indexOf(size)]! : 0) + (when ? POINTS[2][WHEN.indexOf(when)]! : 0) + (guide ? 30 : 0));
   const ready = Boolean(name.trim() && role && size && when);
@@ -45,7 +48,10 @@ export function StratfordDemo({ onRestart }: DemoProps) {
 
   const pick = (i: number) => {
     setSearch(i);
-    if (SEARCHES[i]!.ad) note({ logo: "googleads.svg", text: "High intent search: ad shown" });
+    if (SEARCHES[i]!.ad) {
+      setMatched(i);
+      note({ logo: "googleads.svg", text: "High intent search: ad shown" });
+    }
     else note({ icon: "target", text: "Low intent search filtered out: no money spent" });
   };
   const submit = () => {
@@ -106,7 +112,7 @@ export function StratfordDemo({ onRestart }: DemoProps) {
         <div className="md-stack md-hero">
           {/* eslint-disable-next-line @next/next/no-img-element -- small static logo */}
           <img src="/work/campaigns/stratford-consulting-logo.jpg" alt="Stratford" width={1600} height={1000} className="md-logo" />
-          <h3>{s.page}</h3>
+          <h3>{from.page}</h3>
           <p>Work with an adviser who starts with your numbers and leaves you with a plan.</p>
           <button type="button" onClick={() => { note({ icon: "content", text: "Enquiry form opened" }); go(2); }} className="md-btn">Request a consultation</button>
         </div>
@@ -150,7 +156,7 @@ export function StratfordDemo({ onRestart }: DemoProps) {
       ))}
 
       {step === 4 && (column === 4 ? (
-        <Done title={`${name.trim()} is now a client`}><p>The sale traces back to “{s.q}”, so more budget goes to searches like it.</p></Done>
+        <Done title={`${name.trim()} is now a client`}><p>The sale traces back to “{from.q}”, so more budget goes to searches like it.</p></Done>
       ) : (
         <div className="md-stack">
           <ol className="md-board">

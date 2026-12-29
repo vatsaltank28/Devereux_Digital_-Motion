@@ -16,7 +16,7 @@ import { ctaLabels } from "@/lib/site";
 export const metadata: Metadata = buildMetadata({
   title: "About Devereux Digitals | Digital Solutions Agency",
   description:
-    "Devereux Digitals is a digital solutions agency founded by Lorenzo Devereux, bringing creativity, technology and strategy together for businesses, brands and creators.",
+    "Devereux Digitals is a digital agency founded by Lorenzo Devereux, bringing creativity, technology and strategy together for businesses, brands and creators.",
   path: "/about",
 });
 

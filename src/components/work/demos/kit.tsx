@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import type { AiIcon } from "@/data/aiAutomation";
 import { AiGlyph } from "@/components/services/ai/AiGlyph";
 import { Logo } from "@/components/solutions/usePlayer";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 export interface Entry { icon?: AiIcon; logo?: string; text: string }
@@ -80,6 +81,11 @@ export function DemoFrame({ title, brand, steps, journey, place, hint, panel, ch
     screen.current.scrollTop = 0;
     screen.current.focus({ preventScroll: true });
   }, [step]);
+  // Once per run: first move, and reaching the last step. Only the demo's name is recorded.
+  useEffect(() => {
+    if (reached === 1) track("demo_start", { demo: brand });
+    if (reached === steps.length - 1) track("demo_complete", { demo: brand });
+  }, [reached, brand, steps.length]);
   // Same when a button inside the screen is removed or switched off by its own press: keyboard users stay in place.
   useEffect(() => {
     const at = document.activeElement;

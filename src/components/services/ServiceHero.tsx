@@ -15,6 +15,7 @@ export function ServiceHero({
   cover,
   workHref = "#work",
   showVisual = true,
+  from,
 }: {
   service: Service;
   cover?: MediaImage;
@@ -22,6 +23,8 @@ export function ServiceHero({
   workHref?: string;
   /** Off for services that lead with live projects directly under the hero. */
   showVisual?: boolean;
+  /** Published starting price, linked to the pricing section. */
+  from?: { price: number; label: string };
 }) {
   const isEditing = service.slug === "video-content";
   return (
@@ -62,6 +65,11 @@ export function ServiceHero({
               </LinkButton>
             )}
           </div>
+          {from && (
+            <a href="#pricing" className="hero-rise link-quiet mt-3 inline-flex min-h-11 items-center text-[0.95rem]" style={{ animationDelay: "0.68s" }}>
+              {from.label} from ${from.price}. See pricing
+            </a>
+          )}
         </div>
 
         {showVisual && (

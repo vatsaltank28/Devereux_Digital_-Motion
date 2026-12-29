@@ -45,19 +45,6 @@ export function ProposalWidget() {
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  // Phones: the tab steps aside while the visitor scrolls down to read, and returns when they scroll up (proposal.css).
-  useEffect(() => {
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) < 8) return;
-      rootRef.current?.toggleAttribute("data-away", y > last && y > 80);
-      last = y;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -133,6 +120,7 @@ export function ProposalWidget() {
         }}
       >
         Request Proposal
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="pr-tab-icon"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" /></svg>
       </button>
     </div>
   );

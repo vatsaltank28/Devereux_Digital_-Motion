@@ -1,13 +1,10 @@
-import Link from "next/link";
 import type { Service } from "@/data/types";
-import { getAdjacentServices } from "@/data/services";
 import { getFaqs } from "@/data/faqs";
 import { getReviews } from "@/data/reviews";
 import { included } from "@/data/included";
 import { serviceWork } from "@/data/media";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ArrowRight } from "@/components/ui/Icons";
 import { ServiceHero } from "./ServiceHero";
 import { IncludedList } from "./IncludedList";
 import { WorkGallery } from "./WorkGallery";
@@ -23,7 +20,10 @@ import { getPricing } from "@/data/pricing";
 import { FAQAccordion } from "./FAQAccordion";
 import { ServiceSection } from "./ServiceSection";
 import { ServiceCTA } from "./ServiceCTA";
+import { RelatedServices } from "./RelatedServices";
+import { SectionNav, type SectionLink } from "./SectionNav";
 import { LinkButton } from "@/components/ui/Button";
+import { AdBudgetPlanner } from "./AdBudgetPlanner";
 import { PaidAdsDemo } from "@/components/work/demos/PaidAdsDemo";
 
 /**
@@ -39,7 +39,18 @@ export function ServicePageTemplate({ service }: { service: Service }) {
   const isEditing = service.slug === "video-content";
   const faqs = getFaqs(service.slug);
   const price = getPricing(service.slug);
-  const { prev, next } = getAdjacentServices(service.slug);
+  const gallery = isEditing ? [] : hasLiveWork ? work.slice(1) : work;
+  const sections = [
+    hasLiveWork && { id: "case-studies", label: service.slug === "digital-marketing" ? "Projects" : "Case studies" },
+    service.slug === "paid-advertising" && { id: "demo", label: "Try it" },
+    { id: "included", label: "What’s included" },
+    service.slug === "paid-advertising" && { id: "budget", label: "Plan a budget" },
+    gallery.length > 0 && { id: "work", label: "Work" },
+    price && { id: "pricing", label: "Pricing" },
+    service.processSteps.length > 0 && { id: "process", label: "Process" },
+    reviews.length > 0 && { id: "reviews", label: "Reviews" },
+    faqs.length > 0 && { id: "faqs", label: "FAQs" },
+  ].filter((x): x is SectionLink => Boolean(x));
 
   return (
     <>
@@ -58,7 +69,9 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         cover={hasLiveWork ? undefined : work[0]}
         showVisual={!hasLiveWork}
         workHref={hasLiveWork ? "#case-studies" : "#work"}
+        from={price?.starting}
       />
+      <SectionNav items={sections} />
       <ServiceCaseStudies slug={service.slug} serviceTitle={service.shortTitle} spotlight={hasLiveWork ? work[0] : undefined} />
       {service.slug === "paid-advertising" && (
         <section id="demo" aria-labelledby="ads-demo-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
@@ -81,9 +94,29 @@ export function ServicePageTemplate({ service }: { service: Service }) {
           </div>
         </section>
       )}
+      {service.slug === "paid-advertising" && price && (
+        <section id="budget" aria-labelledby="budget-title" className="section-tight border-t border-line">
+          <div className="wrap-wide">
+            <h2 id="budget-title" className="t-h2 max-w-[20ch]">What would your ads need to earn?</h2>
+            <p className="t-body mb-8 mt-4 max-w-[62ch]">Set your own numbers to find the point where a month of ads pays for itself, before you spend anything.</p>
+            <AdBudgetPlanner plans={price.monthly} />
+          </div>
+        </section>
+      )}
+      {service.slug === "ecommerce-solutions" && (
+        <section aria-labelledby="shop-demo-title" className="section-tight border-t border-line">
+          <div className="wrap-wide grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
+            <div>
+              <h2 id="shop-demo-title" className="t-h3">See how an ad becomes an order.</h2>
+              <p className="t-body mt-3">Shop the Aurelle campaign yourself: fill a bag, walk away, and see what brings you back.</p>
+            </div>
+            <LinkButton href="/work/aurelle#demo" arrow location="ecommerce-demo" className="max-sm:w-full">Try the shopping demo</LinkButton>
+          </div>
+        </section>
+      )}
       <ServiceExtras slug={service.slug} />
       <ToolLogos slug={service.slug} />
-      {!isEditing && <WorkGallery images={hasLiveWork ? work.slice(1) : work} serviceTitle={service.title} projects={projectsForService(service.slug)} />}
+      {!isEditing && <WorkGallery images={gallery} serviceTitle={service.title} projects={projectsForService(service.slug)} />}
       {price && <ServicePricing pricing={price} slug={service.slug} serviceTitle={service.shortTitle} />}
       {service.processSteps.length > 0 && <ProcessSteps steps={service.processSteps} />}
       <WhatToExpect />
@@ -94,27 +127,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         </ServiceSection>
       )}
       <ServiceCTA service={service} />
-
-      <nav aria-label="Other services" className="border-t border-line">
-        <div className="wrap-wide grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-          {[
-            { dir: "Previous service", s: prev },
-            { dir: "Next service", s: next },
-          ].map(({ dir, s }, i) => (
-            <Link
-              key={dir}
-              href={`/services/${s.slug}`}
-              className="arrow-host group flex items-center justify-between gap-6 py-8 transition-colors hover:text-accent-bright sm:px-8 sm:first:pl-0 sm:last:pr-0"
-            >
-              <span>
-                <span className="t-caption block">{dir}</span>
-                <span className="t-h4 mt-1 block">{s.title}</span>
-              </span>
-              <ArrowRight className={i === 0 ? "rotate-180" : undefined} />
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <RelatedServices slug={service.slug} />
     </>
   );
 }

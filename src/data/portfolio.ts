@@ -51,7 +51,7 @@ export interface PortfolioProject {
   featured?: boolean;
   /** Full case study write up (see caseStudies.ts). */
   caseStudy?: CaseStudy;
-  /** Marketing client campaign. Figures stay hidden and the page noindexed until results are confirmed. */
+  /** Marketing demonstration project (fictional brand). Labelled wherever it appears. */
   demo?: MarketingCaseStudy;
 }
 
@@ -137,7 +137,7 @@ export const portfolio: PortfolioProject[] = [
     title: "Zinff Optical",
     category: "ecommerce",
     kind: "project",
-    summary: "Price led eyewear store selling prescription glasses online from $9.",
+    summary: "Price led eyewear store selling prescription glasses online, with frames from $9.",
     liveUrl: caseStudies["zinff"]!.liveUrl,
     caseStudy: caseStudies["zinff"],
     media: [{ type: "image", src: `/work/case-studies/zinff/still-1.jpg`, alt: "Zinff Optical website", width: 1920, height: 1200 }],

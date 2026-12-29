@@ -105,7 +105,16 @@ export function Assistant() {
   useEffect(() => {
     if (!bubble) return;
     const t = setTimeout(() => setBubble(null), BUBBLE_MS);
-    return () => clearTimeout(t);
+    // It gives way as soon as the visitor moves on, so it never sits over what they are reading.
+    const from = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - from) > 120) setBubble(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [bubble]);
 
   // Eyes and head follow the cursor, finger and scroll. Writes CSS variables only, at most once per frame.

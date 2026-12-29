@@ -12,7 +12,6 @@
 .as-fab:active { scale: .94; }
 .as-fab:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
 @keyframes as-arrive { from { opacity: 0; transform: translateY(14px) scale(.8); } to { opacity: 1; transform: none; } }
-@media (max-width: 767px) { .consent-open .as-fab, .consent-open .as-bubble { opacity: 0; pointer-events: none; animation: none; } }
 
 .rb { width: 100%; height: 100%; overflow: visible; }
 .rb-head { transform: translate(calc(var(--look-x) * 1.5px), calc(var(--look-y) * 1.5px)) rotate(calc(var(--look-x) * 6deg)); transform-origin: 40px 62px; transition: transform .3s var(--ease-out); }

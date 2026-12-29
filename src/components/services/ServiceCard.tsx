@@ -12,7 +12,7 @@ import { ArrowRight } from "@/components/ui/Icons";
  * H02 service card. The whole card is the hit area (stretched link on the title), so the accessible
  * name stays short while touch targets stay large. Coming-soon renders as a plain, non-interactive card.
  */
-export function ServiceCard({ service, className }: { service: Service; className?: string }) {
+export function ServiceCard({ service, from, className }: { service: Service; from?: { price: number; label: string }; className?: string }) {
   if (service.status !== "published") {
     return (
       <div
@@ -54,6 +54,7 @@ export function ServiceCard({ service, className }: { service: Service; classNam
           <span>{service.bestFor}</span>
         </p>
       )}
+      {from && <p className="mt-3 text-sm text-muted sm:mt-4">{from.label} from ${from.price}</p>}
       <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold sm:mt-6" aria-hidden="true">
         {service.cta ?? "Explore service"} <ArrowRight size={16} />
       </span>

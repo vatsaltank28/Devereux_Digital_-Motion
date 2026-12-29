@@ -7,7 +7,7 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 export const metadata: Metadata = buildMetadata({
   title: "Services",
   description:
-    "Web design and development, digital marketing, paid advertising, ecommerce, video and content, AI agents and business automation, and branding from Devereux Digitals.",
+    "Web design and development, digital marketing, paid advertising, ecommerce, video, AI automation and branding from one team at Devereux Digitals.",
   path: "/services",
 });
 
@@ -20,8 +20,9 @@ export default function ServicesIndexPage() {
         description="Choose a service to see what we deliver, how we work and how to get started. Each one is run by the same team, to the same standard."
         trail={[{ name: "Home", href: "/" }, { name: "Services" }]}
       />
-      <section aria-label="All services" className="pb-[var(--section-y)]">
+      <section aria-labelledby="all-services-title" className="pb-[var(--section-y)]">
         <div className="wrap-wide">
+          <h2 id="all-services-title" className="sr-only">All services</h2>
           <ServiceCardGrid />
         </div>
       </section>

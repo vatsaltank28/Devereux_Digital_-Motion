@@ -15,7 +15,7 @@ export function Breadcrumbs({ trail }: { trail: Crumb[] }) {
           return (
             <li key={crumb.name} className="flex items-center gap-2">
               {crumb.href && !last ? (
-                <Link href={crumb.href} className="link-quiet">
+                <Link href={crumb.href} className="link-quiet -my-1 py-1">
                   {crumb.name}
                 </Link>
               ) : (

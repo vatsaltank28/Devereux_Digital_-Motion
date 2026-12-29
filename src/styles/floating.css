@@ -1,0 +1,39 @@
+/* Where the floating buttons go so they never sit on words or controls (components/layout/FloatingSpace.tsx). */
+
+/* ── WhatsApp ── */
+.wa-fab { position: fixed; z-index: 50; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: #25d366; color: #fff; border: 2px solid rgba(255,255,255,.18); box-shadow: 0 8px 28px -6px rgba(37,211,102,.55); transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s; }
+.wa-fab:hover { transform: scale(1.06); box-shadow: 0 10px 34px -6px rgba(37,211,102,.7); }
+@media (min-width: 768px) { .wa-fab { width: 3.75rem; height: 3.75rem; right: 1.5rem; bottom: 1.5rem; } }
+
+/* ── From 1024px: shrink into the page margin while something is underneath. Pointing or tabbing to one brings it back. ── */
+@media (min-width: 1024px) {
+  .wa-fab, .as-fab, .to-top { transform-origin: 100% 50%; transition: translate .28s var(--ease-out), scale .28s var(--ease-out), transform .2s var(--ease-out), box-shadow .2s, opacity .2s, border-color .2s, color .2s; }
+  .to-top { left: auto; right: 1.95rem; margin: 0; bottom: 11.1rem; }
+  .wa-fab[data-tuck]:not(:hover, :focus-visible) { translate: calc(1.5rem - 4px) 0; scale: var(--fit, .7); }
+  .as-fab[data-tuck]:not(:hover, :focus-visible) { translate: calc(1.25rem - 4px) 0; scale: var(--fit, .7); }
+  .to-top[data-tuck]:not(:hover, :focus-visible) { translate: calc(1.95rem - 4px) 0; scale: var(--fit, .8); }
+  .wa-fab[data-tuck]:not(:hover, :focus-visible) .wa-ring { display: none; }
+}
+
+/* ── Below 1024px: one solid bar. The page scrolls behind it, as it does behind the header. ── */
+@media (max-width: 1023px) {
+  :root { --dock-pad: max(.5rem, env(safe-area-inset-bottom)); --dock-h: calc(3rem + .5rem + var(--dock-pad)); }
+  html { scroll-padding-bottom: calc(var(--dock-h) + 1rem); }
+  .site-footer { padding-bottom: var(--dock-h); }
+
+  .pr-root::before { content: ""; position: fixed; z-index: 49; left: 0; right: 0; bottom: 0; height: var(--dock-h); border-top: 1px solid var(--color-border-strong); background: var(--color-bg); }
+  .pr-tab { height: 3rem; bottom: var(--dock-pad); left: max(.75rem, env(safe-area-inset-left)); padding: 0 1.25rem; border-left: 1px solid rgb(255 255 255 / .3); border-radius: 999px; font-size: 1rem; box-shadow: none; }
+  .wa-fab { width: 3rem; height: 3rem; right: max(.75rem, env(safe-area-inset-right)); bottom: var(--dock-pad); box-shadow: none; }
+  .wa-fab .wa-ring { display: none; }
+  .as-root { --as-size: 3rem; --as-right: max(.75rem, env(safe-area-inset-right)); }
+  .as-fab { right: calc(var(--as-right) + 3.6rem); bottom: var(--dock-pad); filter: none; }
+  .as-bubble { right: var(--as-right); bottom: calc(var(--dock-h) + .75rem); max-width: min(17rem, calc(100vw - 2rem)); }
+  .to-top { left: auto; right: calc(max(.75rem, env(safe-area-inset-right)) + 7.2rem); margin: 0; bottom: var(--dock-pad); z-index: 50; width: 3rem; height: 3rem; box-shadow: none; }
+
+  .pr-root::before, .pr-tab, .wa-fab, .as-fab, .as-bubble, .to-top { transition: translate .28s var(--ease-out), visibility .28s, transform .2s var(--ease-out); }
+  /* Away while reading down or typing, but never while the keyboard focus is on one of the buttons. */
+  html:is([data-dock-away], [data-typing], .consent-open):not(:has(:is(.pr-tab, .wa-fab, .as-fab, .to-top):focus-visible)) :is(.pr-tab, .wa-fab, .as-fab, .as-bubble, .to-top) { translate: 0 8rem; }
+  html:is([data-dock-away], [data-typing], .consent-open):not(:has(:is(.pr-tab, .wa-fab, .as-fab, .to-top):focus-visible)) .pr-root:not(.is-open)::before { translate: 0 8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .pr-root::before, .pr-tab, .wa-fab, .as-fab, .as-bubble, .to-top { transition: none !important; } }
+@media print { .pr-root, .wa-fab, .as-root, .to-top { display: none; } }

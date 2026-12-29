@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = getProject(slug);
   if (!p) return {};
   if (p.demo) {
-    return buildMetadata({ title: `${p.title} Case Study | ${p.demo.categoryName}`, description: p.demo.headline, path: `/work/${p.slug}`, noindex: !p.demo.resultsConfirmed });
+    return buildMetadata({ title: `${p.title} Demo Project | ${p.demo.categoryName}`, description: `Illustrative demonstration project. ${p.demo.headline} ${p.demo.campaignType} with an interactive demo.`, path: `/work/${p.slug}` });
   }
   const cover = p.media[0];
   const img = coverImage(cover);
@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
             { name: p.title, path: `/work/${p.slug}` },
           ])}
         />
-        <CaseStudyView p={p} cs={p.caseStudy} prev={prev} next={next} />
+        <CaseStudyView p={p} cs={p.caseStudy} service={serviceSlug} prev={prev} next={next} />
         <FinalCTA service={serviceSlug || undefined} location={`project-cta:${p.slug}`} />
       </>
     );

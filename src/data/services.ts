@@ -444,10 +444,3 @@ export const comingSoonServices = services.filter((s) => s.status === "coming-so
 export function getService(slug: string): Service | undefined {
   return publishedServices.find((s) => s.slug === slug);
 }
-
-export function getAdjacentServices(slug: string): { prev: Service; next: Service } {
-  const i = publishedServices.findIndex((s) => s.slug === slug);
-  const prev = publishedServices[(i - 1 + publishedServices.length) % publishedServices.length]!;
-  const next = publishedServices[(i + 1) % publishedServices.length]!;
-  return { prev, next };
-}

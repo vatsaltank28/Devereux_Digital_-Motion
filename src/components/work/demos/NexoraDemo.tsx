@@ -55,7 +55,7 @@ export function NexoraDemo({ onRestart }: DemoProps) {
 
   const hints = [
     left ? "The visitor left, so Nexora follows up. Click the reminder ad." : "Pick a channel, then click the ad.",
-    "Start the trial, or leave and see how the campaign brings you back.",
+    registered ? "This person has already signed up. Continue from the First tasks tab." : "Start the trial, or leave and see how the campaign brings you back.",
     part === 1 ? "Step 1 of 2. Continue with the sample email." : "Step 2 of 2. Choose a team type.",
     activated ? "All three done. This user is activated." : "Add a task, tick one off and invite a teammate.",
     paid ? "That is the full journey, from ad to subscriber." : "The trial is ending. Choose a plan to upgrade.",
@@ -103,7 +103,7 @@ export function NexoraDemo({ onRestart }: DemoProps) {
           <p>Plan projects, share tasks and see what is due today, without the spreadsheet.</p>
           <div className="md-row">
             <button type="button" onClick={() => { note({ icon: "lead", text: "Trial started" }); go(2); }} className="md-btn">Start free trial</button>
-            {!left && <button type="button" onClick={leave} className="md-btn is-quiet">Leave the page</button>}
+            {!left && !registered && <button type="button" onClick={leave} className="md-btn is-quiet">Leave the page</button>}
           </div>
           <ul className="md-ticks"><li>14 day trial</li><li>No card needed</li><li>Two step sign up</li></ul>
         </div>

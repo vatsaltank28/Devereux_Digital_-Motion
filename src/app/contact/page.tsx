@@ -29,7 +29,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <div className="relative isolate overflow-hidden pb-[var(--section-y)] pt-[calc(var(--header-h)+2rem)] sm:pt-[calc(var(--header-h)+3rem)]">
       <div className="hero-atmosphere absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
-      <div className="wrap-wide grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div className="wrap-wide grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14">
         <div className="lg:col-span-5">
           <div className="mb-8">
             <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Contact" }]} />
@@ -42,7 +42,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             Tell us what you’re looking to achieve. Whether it’s a new digital project, a growth campaign or something entirely different, we’ll help you find the right solution.
           </p>
 
-          <div className="hero-rise mt-10" style={{ animationDelay: "0.5s" }}>
+        </div>
+
+        <div className="max-lg:order-last lg:col-span-5 lg:col-start-1 lg:row-start-2">
+          <div>
             <h2 className="t-h4">What happens next</h2>
             <ol className="mt-5 border-y border-line">
               {nextSteps.map((st, i) => (
@@ -64,7 +67,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           </div>
         </div>
 
-        <div id="enquiry-form" className="scroll-mt-[calc(var(--header-h)+1rem)] lg:col-span-7">
+        <div id="enquiry-form" className="scroll-mt-[calc(var(--header-h)+1rem)] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
           <ProjectEnquiryForm defaultService={service} selectedPackage={pkg} selectedAddOns={addons} fromStudio={one(params.from) === "studio"} />
         </div>
       </div>

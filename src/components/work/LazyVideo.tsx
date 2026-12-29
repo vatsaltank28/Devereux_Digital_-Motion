@@ -15,10 +15,17 @@ export function LazyVideo({ src, poster, label }: { src: string; poster: string;
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
   const [manual, setManual] = useState(false);
+  const [ask, setAsk] = useState(false);
 
   useEffect(() => {
     const el = box.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The walkthroughs are 1 to 3 MB, so visitors who are saving data, or on a slow connection, choose to play them.
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (net?.saveData || /2g|3g/.test(net?.effectiveType ?? "")) {
+      const t = setTimeout(() => setAsk(true), 0);
+      return () => clearTimeout(t);
+    }
     // The frame is usually on screen at load, so never start the MP4 during page start up: wait for
     // the load event, then an idle slot (+ a short settle delay). The poster covers that gap, and
     // video download/decode no longer competes with hydration or the first interaction.
@@ -82,7 +89,7 @@ export function LazyVideo({ src, poster, label }: { src: string; poster: string;
         />
       )}
       {!load && !manual && (
-        <button type="button" onClick={() => setManual(true)} className="absolute inset-0 hidden place-items-center motion-reduce:grid" aria-label={`Play: ${label}`}>
+        <button type="button" onClick={() => setManual(true)} className={`absolute inset-0 place-items-center ${ask ? "grid" : "hidden motion-reduce:grid"}`} aria-label={`Play: ${label}`}>
           <span className="grid size-14 place-items-center rounded-full bg-black/60 text-white">▶</span>
         </button>
       )}

@@ -4,12 +4,13 @@ import { PageHero } from "@/components/ui/PageHero";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Suspense } from "react";
 import { WorkGrid, WorkGridView } from "@/components/work/WorkGrid";
+import { DemoIndex } from "@/components/work/DemoIndex";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
 export const metadata: Metadata = buildMetadata({
   title: "Our Work: Websites, Stores, Automation & Brands",
   description:
-    "Selected work from Devereux Digitals across web design, ecommerce, AI automation, branding and marketing. Browse by category and open any project for the full gallery.",
+    "Selected work from Devereux Digitals across web design, ecommerce, AI automation, branding and marketing. Open any project for the full story.",
   path: "/work",
 });
 
@@ -20,7 +21,7 @@ export default function WorkPage() {
       <PageHero
         label="Selected work"
         title="Ideas brought to life."
-        description="A selection of digital experiences, creative projects and business solutions we’ve delivered. Filter by category and open any project for the full gallery."
+        description="A selection of digital experiences, creative projects and business solutions we’ve delivered. Marketing projects marked as demonstrations use fictional brands. Filter by category and open any project for the full gallery."
         trail={[{ name: "Home", href: "/" }, { name: "Work" }]}
       />
       <section aria-label="Projects" className="pb-[var(--section-y)]">
@@ -31,6 +32,7 @@ export default function WorkPage() {
           </Suspense>
         </div>
       </section>
+      <DemoIndex />
       <FinalCTA
         heading="Have something worth bringing to the market?"
         description="Whether you’re launching a new product, growing a business, promoting software or building an online community, let’s develop a marketing strategy around your goals."

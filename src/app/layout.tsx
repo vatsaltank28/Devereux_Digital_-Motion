@@ -50,6 +50,7 @@ export const viewport: Viewport = {
 };
 
 import { JsFlag } from "@/components/layout/JsFlag";
+import { FloatingSpace } from "@/components/layout/FloatingSpace";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { DeferredUI } from "@/components/layout/DeferredUI";
 import { ProposalWidget } from "@/components/proposal/ProposalWidget";
@@ -125,6 +126,7 @@ gtag('config', 'G-7BM1XJJ4K6');
         <WhatsAppButton />
         <DeferredUI />
         <ProposalWidget />
+        <FloatingSpace />
         <TrustpilotScript />
         <script
           type="application/ld+json"

@@ -1,8 +1,9 @@
 /**
  * Privacy-conscious analytics hook (PRD §3.2).
  *
- * No provider is bundled, the client must approve one first. Events are pushed to
- * `window.dataLayer` (compatible with GTM/GA4/Plausible-via-GTM) and dispatched as a
+ * Google Analytics 4 receives page views only. Its gtag.js tag ignores these events, because it reads calls to `gtag()` and
+ * not plain objects (connecting them needs approval). Events are pushed to
+ * `window.dataLayer` (the format Google Tag Manager reads) and dispatched as a
  * DOM `CustomEvent` so any approved provider can subscribe later.
  *
  * Rules: never pass form field VALUES; slugs, locations and field NAMES only.
@@ -24,7 +25,10 @@ export type AnalyticsEvent =
   | "assistant_open"
   | "assistant_topic"
   | "studio_start"
-  | "studio_step";
+  | "studio_step"
+  | "demo_start"
+  | "demo_complete"
+  | "planner_use";
 
 type Props = Record<string, string | number | boolean | undefined>;
 

@@ -288,6 +288,7 @@ export function ProjectEnquiryForm({
         value={values[name] as string}
         onChange={onChange}
         onBlur={onBlur}
+        aria-required={name === "name" || name === "email" || undefined}
         aria-invalid={Boolean(errors[name])}
         aria-describedby={describe(name)}
         className="field-input"
@@ -298,7 +299,7 @@ export function ProjectEnquiryForm({
   );
 
   const chips = (name: "budget" | "timeline" | "contactPref", label: string, options: string[]) => (
-    <div className="field" role="radiogroup" aria-labelledby={id(`${name}-label`)} aria-describedby={describe(name)}>
+    <div className="field" role="radiogroup" aria-required={name !== "budget" || undefined} aria-labelledby={id(`${name}-label`)} aria-describedby={describe(name)}>
       <p id={id(`${name}-label`)} className="field-label">
         {label}
       </p>
@@ -530,7 +531,7 @@ export function ProjectEnquiryForm({
 
       <div className="field border-t border-line pt-7">
         <label className="flex cursor-pointer items-start gap-3.5 text-[0.95rem] leading-snug text-muted">
-          <input name="consent" type="checkbox" checked={values.consent} onChange={onChange} aria-invalid={Boolean(errors.consent)} aria-describedby={describe("consent")} className="peer sr-only" />
+          <input name="consent" type="checkbox" aria-required="true" checked={values.consent} onChange={onChange} aria-invalid={Boolean(errors.consent)} aria-describedby={describe("consent")} className="peer sr-only" />
           <span
             aria-hidden="true"
             className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border border-line-strong bg-bg text-transparent transition-colors peer-checked:border-accent peer-checked:bg-accent peer-checked:text-[var(--color-on-accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-bright"

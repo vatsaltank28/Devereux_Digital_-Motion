@@ -32,6 +32,8 @@ export function VortexDemo({ onRestart }: DemoProps) {
   const reduced = usePrefersReducedMotion();
   const [clip, setClip] = useState<Clip>("Event highlights");
   const [on, setOn] = useState<string[]>(["TikTok", "YouTube creators"]);
+  /** What was last launched. Results always belong to it, not to choices made since. */
+  const [live, setLive] = useState<{ clip: Clip; on: string[] }>({ clip: "Event highlights", on: [] });
   const [tick, setTick] = useState(0);
   const [role, setRole] = useState<(typeof ROLES)[number] | null>(null);
   const [text, setText] = useState("");
@@ -39,10 +41,10 @@ export function VortexDemo({ onRestart }: DemoProps) {
   const [vote, setVote] = useState<number | null>(null);
   const [going, setGoing] = useState(false);
 
-  const r = RESPONSE[clip];
+  const r = RESPONSE[live.clip];
   const t = reduced ? TICKS : tick;
   const running = step === 1 && t < TICKS;
-  const rows = CHANNELS.filter((c) => on.includes(c.name)).map((c) => ({ ...c, joins: Math.round(c.base * r.pull * (t / TICKS)) }));
+  const rows = CHANNELS.filter((c) => live.on.includes(c.name)).map((c) => ({ ...c, joins: Math.round(c.base * r.pull * (t / TICKS)) }));
   const total = rows.reduce((n, c) => n + c.joins, 0);
   const said = chat.some((m) => m.who === "You");
   const member = going ? 3 : role && said ? 2 : j.reached >= 3 ? 1 : 0;
@@ -55,6 +57,7 @@ export function VortexDemo({ onRestart }: DemoProps) {
 
   const launch = () => {
     setTick(0);
+    setLive({ clip, on });
     note({ icon: "launch", text: `Campaign live: ${clip.toLowerCase()}` }, { icon: "link", text: "Tracked invite link made for each channel" });
     go(1);
   };
@@ -115,7 +118,7 @@ export function VortexDemo({ onRestart }: DemoProps) {
 
       {step === 1 && (
         <div className="md-stack">
-          <h3>{running ? "Members joining" : "First week result"}</h3>
+          <h3>{running ? "Members joining" : `First week: ${live.clip.toLowerCase()}`}</h3>
           <ul className="md-bars">
             {rows.map((c) => (
               <li key={c.name}><span>{c.name}<b>{c.joins}</b></span><i style={{ transform: `scaleX(${c.joins / 550})` }} /></li>

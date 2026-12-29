@@ -1,9 +1,9 @@
 /**
- * MARKETING CLIENT PROJECTS.
+ * MARKETING DEMONSTRATION PROJECTS.
  *
- * Results supplied and confirmed by the clients (24 Nov 2026). Figures display when `resultsConfirmed` is
- * true. For a new project, add its real `tiles`, `moreMetrics`, `budget` and `impact` before enabling it.
- * CAMPAIGN_METRICS_PREVIEW=1 shows unconfirmed figures for local review only.
+ * The client's own brief ("Devereux Digitals Marketing Works.pdf") says all four brands are fictional, that every figure is
+ * illustrative, and that each project page must show an "Illustrative Demonstration Project" label. The label follows
+ * `resultsConfirmed`: set it to true only with written confirmation from a real client.
  */
 
 export interface Metric {
@@ -37,8 +37,9 @@ export interface MarketingCaseStudy {
   /** Remaining metrics, collapsed by default to keep the page short. */
   moreMetrics: Metric[];
   impact: string;
-  /** Qualitative result shown until the client's figures are confirmed. */
+  /** Plain summary, shown in place of `impact` while the figures are illustrative. */
   outcome: string;
+  /** False = demonstration project: labelled as such, with the figures in `HELD` left off the page. */
   resultsConfirmed: boolean;
   cta: { title: string; body: string };
   service: string;
@@ -115,7 +116,7 @@ export const marketingCaseStudies = {
     },
     service: "digital-marketing",
     outcome: "A structured acquisition funnel connecting advertising with registrations, user activation and paid subscriptions.",
-    resultsConfirmed: true,
+    resultsConfirmed: false,
   },
   aurelle: {
     headline: "Turning product visibility into measurable ecommerce sales.",
@@ -187,7 +188,7 @@ export const marketingCaseStudies = {
     },
     service: "paid-advertising",
     outcome: "A clearer path from product discovery to purchase, supported by structured prospecting, retargeting and purchase tracking.",
-    resultsConfirmed: true,
+    resultsConfirmed: false,
   },
   "vortex-hub": {
     headline: "Turning community visibility into new, active members.",
@@ -259,7 +260,7 @@ export const marketingCaseStudies = {
     },
     service: "digital-marketing",
     outcome: "A more measurable community growth process, with onboarding, activation and retention tracked alongside new members.",
-    resultsConfirmed: true,
+    resultsConfirmed: false,
   },
   "stratford-consulting": {
     headline: "Turning targeted business traffic into qualified client opportunities.",
@@ -333,8 +334,21 @@ export const marketingCaseStudies = {
     },
     service: "paid-advertising",
     outcome: "A structured lead generation process connecting high intent search with clearer messaging and a better enquiry journey.",
-    resultsConfirmed: true,
+    resultsConfirmed: false,
   },
 } satisfies Record<string, MarketingCaseStudy>;
 
-export const showCampaignMetrics = (cs: MarketingCaseStudy) => cs.resultsConfirmed || process.env.CAMPAIGN_METRICS_PREVIEW === "1";
+export const isDemonstration = (cs: MarketingCaseStudy) => !cs.resultsConfirmed;
+
+/**
+ * Not shown while the figures are illustrative: return multiples, and "monthly" rows whose value is really a weekly average
+ * (Stratford, total divided by 10 weeks) or treats six weeks as two months (Aurelle). The data itself is unchanged.
+ */
+const HELD = /^Return on ad spend|^Monthly (orders|revenue|enquiries)$|^New clients per month$/;
+
+/** The figures a page may show. A held headline tile is replaced by the next metric, so the grid stays full. */
+export function shownFigures(cs: MarketingCaseStudy) {
+  const ok = (m: { label: string }) => !isDemonstration(cs) || !HELD.test(m.label);
+  const metrics = [...cs.tiles.filter(ok), ...cs.moreMetrics.filter(ok)];
+  return { tiles: metrics.slice(0, cs.tiles.length), moreMetrics: metrics.slice(cs.tiles.length), beforeAfter: cs.beforeAfter.filter(ok) };
+}

@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { coverImage, demoProjects } from "@/data/portfolio";
-import { showCampaignMetrics } from "@/data/marketingCaseStudies";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 
-/** Marketing client projects on the Digital & Sales Marketing page. Figures appear only once confirmed. */
+/** Marketing client projects on the Digital & Sales Marketing page. Demonstration projects, so no result figures here. */
 export function MarketingShowcase() {
   return (
     <section id="marketing-campaigns" aria-labelledby="marketing-showcase-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
@@ -24,14 +23,8 @@ export function MarketingShowcase() {
                   <span className="mk-card-img">
                     <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(max-width: 1099px) 46vw, 23vw" className="h-full w-full object-cover" />
                   </span>
-                  {showCampaignMetrics(cs) && (
-                    <>
-                      <span className="mk-card-value">{cs.tiles[0].value}</span>
-                      <span className="mk-card-label">{cs.tiles[0].label}</span>
-                    </>
-                  )}
                   <span className="mk-card-name">{p.title}</span>
-                  <span className="mk-card-cat">{cs.categoryName}</span>
+                  <span className="mk-card-cat">{cs.categoryName}, demonstration project</span>
                 </Link>
               </li>
             );

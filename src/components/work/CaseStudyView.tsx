@@ -44,7 +44,7 @@ function ShotButton({ dir, s, className, sizes, imgClass, caption }: { dir: stri
 }
 
 /** Full case study layout (reference: Acceltor case studies). Compact on phones: short sections, swipeable gallery. */
-export function CaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: CaseStudy; prev?: PortfolioProject; next?: PortfolioProject }) {
+export function CaseStudyView({ p, cs, service, prev, next }: { p: PortfolioProject; cs: CaseStudy; service?: string; prev?: PortfolioProject; next?: PortfolioProject }) {
   const dir = cs.video.file.replace(/\/[^/]+$/, "");
   const edgeShot = cs.shots[cs.edge.image - 1] ?? cs.shots[0]!;
 
@@ -60,7 +60,7 @@ export function CaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: 
               <p className="t-body mt-3 max-w-[46ch]">{p.summary}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <External href={cs.liveUrl} className="btn btn-primary max-sm:flex-1">Visit live website</External>
-                <LinkButton href="/contact" variant="secondary" location={`case-study-hero:${p.slug}`} className="max-sm:flex-1">
+                <LinkButton href={service ? `/contact?service=${service}` : "/contact"} variant="secondary" location={`case-study-hero:${p.slug}`} className="max-sm:flex-1">
                   Start a similar project
                 </LinkButton>
               </div>
@@ -90,12 +90,12 @@ export function CaseStudyView({ p, cs, prev, next }: { p: PortfolioProject; cs: 
             {cs.embeddable ? (
               <>
                 <span>Recorded walkthrough. The real, interactive website is embedded further down this page.</span>
-                <a href="#live-preview" className="link-arrow text-sm">Jump to live preview</a>
+                <a href="#live-preview" className="link-arrow inline-flex min-h-11 items-center text-sm">Jump to live preview</a>
               </>
             ) : (
               <>
                 <span>Recorded walkthrough. {cs.domain} does not allow other sites to embed it, so explore the live site in a new tab.</span>
-                <External href={cs.liveUrl} className="link-arrow text-sm">Open {cs.domain}</External>
+                <External href={cs.liveUrl} className="link-arrow inline-flex min-h-11 items-center text-sm">Open {cs.domain}</External>
               </>
             )}
           </div>

@@ -106,8 +106,6 @@
 .ck-btn-ghost:hover { border-color: var(--color-text); }
 .ck-btn-solid { background: var(--color-accent); color: var(--color-on-accent); }
 .ck-btn-solid:hover { background: color-mix(in srgb, var(--color-accent) 86%, #000); }
-.consent-open .wa-fab { opacity: 0; pointer-events: none; }
-@media (min-width: 768px) { .consent-open .wa-fab { opacity: 1; pointer-events: auto; } }
 
 /* Desktop navigation + Services mega menu */
 .dnav { display: none; }
@@ -402,7 +400,7 @@
 .lp-url { display: inline-flex; align-items: center; gap: .4rem; min-width: 0; flex: 1; padding: .35rem .75rem; border-radius: 999px; background: var(--color-bg);
   font-size: .8rem; color: var(--color-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lp-live { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--color-success); background: color-mix(in srgb, var(--color-success) 14%, transparent); }
+  color: var(--color-success); background: color-mix(in srgb, var(--color-success) 9%, transparent); }
 .lp-live span { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: lp-pulse 1.6s ease-in-out infinite; }
 @keyframes lp-pulse { 50% { opacity: .35; } }
 .lp-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-bg); }
@@ -474,7 +472,7 @@
 .tp-cards { display: grid; gap: 1rem; }
 .tp-cards-home { grid-template-columns: 1fr; }
 @media (min-width: 48rem) { .tp-cards-home, .tp-cards-page { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tp-source { display: inline-flex; flex: none; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; color: var(--color-text-muted); }
+.tp-source { display: inline-flex; flex: none; align-items: center; min-height: 2rem; gap: .35rem; font-size: .8rem; font-weight: 600; color: var(--color-text-muted); }
 .tp-source:hover { color: var(--color-text); }
 .tp-source:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; border-radius: .25rem; }
 .tp-attrib { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1.25rem; }
