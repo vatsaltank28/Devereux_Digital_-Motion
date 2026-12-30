@@ -174,7 +174,7 @@ const topics: Topic[] = [
   {
     id: "about",
     terms: ["about us", "about you", "about devereux", "about company", "about page", "founder", "ceo", "owner", "team", "company", "agency", "who is behind"],
-    answer: { text: ["Devereux Digitals is a digital solutions agency for businesses, brands, creators and digital platforms. Our team page introduces the founder and the standards we work to."], links: [{ label: "Meet the team", href: "/team" }, link.work] },
+    answer: { text: ["Devereux Digitals is a digital solutions agency for businesses, brands, creators and digital platforms. Our team page introduces our people and the standards we work to."], links: [{ label: "Meet the team", href: "/team" }, link.work] },
   },
   {
     id: "careers",

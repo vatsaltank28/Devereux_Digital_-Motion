@@ -6,7 +6,7 @@
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? "playwright");
 const BASE = process.env.BASE_URL ?? "http://localhost:3210";
-const paths = [...(await (await fetch(BASE + "/sitemap.xml")).text()).matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/").concat("/team", "/careers", "/partners");
+const paths = [...(await (await fetch(BASE + "/sitemap.xml")).text()).matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/").concat("/careers", "/partners");
 const ONLY = process.env.SIZES?.split(",");
 const SIZES = { desktop: [1920, 1080], laptop: [1366, 768], tablet: [820, 1180], "large phone": [430, 932], "small phone": [360, 640] };
 const browser = await chromium.launch({ channel: process.env.CHANNEL ?? "chrome" }); const found = {}; let n = 0;

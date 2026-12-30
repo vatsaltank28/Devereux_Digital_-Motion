@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { buildMetadata } from "@/lib/seo";
-import { team, type TeamMember } from "@/data/team";
+import { initials, team, type TeamMember } from "@/data/team";
 import { PageHero } from "@/components/ui/PageHero";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { FinalCTA } from "@/components/home/FinalCTA";
@@ -12,7 +12,6 @@ export const metadata: Metadata = buildMetadata({
   title: "Meet the Team",
   description: "Meet the people behind Devereux Digitals, a digital solutions agency founded by Lorenzo Devereux.",
   path: "/team",
-  noindex: true,
 });
 
 const working = [
@@ -29,28 +28,17 @@ const principles = [
   { title: "Progress", body: "Digital experiences should evolve as businesses, technologies and customer expectations change." },
 ];
 
-function Person({ name, role, photo }: TeamMember) {
+function Person({ name, role, location, photo }: TeamMember) {
   return (
     <li>
       <figure>
         <div className="team-photo">
           {photo
-            ? <Image src={photo} alt={name} fill sizes="(max-width: 640px) 45vw, 20rem" className="object-cover" />
-            : <span aria-hidden="true">{name.split(" ").map((w) => w[0]).join("")}</span>}
+            ? <Image src={photo} alt="" fill sizes="(max-width: 640px) 45vw, 20rem" className="object-cover" />
+            : <span aria-hidden="true">{initials(name)}</span>}
         </div>
-        <figcaption><b>{name}</b><span>{role}</span></figcaption>
+        <figcaption><b>{name}</b>{role && <span>{role}</span>}{location && <small>{location}</small>}</figcaption>
       </figure>
-    </li>
-  );
-}
-
-function OpenSlot() {
-  return (
-    <li>
-      <div className="team-photo is-open">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true"><circle cx="12" cy="8.5" r="4" /><path d="M4 21c.6-4.4 3.8-6.5 8-6.5s7.4 2.1 8 6.5" /></svg>
-      </div>
-      <p className="team-soon">Profile coming soon</p>
     </li>
   );
 }
@@ -67,14 +55,8 @@ export default function TeamPage() {
 
       <section aria-label="Team members" className="section-tight border-t border-line">
         <div className="wrap-wide">
-          {team.map((g) => (
-            <div key={g.title} className="team-group">
-              <h2 className="t-h3">{g.title}</h2>
-              <ul className="team-grid">
-                {g.people.length > 0 ? g.people.map((p) => <Person key={p.name} {...p} />) : [0, 1].map((i) => <OpenSlot key={i} />)}
-              </ul>
-            </div>
-          ))}
+          <h2 className="sr-only">Team members</h2>
+          <ul className="team-grid">{team.map((p) => <Person key={p.name} {...p} />)}</ul>
         </div>
       </section>
 

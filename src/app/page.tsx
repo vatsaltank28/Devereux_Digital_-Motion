@@ -7,20 +7,22 @@ import { FeaturedAi } from "@/components/home/FeaturedAi";
 import { FeaturedWork } from "@/components/home/FeaturedWork";
 import { HomeFAQ } from "@/components/home/HomeFAQ";
 import { BookCall } from "@/components/home/BookCall";
+import { HomeTeam } from "@/components/home/HomeTeam";
 import { PublicReviews } from "@/components/ui/PublicReviews";
 import { FinalCTA } from "@/components/home/FinalCTA";
 
-/** Conversion path: promise, pick a challenge, services, AI, work, client logos, reviews, free call, insights, answers, action. */
+/** Conversion path: promise, client logos, pick a challenge, services, AI, work, reviews, team, free call, insights, answers, action. */
 export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <ClientMarquee />
       <Challenges />
       <Positioning />
       <FeaturedAi />
       <FeaturedWork />
-      <ClientMarquee />
       <PublicReviews featured />
+      <HomeTeam />
       <BookCall />
       <HomeInsights />
       <HomeFAQ />
