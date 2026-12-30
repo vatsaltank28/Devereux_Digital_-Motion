@@ -1,5 +1,6 @@
 import type { Review } from "@/data/reviews";
 import { Lightbox } from "@/components/ui/Lightbox";
+import { QuoteCard } from "@/components/ui/QuoteCard";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SplitHeading } from "@/components/motion/SplitHeading";
@@ -17,59 +18,17 @@ export function Stars({ size = 18 }: { size?: number }) {
   );
 }
 
-function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
-/** One review in the client's prescribed card format: title + 5.0 badge, stars, quote, client, See Chat. */
-export function ReviewCard({ review }: { review: Review }) {
+/** One review in the shared card format, with the original chat where there is one. */
+export function ReviewCard({ review, tone }: { review: Review; tone: number }) {
   return (
-    <figure className={cn("review-card", review.chat && "review-card--proof")}>
-      <div className="flex items-start justify-between gap-4">
-        <p className="font-display text-lg font-semibold">Client Testimonial</p>
-        <span className="review-score">
-          5.0
-          <svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true">
-            <path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.85L10 14.9l-5.25 2.75 1-5.85L1.5 7.7l5.9-.9z" />
-          </svg>
-        </span>
-      </div>
-      <div className="mt-3">
-        <Stars />
-      </div>
-      <blockquote className="mt-5 flex-1 text-[1.06rem] leading-relaxed text-ink">“{review.quote}”</blockquote>
-      <figcaption className="mt-6 flex items-center gap-4 border-t border-line pt-5">
-        <span aria-hidden="true" className="review-avatar">
-          {review.name === "Verified client" ? (
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8">
-              <circle cx="12" cy="8" r="4" />
-              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-            </svg>
-          ) : (
-            initials(review.name)
-          )}
-        </span>
-        <span className="min-w-0">
-          <span className="block font-semibold">{review.name}</span>
-          <span className="block text-sm text-muted">
-            {review.role} · {review.service}
-          </span>
-        </span>
-      </figcaption>
-      <div className="mt-4 flex min-h-6 items-center justify-between text-sm">
-        <span className="text-subtle">{review.chat ? "Verified with chat" : "Client review"}</span>
-        {review.chat && (
-          <Lightbox image={review.chat} label={`See Chat from ${review.name}`} caption="Original client chat" className="review-chat-link">
-            See Chat <span aria-hidden="true">→</span>
-          </Lightbox>
-        )}
-      </div>
-    </figure>
+    <QuoteCard
+      quote={review.quote}
+      name={review.name}
+      role={review.role}
+      location={review.service}
+      tone={tone}
+      action={review.chat && <Lightbox image={review.chat} label={`See Chat from ${review.name}`} caption="Original client chat" className="chat-pill">See Chat <span aria-hidden="true">→</span></Lightbox>}
+    />
   );
 }
 
@@ -104,7 +63,7 @@ export function ReviewWall({ reviews, serviceTitle }: { reviews: Review[]; servi
           {ordered.map((r, i) => (
             <li key={r.name + i} className="flex max-md:w-[86%] max-md:shrink-0 max-md:snap-start">
               <Reveal delay={(i % 3) * 0.07} className="flex w-full">
-                <ReviewCard review={r} />
+                <ReviewCard review={r} tone={i} />
               </Reveal>
             </li>
           ))}

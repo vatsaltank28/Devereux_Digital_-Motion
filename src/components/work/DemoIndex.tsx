@@ -6,7 +6,7 @@ const DEMOS = [
   { href: "/work/nexora#demo", name: "Nexora", part: "Play the new user", text: "Go from a search ad to a free trial, use the product and decide whether to upgrade." },
   { href: "/work/vortex-hub#demo", name: "Vortex Hub", part: "Play the community manager", text: "Choose the clip and channels, launch, then join the server as a new member." },
   { href: "/work/stratford-consulting#demo", name: "Stratford Consulting", part: "Play the prospect", text: "Search, send an enquiry and watch it get scored, followed up and signed." },
-  { href: "/services/paid-advertising#demo", name: "A week of ads", part: "Play the advertiser", text: "Write the ad, win the auction and choose where the budget goes next." },
+  { href: "/services/paid-advertising#demo", name: "A week of ads", part: "Play the advertiser", text: "Pick the better ad, watch the campaign run and move the budget to the winner." },
 ];
 
 /** Every interactive campaign demo in one place. */

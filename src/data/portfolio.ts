@@ -111,6 +111,17 @@ export const portfolio: PortfolioProject[] = [
     featured: true,
   },
   {
+    slug: "cavance",
+    title: "Cavance",
+    category: "web",
+    kind: "project",
+    summary: "Website for an all in one AI workspace that brings chat, image, video, voice and document tools into one account.",
+    liveUrl: caseStudies["cavance"]!.liveUrl,
+    caseStudy: caseStudies["cavance"],
+    media: [{ type: "image", src: `/work/case-studies/cavance/still-1.jpg`, alt: "Cavance website", width: 1920, height: 1200 }],
+    featured: true,
+  },
+  {
     slug: "apparelnbags",
     title: "ApparelnBags",
     category: "ecommerce",

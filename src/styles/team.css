@@ -1,0 +1,17 @@
+/* Team page: people grouped by department, two across on phones and four on desktop. */
+.team-group + .team-group { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .9rem; margin-top: 1.25rem; }
+@media (min-width: 48rem) { .team-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; } }
+.team-photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--color-border-strong); border-radius: var(--radius-card); background: linear-gradient(160deg, color-mix(in srgb, var(--color-accent) 32%, var(--color-surface)), var(--color-surface)); }
+.team-photo > span { font-family: var(--font-display); font-size: clamp(2.75rem, 7vw, 4.5rem); font-weight: 600; letter-spacing: -.04em; }
+.team-photo.is-open { border-style: dashed; background: var(--color-surface); }
+.team-photo.is-open svg { width: 38%; color: var(--color-text-subtle); }
+.team-grid figcaption { display: grid; gap: .15rem; margin-top: .8rem; }
+.team-grid b { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; line-height: 1.25; }
+.team-grid figcaption span { font-size: .93rem; color: var(--color-accent-bright); }
+.team-soon { margin-top: .8rem; font-size: .93rem; color: var(--color-text-muted); }
+.team-cards { display: grid; gap: .9rem; }
+.team-cards > div { padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.team-cards dt { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; }
+.team-cards dd { margin-top: .5rem; line-height: 1.6; color: var(--color-text-muted); }
+@media (min-width: 48rem) { .team-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

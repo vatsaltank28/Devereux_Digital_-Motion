@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
   q(undefined, 2, "How long will my project take?",
     "It depends on scope and on how quickly feedback and content arrive. We confirm a realistic schedule in the written proposal before work begins."),
   q(undefined, 3, "How are projects priced?",
-    "Every project is scoped individually, so we share a tailored proposal rather than a fixed price list. The proposal sets out what is included, what is not, and how payment is structured."),
+    "Our pricing page lists starting prices and monthly packages for every service. Final pricing depends on your scope, so you receive a tailored proposal. It sets out what is included, what is not, and how payment is structured."),
   q(undefined, 4, "Do you work with more than one service at a time?",
     "Yes. Many projects combine services, for example a website with a launch campaign. We can plan them together so the work fits."),
 

@@ -58,8 +58,8 @@ export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: AI_NAV_LABEL, href: "/services/ai-business-solutions" },
   { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "About Us", href: "/about" },
+  { label: "Case Studies", href: "/work" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Meet the Team", href: "/team" },
   { label: "Resources", href: "/resources" },
 ];

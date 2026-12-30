@@ -4,12 +4,13 @@ import { PageHero } from "@/components/ui/PageHero";
 import { TrustBox } from "@/components/trustpilot/TrustBox";
 import { TrustpilotReviewCards } from "@/components/trustpilot/TrustpilotReviewCards";
 import { TrustpilotLink } from "@/components/trustpilot/TrustpilotLink";
+import { FacebookReviews } from "@/components/ui/FacebookReviews";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { FeaturedReview } from "@/components/home/FeaturedReview";
 
 export const metadata: Metadata = buildMetadata({
   title: "Client Reviews",
-  description: "Read independent Trustpilot reviews from clients who have worked with Devereux Digitals on websites, marketing, AI automation and more.",
+  description: "Read public Facebook and Trustpilot reviews from clients who have worked with Devereux Digitals on websites, marketing, AI automation and more.",
   path: "/reviews",
 });
 
@@ -27,6 +28,8 @@ export default function ReviewsPage() {
           <TrustpilotLink className="btn btn-primary btn-sm">Write a review on Trustpilot</TrustpilotLink>
         </div>
       </PageHero>
+
+      <FacebookReviews />
 
       <section aria-labelledby="tp-all-title" className="border-t border-line py-16 sm:py-24">
         <div className="wrap-wide">

@@ -27,6 +27,8 @@ export function ServiceHero({
   from?: { price: number; label: string };
 }) {
   const isEditing = service.slug === "video-content";
+  // These two lead with the Marketing Studio, at the client's request.
+  const studio = service.slug === "digital-marketing" || service.slug === "paid-advertising";
   return (
     <header className="relative isolate overflow-hidden pb-10 pt-[calc(var(--header-h)+1.5rem)] sm:pb-20 sm:pt-[calc(var(--header-h)+4rem)] lg:pb-28">
       <div className="hero-atmosphere absolute inset-0 -z-10 opacity-80" aria-hidden="true" />
@@ -44,6 +46,11 @@ export function ServiceHero({
           <p className="hero-rise t-lead mt-5 md:mt-7" style={{ animationDelay: "0.4s" }}>
             {service.heroDescription}
           </p>
+          {studio && (
+            <div className="hero-rise mt-6" style={{ animationDelay: "0.45s" }}>
+              <LinkButton href="/marketing-studio" arrow location={`service-hero-studio:${service.slug}`} className="btn-studio max-sm:w-full">Build My Marketing Experience</LinkButton>
+            </div>
+          )}
           <p className="hero-rise t-body mt-4 md:mt-5" style={{ animationDelay: "0.5s" }}>
             {service.intro}
           </p>
@@ -55,11 +62,11 @@ export function ServiceHero({
           )}
           <div className="hero-rise mt-7 flex md:mt-9 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4" style={{ animationDelay: "0.62s" }}>
             <Magnet padding={70} magnetStrength={3.5} maxOffset={12} wrapperClassName="max-sm:block max-sm:w-full">
-              <LinkButton href={`/contact?service=${service.slug}`} arrow location={`service-hero:${service.slug}`} className="max-sm:w-full">
+              <LinkButton href={`/contact?service=${service.slug}`} arrow={!studio} variant={studio ? "secondary" : "primary"} location={`service-hero:${service.slug}`} className="max-sm:w-full">
                 {service.cta ?? "Start a Project"}
               </LinkButton>
             </Magnet>
-            {!isEditing && (cover || !showVisual) && (
+            {!isEditing && !studio && (cover || !showVisual) && (
               <LinkButton href={workHref} variant="secondary" location={`service-hero-work:${service.slug}`} className="max-sm:w-full">
                 View Our Work
               </LinkButton>

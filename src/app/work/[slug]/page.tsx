@@ -70,7 +70,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         <JsonLd
           data={breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: "Work", path: "/work" },
+            { name: "Case Studies", path: "/work" },
             { name: p.title, path: `/work/${p.slug}` },
           ])}
         />
@@ -85,13 +85,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Work", path: "/work" },
+          { name: "Case Studies", path: "/work" },
           { name: p.title, path: `/work/${p.slug}` },
         ])}
       />
       <header className="pt-[calc(var(--header-h)+1.5rem)] sm:pt-[calc(var(--header-h)+3rem)]">
         <div className="wrap-wide">
-          <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Work", href: "/work" }, { name: p.title }]} />
+          <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Case Studies", href: "/work" }, { name: p.title }]} />
           <div className="mt-6 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="lg:col-span-8">
               <SectionLabel>{categoryLabel(p.category)}</SectionLabel>

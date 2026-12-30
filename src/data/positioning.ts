@@ -19,7 +19,7 @@ const service = (slug: string, title: string, desc: string): PositioningItem => 
 /** Each group has its own page. */
 export const groupHref = (id: PositioningGroup["id"]) => `/what-we-do/${id}`;
 
-/** Homepage positioning, in the client's order: Automate, Build, Grow. */
+/** Homepage positioning, in the client's order: Automate, Grow, Build. */
 export const positioning: PositioningGroup[] = [
   {
     id: "automate",
@@ -28,16 +28,6 @@ export const positioning: PositioningGroup[] = [
     summary: "AI Agents & Business Automation",
     items: solutionLinks,
     cta: { label: "Explore AI Agents & Business Automation", href: AI_HUB },
-  },
-  {
-    id: "build",
-    title: "Build",
-    description: "Websites and online stores that help businesses establish their digital presence and sell through their own platform.",
-    summary: "Web Design & Development, Ecommerce",
-    items: [
-      service("web-design-development", "Web Design & Development", "A website that explains what you do and makes it easy to get in touch."),
-      service("ecommerce-solutions", "Ecommerce Solutions", "An online store that is simple to shop and simple to manage."),
-    ],
   },
   {
     id: "grow",
@@ -49,6 +39,16 @@ export const positioning: PositioningGroup[] = [
       service("paid-advertising", "Paid Advertising", "Put your offer in front of new customers with managed ad campaigns."),
       service("branding-creative-design", "Branding & Creative Design", "Look consistent and recognisable everywhere people find you."),
       service("video-content", "Video & Content", "Video and content made for your brand and the channels you use."),
+    ],
+  },
+  {
+    id: "build",
+    title: "Build",
+    description: "Websites and online stores that help businesses establish their digital presence and sell through their own platform.",
+    summary: "Web Design & Development, Ecommerce",
+    items: [
+      service("web-design-development", "Web Design & Development", "A website that explains what you do and makes it easy to get in touch."),
+      service("ecommerce-solutions", "Ecommerce Solutions", "An online store that is simple to shop and simple to manage."),
     ],
   },
 ];

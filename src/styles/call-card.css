@@ -1,0 +1,16 @@
+/* Homepage free call card: one solid panel, stacked on phones, two columns from 64rem. */
+.call-card { display: grid; gap: 1.5rem; padding: clamp(1.75rem, 5vw, 4rem); border-radius: 28px; color: #fff; background: linear-gradient(160deg, #2450e6, #14288c); }
+.call-lead { margin-top: 1.1rem; max-width: 34rem; font-size: 1.08rem; line-height: 1.6; color: #dbe4ff; }
+.call-points { display: grid; gap: .8rem; }
+.call-points li { display: flex; gap: .75rem; line-height: 1.5; }
+.call-points b { font-weight: 600; }
+.call-tick { flex: none; margin-top: .15rem; color: #ffb547; }
+.call-next { margin-top: 1.5rem; color: #dbe4ff; }
+.call-btn { margin-top: .75rem; background: #fff; color: #1b3cc4; }
+.call-btn:hover { background: #e8eeff; }
+.call-card a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.call-mail { margin-top: .9rem; font-size: .95rem; color: #dbe4ff; }
+.call-mail a { display: inline-block; padding-block: .35rem; color: #fff; overflow-wrap: anywhere; }
+.call-mail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 64rem) { .call-card { grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: center; } }
+@media (max-width: 24rem) { .call-btn { width: 100%; padding-inline: 1rem; } }

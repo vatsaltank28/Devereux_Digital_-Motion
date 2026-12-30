@@ -9,6 +9,7 @@ const CLIENTS: { name: string; src: string; href?: string; hidden?: boolean; dar
   { name: "Caspara", src: "/clients/caspara.png", href: "/work/caspara-product-page-redesign" },
   { name: "ezCater", src: "/clients/ezcater.png", href: "/work/ezcater" },
   { name: "Apparel n Bags", src: "/clients/apparel-n-bags.png", href: "/work/apparelnbags" },
+  { name: "Cavance", src: "/clients/cavance.png", href: "/work/cavance", dark: true },
   { name: "Client S", src: "/clients/client-s.png", hidden: true },
   { name: "Client Ring", src: "/clients/client-ring.png", hidden: true },
   { name: "MS Visuals", src: "/clients/ms-visuals.png", dark: true },

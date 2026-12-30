@@ -52,7 +52,7 @@ export function CaseStudyView({ p, cs, service, prev, next }: { p: PortfolioProj
     <article className="cs">
       <header className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+2.5rem)]">
         <div className="wrap-wide">
-          <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Work", href: "/work" }, { name: p.title }]} />
+          <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Case Studies", href: "/work" }, { name: p.title }]} />
           <div className="mt-5 grid gap-6 lg:mt-7 lg:grid-cols-12 lg:items-end lg:gap-10">
             <div className="lg:col-span-7">
               <span className="cs-badge">{cs.badge}</span>

@@ -122,9 +122,10 @@ const topics: Topic[] = [
       links: [
         { label: "Home", href: "/" },
         { label: "Services", href: "/services" },
-        { label: "Work", href: "/work" },
+        { label: "Case Studies", href: "/work" },
         { label: "Resources", href: "/resources" },
-        { label: "About Us", href: "/about" },
+        { label: "Pricing", href: "/pricing" },
+        { label: "Meet the Team", href: "/team" },
         { label: "AI Agents & Business Automation", href: "/services/ai-business-solutions" },
         { label: "FAQs", href: "/faq" },
         { label: "Careers & Partners", href: "/careers" },
@@ -150,7 +151,7 @@ const topics: Topic[] = [
     id: "work",
     terms: ["work", "portfolio", "projects", "case study", "case studies", "examples", "previous work", "past work", "see your work", "samples", "clients", "view your work"],
     answer: {
-      text: ["With pleasure. Our work page shows client projects and case studies, and you can filter them by category."],
+      text: ["With pleasure. Our case studies page shows client projects and case studies, and you can filter them by category."],
       links: [
         link.work,
         { label: "Websites", href: "/work?category=web" },
@@ -173,7 +174,7 @@ const topics: Topic[] = [
   {
     id: "about",
     terms: ["about us", "about you", "about devereux", "about company", "about page", "founder", "ceo", "owner", "team", "company", "agency", "who is behind"],
-    answer: { text: ["Devereux Digitals is a digital solutions agency for businesses, brands, creators and digital platforms. Our About page introduces the founder and the standards we work to."], links: [{ label: "About us", href: "/about" }, link.work] },
+    answer: { text: ["Devereux Digitals is a digital solutions agency for businesses, brands, creators and digital platforms. Our team page introduces the founder and the standards we work to."], links: [{ label: "Meet the team", href: "/team" }, link.work] },
   },
   {
     id: "careers",

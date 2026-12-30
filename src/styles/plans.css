@@ -1,0 +1,38 @@
+/* Package cards (.pc-): pricing page and the pricing section on every service page. */
+.pc-grid { display: grid; gap: 1.1rem; }
+@media (min-width: 40rem) { .pc-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pc-grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 75rem) { .pc-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pc-card { position: relative; display: flex; flex-direction: column; padding: clamp(1.4rem, 2vw, 1.75rem); border: 1px solid var(--color-border-strong); border-radius: var(--radius-card); background: var(--color-surface); }
+.pc-card.is-top { border-color: var(--color-accent-bright); background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)); }
+.pc-tag { position: absolute; top: -.8rem; left: 1.4rem; padding: .3rem .75rem; border-radius: 99px; background: var(--color-accent); color: #fff; font-size: .76rem; font-weight: 600; line-height: 1.2; }
+.pc-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
+.pc-pre { margin-top: .4rem; font-size: .9rem; color: var(--color-text-muted); }
+.pc-amount { margin-top: .5rem; font-family: var(--font-display); font-size: 2.6rem; font-weight: 600; line-height: 1; letter-spacing: -.035em; }
+.pc-amount small { margin-left: .2rem; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--color-text-muted); }
+.pc-body { flex: 1; margin: 1.25rem 0 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--color-border); font-size: .96rem; line-height: 1.5; }
+.pc-body ul { display: grid; gap: .65rem; }
+.pc-body li { display: flex; gap: .6rem; }
+.pc-text { color: var(--color-text-muted); }
+.pc-text + ul { margin-top: 1rem; }
+.pc-custom { display: grid; gap: 1.5rem; margin-top: 1.1rem; padding: clamp(1.4rem, 2.5vw, 2rem); border: 1px solid var(--color-border-strong); border-radius: var(--radius-card); background: var(--color-surface); }
+@media (min-width: 60rem) { .pc-custom { grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start; } }
+
+/* Pricing page: service tabs. One scrolling row on phones, wrapped from tablet up. */
+.pc-tabs { display: flex; gap: .5rem; margin-inline: calc(var(--gutter) * -1); padding: .25rem var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.pc-tabs::-webkit-scrollbar { display: none; }
+.pc-tab { flex: none; min-height: 2.9rem; padding: 0 1.15rem; border: 1px solid var(--color-border-strong); border-radius: 99px; font-size: .95rem; font-weight: 600; white-space: nowrap; color: var(--color-text-muted); cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; }
+.pc-tab:hover { color: var(--color-text); border-color: var(--color-text-muted); }
+.pc-tab[aria-selected="true"] { color: #fff; border-color: var(--color-accent); background: var(--color-accent); }
+.pc-tab:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 2px; }
+@media (min-width: 48rem) { .pc-tabs { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; } }
+.pc-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; margin: 1.5rem 0 1.75rem; }
+.pc-intro p { max-width: 44rem; color: var(--color-text-muted); }
+.pc-stats { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; }
+.pc-stats > div { display: flex; flex-direction: column-reverse; }
+.pc-stats dd { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); font-weight: 600; line-height: 1.1; letter-spacing: -.03em; color: var(--color-accent-bright); }
+.pc-stats dt { font-size: .95rem; color: var(--color-text-muted); }
+.pc-notes { display: grid; gap: 1.1rem; margin-top: 2.5rem; }
+.pc-notes dt { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.pc-notes dd { margin-top: .35rem; line-height: 1.55; color: var(--color-text-muted); }
+@media (min-width: 60rem) { .pc-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }

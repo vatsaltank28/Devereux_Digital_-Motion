@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({ title: `${group.title}: ${group.summary}`, description: group.description, path: groupHref(group.id) });
 }
 
-/** One page per homepage group (Automate, Build, Grow), listing the services inside it. */
+/** One page per homepage group (Automate, Grow, Build), listing the services inside it. */
 export default async function GroupPage({ params }: { params: Promise<Params> }) {
   const group = getGroup((await params).group);
   if (!group) notFound();

@@ -19,13 +19,14 @@ export function HomeHero() {
           <h1 id="hero-title" className="font-display text-[clamp(2rem,1.3rem+2.3vw,3.35rem)] font-semibold leading-[1.06] tracking-[-0.04em]">
             We build the digital experiences, technology and growth systems behind <span className="home-accent-text">ambitious brands.</span>
           </h1>
-          <p className="t-lead mt-6 max-w-[35rem]">
+          <p className="hero-lead mt-6 max-w-[35rem]">
             We help businesses, brands, creators and startups build, launch and scale through design, development, marketing and intelligent automation.
           </p>
-          <p className="mt-4 text-[0.95rem] font-medium text-muted">Serving businesses and brands globally</p>
+          <p className="mt-4 text-[0.95rem] font-semibold">Serving businesses and brands globally</p>
           <div className="mt-8">
             <BookCallLink cta className="max-sm:w-full" location="hero">{ctaLabels.call}</BookCallLink>
-            <RatingLine className="mt-3 max-sm:w-full max-sm:justify-center" />
+            <p className="mt-4 text-muted max-sm:text-center">Next step: pick a time for your free call.</p>
+            <RatingLine className="max-sm:w-full max-sm:justify-center" />
             <div className="mt-3 flex flex-wrap gap-x-7 gap-y-1 max-sm:justify-center">
               <Link href="/contact" className="link-arrow inline-flex min-h-11 items-center">Start a Project <ArrowRight /></Link>
               <Link href="/work" className="link-arrow inline-flex min-h-11 items-center">Explore Our Work <ArrowRight /></Link>

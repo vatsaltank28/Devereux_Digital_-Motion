@@ -98,6 +98,58 @@ export const caseStudies: Record<string, CaseStudy> = {
     video: media("reloop", "Walkthrough of the Reloop website"),
   },
 
+  // Copy and figures read from the live site on 30 Dec 2026.
+  cavance: {
+    badge: "Website",
+    tags: ["React", "Vite", "Cloudflare"],
+    liveUrl: "https://cavance.online/",
+    domain: "cavance.online",
+    facts: [
+      { label: "Service", value: "Website design & development" },
+      { label: "Industry", value: "AI software" },
+      { label: "Platform", value: "React + Vite" },
+      { label: "Product", value: "Web tools & desktop apps" },
+    ],
+    client:
+      "Cavance is an all in one AI workspace. One account covers chat, image, video and voice models, a web app builder, AI agents, and four native desktop apps for slides, spreadsheets, documents and design.",
+    challenges: [
+      "Explain a product with eight web tools and four desktop apps without overwhelming a first time visitor.",
+      "Show why one plan can replace several separate AI subscriptions.",
+      "Make credits, plans and billing easy to understand before sign up.",
+      "Keep a long, visual page clear and readable on phones.",
+    ],
+    edge: {
+      title: "Every AI tool on one page",
+      body: "The homepage leads with a single idea, every AI under one roof, then shows each tool as a visual tile: images and video, model comparison, agents, sites and slide decks, desktop apps, and voice. Visitors can see what the workspace does before they read about plans.",
+      image: 2,
+    },
+    delivered: [
+      "Homepage built around one clear message and a sign up action",
+      "Visual tile overview of the full product range",
+      "Interactive AI agents section with a playable product tour",
+      "Subscription comparison showing what one plan replaces",
+      "Desktop app, model, pricing and download pages",
+      "Responsive layouts for mobile",
+    ],
+    stack: ["react", "vite", "cloudflare"],
+    resultTitle: "What changed for Cavance.",
+    results: [
+      "A wide product range explained in one scroll",
+      "Plans, credits and billing rules set out in plain language",
+      "Clear routes to every tool, app and plan from the menu",
+      "A sign up action visible from the first screen",
+    ],
+    stats: [
+      { value: "100+", label: "AI models in one account" },
+      { value: "8", label: "web tools" },
+      { value: "4", label: "native desktop apps" },
+    ],
+    statsSource: "Figures as published on cavance.online",
+    shots: shots(["Cavance hero: Every AI, under one roof", "One account, every AI tool", "AI agents with their own computer", "Four desktop apps on the same login"]),
+    mobileShot: { file: "mobile.jpg", alt: "Cavance on a phone", ...M },
+    video: media("cavance", "Walkthrough of the Cavance website"),
+  },
+
   apparelnbags: {
     badge: "Ecommerce",
     tags: ["Next.js", "ASP.NET", "Cloudflare"],

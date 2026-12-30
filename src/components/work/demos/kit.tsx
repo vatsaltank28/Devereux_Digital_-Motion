@@ -44,7 +44,7 @@ export function useLater() {
 
 interface FrameProps extends DemoProps {
   title: string;
-  brand: "nexora" | "aurelle" | "vortex" | "stratford" | "ads";
+  brand: "nexora" | "aurelle" | "vortex" | "stratford";
   steps: string[];
   journey: ReturnType<typeof useJourney>;
   /** Address or app name above the screen. */

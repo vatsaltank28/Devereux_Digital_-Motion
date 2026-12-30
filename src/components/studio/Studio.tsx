@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ComponentType, type FormEvent } from 
 import { businesses } from "@/data/studio/businesses";
 import { businessOf, chosenChannels, emptyProfile, firstGap, problems, steps, type Profile, type StepId } from "@/data/studio/strategy";
 import { BookCallLink } from "@/components/ui/BookCallLink";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { Button } from "@/components/ui/Button";
 import { ctaLabels } from "@/lib/site";
 import { track } from "@/lib/analytics";
@@ -56,7 +57,8 @@ function Intro({ s }: { s: StudioState }) {
               <Button arrow onClick={start}>{resumed ? "Continue My Marketing Experience" : "Build My Marketing Experience"}</Button>
               <a href="#how-it-works" className="btn btn-secondary">Explore How It Works</a>
             </div>
-            <p className="stu-note mt-5">A simulation for learning. No ads are bought, and your answers stay in this browser tab.</p>
+            <DemoNote className="mt-6" />
+            <p className="stu-note mt-4">No ads are bought, and your answers stay in this browser tab.</p>
           </div>
           <div className="stu-show">
             <div className="stu-show-tabs" role="group" aria-label="Preview a business">

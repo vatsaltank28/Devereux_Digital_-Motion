@@ -279,28 +279,16 @@ async function keyboardAds() {
   const p = await open("/services/paid-advertising");
   const bad = new Set(); const to = (m, n) => tabTo(p, m, bad, n); const k = (x) => p.keyboard.press(x);
   try {
-    await p.locator("#demo .md-step").first().focus();
-    await to(/^\|\|TikTok/); await k("Space");
-    await to(/Create the ad/); await k("Enter"); await p.waitForTimeout(200);
-    await to(/Cold Brew, Delivered/); await k("Enter"); await to(/Pour clip/); await k("Space");
-    await to(/Enter the auction/); await k("Enter"); await p.waitForTimeout(200);
-    await to(/Run the auction/); await k("Enter"); await p.waitForTimeout(3600);
-    ok("focus stays in the demo while the auction runs", (await focusOn(p)) !== "BODY", await focusOn(p));
-    await to(/Run it for a week/, 12).catch(async () => { await tabTo(p, /Run it for a week/, bad, 12, "Shift+Tab"); });
-    await k("Enter"); await p.waitForTimeout(200);
-    await to(/Start the week/); await k("Enter"); await p.waitForTimeout(500);
-    ok("focus stays in the demo when the week starts", (await focusOn(p)) !== "BODY", await focusOn(p));
-    await p.waitForTimeout(6000);
-    ok("focus stays in the demo when the week ends", (await focusOn(p)) !== "BODY", await focusOn(p));
-    await to(/Compare the ads/, 12).catch(async () => { await tabTo(p, /Compare the ads/, bad, 12, "Shift+Tab"); });
-    await k("Enter"); await p.waitForTimeout(200);
-    await to(/Pause/); await k("Tab"); await k("Enter"); await p.waitForTimeout(150);
-    ok("focus stays after pausing an ad", (await focusOn(p)) !== "BODY", await focusOn(p));
-    await to(/small steps/); await k("Enter"); await p.waitForTimeout(150);
-    ok("demo finished without a mouse", await p.getByText("Budget moves to what works").isVisible());
-    ok("focus stays at the end", (await focusOn(p)) !== "BODY", await focusOn(p));
-    await p.locator("#demo .md-restart").focus(); await k("Enter"); await p.waitForTimeout(150);
-    ok("focus stays after Restart", (await focusOn(p)) !== "BODY", await focusOn(p));
+    const stays = async (n) => ok(`focus stays in the demo ${n}`, (await focusOn(p)) !== "BODY", await focusOn(p));
+    await p.locator("#demo .ax-steps button").first().focus();
+    await to(/TikTok/); await k("Space"); await to(/See the two ads/); await k("Enter"); await p.waitForTimeout(200); await stays("on the next step");
+    await to(/The jacket/); await k("Space"); await to(/Launch both ads/); await k("Enter"); await p.waitForTimeout(200);
+    await to(/Focus the audience/); await k("Space"); await p.getByRole("button", { name: "See which ad won" }).waitFor({ timeout: 15000 }); await stays("when the week ends");
+    await to(/Run it again/); await k("Enter"); await p.waitForTimeout(200); await stays("when a new week starts");
+    await p.getByRole("button", { name: "See which ad won" }).waitFor({ timeout: 15000 }); await to(/See which ad won/); await k("Enter"); await p.waitForTimeout(200);
+    await to(/Move the budget/); await k("Enter"); await p.waitForTimeout(200); await stays("at the end");
+    ok("demo finished without a mouse", await p.getByText("Now the budget works harder").isVisible());
+    await p.locator("#demo .ax-restart").focus(); await k("Enter"); await p.waitForTimeout(200); await stays("after Restart");
   } catch (e) { ok("keyboard journey", false, e.message.slice(0, 200)); }
   ok("every stop shows a focus indicator", bad.size === 0, [...bad].join("; "));
   await p.context().close();
@@ -434,114 +422,61 @@ async function contact() {
 }
 
 /* ── Paid advertising demo ── */
-const demoOf = (p) => { const d = p.locator("#demo"); return { d, b: (n, exact = false) => d.getByRole("button", { name: n, exact }), stat: async (n) => (await d.locator(".pa-stats > div", { has: p.locator("dt", { hasText: n }) }).locator("dd").textContent()).trim() }; };
+const demoOf = (p) => { const d = p.locator("#demo"); return { d, b: (n, exact = false) => d.getByRole("button", { name: n, exact }), sw: (n) => d.getByRole("switch", { name: n }), stat: async (n) => Number((await d.locator(".ax-stats > div", { has: p.locator("dt", { hasText: n }) }).locator("dd").textContent()).replace(/[$,]/g, "")) }; };
+const nextAd = (b) => b("See the two ads").click();
 async function ads(platform, kind, opts) {
   const ok = check(`Ads demo: ${platform} (${kind})`);
-  const rec = platform === "Meta" && kind === "desktop";
-  const p = await open("/services/paid-advertising#demo", opts, rec ? { recordVideo: { dir: OUT, size: { width: 1280, height: 800 } } } : {});
-  const { d, b, stat } = demoOf(p);
-  const slug = platform.split(" ")[0].toLowerCase();
-  const shot = async (n) => { await d.locator(".md").scrollIntoViewIfNeeded(); await d.locator(".md").screenshot({ path: `${OUT}/ads-${slug}-${kind}-${n}.png`, style: "header, .skip-link, a[href='#main'], a[href='#main-content'] { visibility: hidden !important }" }); };
+  const p = await open("/services/paid-advertising#demo", opts); const { d, b, sw, stat } = demoOf(p);
+  const shot = async (n) => { await d.locator(".ax").screenshot({ path: `${OUT}/ads-${platform.toLowerCase()}-${kind}-${n}.png`, style: "header, .skip-link { visibility: hidden !important }" }); };
   await d.scrollIntoViewIfNeeded();
-  ok("sample data notice is shown", await d.getByText("Interactive demo with sample data").isVisible() && await d.getByText(/sample numbers/).isVisible());
-  ok("starts as a draft with nothing spent", (await stat("Status")) === "Draft" && (await stat("Spend")) === "$0" && await d.locator(".md-step:disabled").count() === 4);
-  await b(platform, true).click(); await b("$120", true).click(); await b("Create the ad").click();
-  ok("preview matches the platform", await d.locator(`.pa-ad.pa-${slug}`).count() === 1 && await d.locator(".pa-ad").count() === 1);
-  ok("ad is marked Sponsored", await d.locator(".pa-ad").getByText("Sponsored").isVisible());
-  if (slug === "google") ok("character count matches Google's limit of 30", await d.getByText(/of 30 characters/).isVisible());
-
-  // A weak ad loses, even with a high bid
-  await b("You Won’t Believe This Coffee").click();
-  ok("preview follows the headline", (await d.locator(".pa-ad").textContent()).includes("You Won’t Believe This Coffee"));
-  await b(slug === "google" ? "Home page" : "Product photo", true).click(); await b("Enter the auction").click();
-  await b("High", true).click(); await b("Run the auction").evaluate((e) => { e.click(); e.click(); e.click(); }); await p.waitForTimeout(3700);
-  ok("weak ad with a high bid loses", await d.getByText(/Local Roasters has the highest total value/).isVisible());
-  await shot("lost");
-  ok("the campaign cannot run after a loss", await b("Run it for a week").count() === 0);
-  await b("Improve the ad").click();
-
-  // A clear ad wins with a lower bid
-  await b("Cold Brew, Delivered Weekly").click(); await b(slug === "google" ? "Cold brew page" : "Pour clip", true).click();
-  await shot("ad");
-  await b("Enter the auction").click(); await b("Low", true).click();
-  ok("changing the ad clears the old auction", await b("Run the auction").isVisible());
-  await b("Run the auction").click(); await p.waitForTimeout(3700);
-  const order = await d.locator(".pa-auction li").evaluateAll((l) => l.map((e) => ({ n: e.querySelector("b").textContent, y: e.getBoundingClientRect().top, s: Number(e.querySelector("strong").textContent) })).sort((a, z) => a.y - z.y));
-  ok("clear ad with a low bid wins", await d.getByText(/Tidewell has the highest total value/).isVisible());
-  ok("rows are reordered by score", order.every((r, i) => !i || order[i - 1].s >= r.s) && order[0].n.startsWith("Tidewell"), order.map((r) => `${r.n} ${r.s}`).join(" > "));
-  await shot("won");
-  await b("Run it for a week").click(); await b("Start the week").click();
-  ok("status is Learning during the week", (await stat("Status")) === "Learning");
-  const costs = []; for (let i = 0; i < 7; i++) { await p.waitForTimeout(800); costs.push(await d.locator(".pa-chart circle").count()); }
-  await p.waitForTimeout(700);
-  ok("chart grows day by day to 7 points", new Set(costs).size >= 5 && await d.locator(".pa-chart circle").count() === 7, costs.join(","));
-  const label = await d.locator(".pa-chart svg").getAttribute("aria-label");
-  const nums = [...label.matchAll(/\$([\d.]+)/g)].map((m) => Number(m[1]));
-  ok("cost per result falls over the week", nums[0] > nums[1], label);
-  const spend = await stat("Spend"), res = Number(await stat("Sales")), cpr = await stat("Cost per result");
-  ok("spend, results and cost agree", spend === "$840" && cpr === `$${(840 / res).toFixed(2)}`, `${spend}, ${res}, ${cpr}`);
-  ok("week ends as Active", (await stat("Status")) === "Active");
-  await shot("week");
-  await b("Compare the ads").click();
-  const pause = b("Pause", true); ok("two ads to compare", await pause.count() === 2);
-  await pause.first().click(); ok("pausing the better ad is questioned", await d.getByText(/That one is cheaper per result/).isVisible() && await pause.count() === 2);
-  await pause.last().click(); ok("weaker ad is paused", await d.locator(".pa-ab .is-paused").count() === 1 && await d.getByText("Paused", { exact: true }).isVisible());
-  await b("Double it today").click(); ok("doubling warns about learning", await d.getByText(/back into learning/).isVisible());
-  await b("Raise it in small steps").click(); const end = await d.locator(".md-done").textContent();
-  const [, better, was] = end.match(/about (\d+) results instead of (\d+)/) ?? [];
-  ok("moving the budget improves results, marked as sample", Number(better) > Number(was) && Number(was) === res && /sample figure, not a promise/.test(end), `${was} → ${better}`);
-  await shot("done");
-  const log = await d.locator(".md-events li").allTextContents(); ok("event list has no repeats", new Set(log).size === log.length && log.length >= 8, log.length);
+  ok("demo and sample notices are shown", await d.getByText("This is a demo, so you can feel how marketing works.").isVisible() && await d.getByText(/Sample brands and numbers/).isVisible());
+  ok("later steps are locked at the start", await d.locator(".ax-steps button:disabled").count() === 3);
+  ok("the team's work is listed", await d.locator(".ax-side li").count() === 8 && await d.locator(".ax-side .is-now").count() === 2);
+  await b("Local gym").click(); await b(platform).click(); await shot("plan"); await nextAd(b);
+  ok("two ads for the chosen business, marked Sponsored", await d.locator(".ax-ad").count() === 2 && await d.getByText("Ironwell").count() === 2 && await d.getByText("Sponsored").count() === 2);
+  ok("an ad must be picked first", await b("Pick an ad to continue").isDisabled());
+  await b(/Your first session is on us/).click(); await shot("create"); await b("Launch both ads").click();
+  await p.waitForTimeout(3600); await shot("live"); const early = await stat("People reached");
+  ok("results grow while the week runs", early > 0 && await b("Collecting results").isDisabled(), early);
+  await b("See which ad won").waitFor({ timeout: 15000 });
+  const plain = await stat("Bookings"), spend = await stat("Spent");
+  ok("a week costs seven days of budget", spend === 420, spend);
+  await b("Run it again with both on").click(); ok("a new week starts at zero", await stat("Spent") < 420 && await sw("Focus the audience").getAttribute("aria-checked") === "true");
+  await b("See which ad won").waitFor({ timeout: 15000 });
+  const better = await stat("Bookings"); ok("better targeting and reminders bring more results for the same money", better > plain && await stat("Spent") === 420, `${plain} → ${better}`);
+  await b("See which ad won").click(); ok("a right guess is recognised", await d.getByText("You called it. Ad B won.").isVisible()); await shot("winner");
+  await b("Move the budget to Ad B").click(); const end = await d.locator(".ax-stage").textContent(); const [, from, to] = end.match(/goes from (\d+) to about (\d+)/) ?? [];
+  ok("moving the budget improves results, marked as a sample", Number(from) === better && Number(to) > better && /sample campaign/.test(end), `${from} → ${to}`);
+  ok("all eight services are done and the next step is offered", await d.locator(".ax-side .is-past").count() === 8 && (await d.getByRole("link", { name: "Launch My Campaign" }).getAttribute("href")) === "/contact?service=paid-advertising");
+  await p.waitForTimeout(1300); await shot("done");
   const o = await overflow(p); ok("no sideways scrolling", o <= 0, o);
-  // Going back and changing something must not leave old results
-  await d.locator(".md-step", { hasText: "Set up" }).click(); await b("$30", true).click();
-  ok("changing the budget clears results", (await stat("Spend")) === "$0" && (await stat("Status")) === "Draft");
-  await d.locator(".md-step", { hasText: "Improve" }).click();
-  ok("Improve explains that new data is needed", await d.getByText("No results to compare yet").isVisible());
-  await b("Restart").click();
-  ok("Restart returns to the start", await d.getByText("Tidewell sells cold brew in cans").isVisible() && await d.locator(".md-step:disabled").count() === 4 && await d.getByText("Events appear here").isVisible());
-  await b("Create the ad").click(); await p.reload(); await p.waitForTimeout(500);
-  ok("reload starts the demo again", await d.getByText("Tidewell sells cold brew in cans").isVisible());
-  ok("no console errors", p.errs.length === 0, p.errs.join(" | "));
-  const v = p.video(); await p.context().close(); if (v) await v.saveAs(`${OUT}/ads-meta.webm`).then(() => v.delete());
+  await b("Restart").click(); ok("Restart returns to the start", await d.getByText("What are we advertising?").isVisible() && await d.locator(".ax-steps button:disabled").count() === 3);
+  ok("no console errors", p.errs.length === 0, p.errs.join(" | ")); await p.context().close();
 }
 async function adsEdges() {
   const ok = check("Ads demo: awkward paths");
-  const p = await open("/services/paid-advertising#demo"); const { d, b, stat } = demoOf(p);
-  await b("$30", true).click(); await b("Create the ad").click(); await b("Cold Brew, Delivered Weekly").click(); await b("Pour clip", true).click(); await b("Enter the auction").click();
-  await b("Run the auction").click(); await p.waitForTimeout(900); await b("Low", true).click(); await p.waitForTimeout(1200);
-  ok("changing the bid mid auction stops the old one", await b("Run the auction").isVisible() && await d.getByText(/highest total value/).count() === 0);
-  await b("Run the auction").click(); await p.waitForTimeout(3700); await b("Run it for a week").click(); await b("Start the week").click(); await p.waitForTimeout(2600);
-  await b("Change the ad now").click(); await p.waitForTimeout(300);
-  ok("a mid week edit restarts learning", await d.locator(".pa-edit, .md-events li", { hasText: "learning started again" }).count() === 1 && await b("Learning again").isDisabled());
-  await p.waitForTimeout(7500);
-  ok("small budget ends as Learning limited", (await stat("Status")) === "Learning limited", await stat("Status"));
-  await d.locator(".md").screenshot({ path: `${OUT}/ads-limited.png` });
-  await b("Compare the ads").click(); await b("Pause", true).last().click(); await b("Raise it in small steps").click();
-  await d.locator(".md-step", { hasText: "First week" }).click(); await b(/Try \$60 a day/).click(); await p.waitForTimeout(6400); await b("Compare the ads").click();
-  ok("a new week starts with nothing paused", await b("Pause", true).count() === 2, (await d.locator(".md-in").textContent()).slice(0, 80));
-  await d.locator(".md-step", { hasText: "Set up" }).click(); await b("Office enquiries").click();
-  await d.locator(".md-step", { hasText: /^Ad$/ }).click();
-  ok("goal changes the button on the ad", (await d.locator(".pa-ad").textContent()).includes("Get quote"));
-  ok("no console errors", p.errs.length === 0, p.errs.join(" | "));
-  await p.context().close();
+  const p = await open("/services/paid-advertising#demo"); const { d, b, sw, stat } = demoOf(p);
+  await nextAd(b); await b(/Quality clothing for everyone/).click(); await b("Launch both ads").click(); await p.waitForTimeout(3300);
+  await d.locator(".ax-steps button", { hasText: "Create" }).click(); await b(/The jacket/).click();
+  ok("a new pick clears the old results", await d.locator(".ax-steps button:disabled").count() === 2);
+  await b(/Quality clothing for everyone/).click(); await b("Launch both ads").click(); ok("the week starts from zero", await stat("Spent") === 0);
+  await b("See which ad won").waitFor({ timeout: 15000 }); await sw("Bring visitors back").click(); ok("changing a setting after the week starts a new one", await stat("Spent") < 420);
+  await b("See which ad won").waitFor({ timeout: 15000 }); await b("See which ad won").click();
+  ok("a wrong guess is explained", await d.getByText("Ad A won this one.").isVisible() && await d.getByText(/It shows the jacket being worn/).isVisible());
+  await d.locator(".ax-steps button", { hasText: "Plan" }).click(); await b("Café").click(); ok("a new business locks the later steps", await d.locator(".ax-steps button:disabled").count() === 3);
+  ok("no console errors", p.errs.length === 0, p.errs.join(" | ")); await p.context().close();
 }
 
 /* ── Reduced motion (browser setting emulated) ── */
 async function reduced() {
   const ok = check("Reduced motion (emulated)");
   const p = await open("/services/paid-advertising#demo", DESK, { reducedMotion: "reduce" }); const { d, b } = demoOf(p);
-  const moving = () => p.evaluate((s) => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.target?.closest?.(s) && (a.effect.getComputedTiming().duration > 50)).length, ".md, .stu, .stu-hero");
-  await b("Create the ad").click(); await b("Pour clip", true).click(); await p.waitForTimeout(800);
-  const n = await moving(); ok("the pour clip does not move", n === 0, n);
-  ok("the ad stays readable", await d.locator(".pa-scene").isVisible());
-  await d.locator(".md").screenshot({ path: `${OUT}/ads-reduced-motion.png` });
-  await b("Cold Brew, Delivered Weekly").click(); await b("Enter the auction").click(); await b("Run the auction").click(); await p.waitForTimeout(150);
-  ok("auction result shows at once", await d.getByText(/Tidewell has the highest total value/).isVisible());
-  await b("Run it for a week").click(); await b("Start the week").click(); await p.waitForTimeout(150);
-  ok("the week finishes at once", await d.locator(".pa-chart circle").count() === 7);
-  await b("Compare the ads").click(); await b("Pause", true).last().click(); await b("Raise it in small steps").click();
-  ok("demo can be finished", await d.getByText("Budget moves to what works").isVisible()); await p.context().close();
+  const moving = () => p.evaluate((s) => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.target?.closest?.(s) && (a.effect.getComputedTiming().duration > 50)).length, ".ax, .stu, .stu-hero");
+  await nextAd(b); await b(/The jacket/).click(); await b("Launch both ads").click(); await p.waitForTimeout(600);
+  const n = await moving(); ok("nothing in the ads demo moves", n === 0, n);
+  const pic = () => p.evaluate(() => document.querySelector(".ax-canvas").toDataURL()); const one = await pic(); await p.waitForTimeout(400); ok("the live map is a still picture", one === await pic() && one.length > 5000);
+  await b("See which ad won").click(); await b("Move the budget to Ad A").click();
+  ok("demo can be finished", await d.getByText("Now the budget works harder").isVisible()); await p.context().close();
   const s = await open("/marketing-studio", PHONE, { reducedMotion: "reduce" });
   await toPlan(s); ok("Studio can be finished", (await title(s)) === TITLES.Preview);
   await btn(s, "See how we would do it").click(); await s.waitForTimeout(500);
@@ -567,8 +502,8 @@ async function axe(k, o) {
     for (const i of [1, 2, 3]) { await p.locator(".stx-walk button").nth(i).click(); await run(p, `Example screen ${i + 1}, ${k}`, "main"); }
     await p.context().close();
     const a = await open("/services/paid-advertising#demo", o); const { b } = demoOf(a);
-    for (const pl of ["Google Search", "Meta", "TikTok"]) { await b(pl, true).click(); await b("Create the ad").click(); await b("Cold Brew, Delivered Weekly").click(); await run(a, `${pl} ad, ${k}`, "#demo"); await a.locator("#demo .md-step", { hasText: "Set up" }).click(); }
-    await b("Create the ad").click(); await b("Enter the auction").click(); await b("Run the auction").click(); await a.waitForTimeout(3600); await run(a, `Auction, ${k}`, "#demo");
+    for (const pl of ["Google", "TikTok", "Meta"]) { await b(pl).click(); await run(a, `Plan, ${pl}, ${k}`, "#demo"); await nextAd(b); await b(/The jacket/).click(); await run(a, `${pl} ads, ${k}`, "#demo"); if (pl !== "Meta") await a.locator("#demo .ax-steps button", { hasText: "Plan" }).click(); }
+    await b("Launch both ads").click(); await run(a, `Live campaign, ${k}`, "#demo"); await b("See which ad won").waitFor({ timeout: 15000 }); await b("See which ad won").click(); await run(a, `Winner, ${k}`, "#demo"); await b("Move the budget to Ad A").click(); await run(a, `Finished, ${k}`, "#demo");
     await a.context().close();
   }
 }
@@ -629,7 +564,7 @@ const groups = {
   types: [...[0, 6, 12, 18, 24, 30].map((i) => () => types(i, i + 6))],
   studio: [advice, persistence, contact],
   keyboard: [keyboardStudio, keyboardAds, overlays],
-  ads: ["Google Search", "Meta", "TikTok"].flatMap((x) => [() => ads(x, "desktop", DESK), () => ads(x, "phone", PHONE)]).concat(adsEdges),
+  ads: ["Google", "Meta", "TikTok", "Snapchat"].flatMap((x) => [() => ads(x, "desktop", DESK), () => ads(x, "phone", PHONE)]).concat(adsEdges),
   motion: [reduced],
   axe: [["dark desktop", DESK], ["light phone", PHONE]].map((x) => () => axe(...x)),
   demos: ["nexora", "aurelle", "vortex-hub", "stratford"].map((x) => () => older(x)),

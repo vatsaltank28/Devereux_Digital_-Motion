@@ -182,8 +182,8 @@ export function DesktopNav({ data }: { data: DesktopNavData }) {
         </Dropdown>
 
         {[
-          { label: "Work", href: "/work" },
-          { label: "About Us", href: "/about" },
+          { label: "Case Studies", href: "/work" },
+          { label: "Pricing", href: "/pricing" },
           { label: "Meet the Team", href: "/team" },
         ].map((l) => (
           <li key={l.href}>

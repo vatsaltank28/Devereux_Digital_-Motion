@@ -9,6 +9,7 @@ import { ServiceHero } from "./ServiceHero";
 import { IncludedList } from "./IncludedList";
 import { WorkGallery } from "./WorkGallery";
 import { ReviewWall } from "./ReviewWall";
+import { DemoNote } from "@/components/ui/DemoNote";
 import { ProcessSteps } from "./ProcessSteps";
 import { WhatToExpect } from "./WhatToExpect";
 import { ServiceExtras } from "./ServiceExtras";
@@ -71,29 +72,33 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         workHref={hasLiveWork ? "#case-studies" : "#work"}
         from={price?.starting}
       />
+      {/* Client request: the marketing experience comes before everything else on these two pages. */}
+      {(service.slug === "paid-advertising" || service.slug === "digital-marketing") && (
+        <section aria-labelledby="studio-band-title" className="pb-10 md:pb-16">
+          <div className="wrap-wide">
+            <div className="studio-band">
+              <div>
+                <h2 id="studio-band-title" className="t-h2">What would this look like for your business?</h2>
+                <p className="t-body mt-3">Answer four quick questions in the Marketing Studio and see where we would start, with a sample campaign for your kind of business.</p>
+              </div>
+              <LinkButton href="/marketing-studio" arrow location={`studio-band:${service.slug}`} className="max-sm:w-full">Build My Marketing Experience</LinkButton>
+              <DemoNote />
+            </div>
+          </div>
+        </section>
+      )}
       <SectionNav items={sections} />
       <ServiceCaseStudies slug={service.slug} serviceTitle={service.shortTitle} spotlight={hasLiveWork ? work[0] : undefined} />
       {service.slug === "paid-advertising" && (
         <section id="demo" aria-labelledby="ads-demo-title" className="section-tight scroll-mt-[var(--header-h)] border-t border-line">
           <div className="wrap-wide">
-            <h2 id="ads-demo-title" className="t-h2 max-w-[18ch]">Run a week of ads yourself.</h2>
-            <p className="t-body mb-8 mt-4 max-w-[62ch]">Pick a platform, write the ad, win the auction and decide where the budget goes next. It follows the way Google, Meta and TikTok ads work today, with sample numbers.</p>
+            <h2 id="ads-demo-title" className="t-h2 max-w-[18ch]">See what your ad budget can do.</h2>
+            <p className="t-body mb-8 mt-4 max-w-[62ch]">Choose a business, pick the better ad and watch the campaign run. You’ll also see the work our team does at each stage.</p>
             <PaidAdsDemo />
           </div>
         </section>
       )}
       <IncludedList items={included[service.slug] ?? []} />
-      {(service.slug === "paid-advertising" || service.slug === "digital-marketing") && (
-        <section aria-labelledby="studio-band-title" className="section-tight border-t border-line">
-          <div className="wrap-wide grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
-            <div>
-              <h2 id="studio-band-title" className="t-h3">What would this look like for your business?</h2>
-              <p className="t-body mt-3">Answer four quick questions in the Marketing Studio and see where we would start, with a sample campaign for your kind of business.</p>
-            </div>
-            <LinkButton href="/marketing-studio" arrow location={`studio-band:${service.slug}`} className="max-sm:w-full">Build My Marketing Experience</LinkButton>
-          </div>
-        </section>
-      )}
       {service.slug === "paid-advertising" && price && (
         <section id="budget" aria-labelledby="budget-title" className="section-tight border-t border-line">
           <div className="wrap-wide">

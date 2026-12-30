@@ -5,8 +5,6 @@ import { solutionLinks } from "./aiSolutions";
 export const navDesc: Record<string, string> = {
 };
 
-const AI_SLUG = "ai-business-solutions";
-
 /** Service groups in the Services menus and footer. AI Agents & Business Automation has its own menu, so it is not repeated here. */
 export const serviceGroups: { title: string; slugs: string[] }[] = [
   { title: "Win customers online", slugs: ["web-design-development", "ecommerce-solutions"] },
@@ -26,6 +24,3 @@ export const aiMenuGroups = aiPillars.map((g) => ({
   title: g.title,
   items: g.solutions.flatMap((slug) => solutionLinks.filter((s) => s.slug === slug)),
 }));
-
-/** All seven services, for pages that present the complete offering. */
-export const allServiceGroups = serviceGroups.map((g, i) => (i === 0 ? { ...g, slugs: [AI_SLUG, ...g.slugs] } : g));

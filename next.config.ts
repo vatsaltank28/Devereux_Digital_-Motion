@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/technology", destination: "/services/ai-business-solutions", permanent: true },
       { source: "/business-solutions", destination: "/services/ai-business-solutions", permanent: true },
+      { source: "/about", destination: "/team", permanent: true },
       { source: "/partners", destination: "/careers", permanent: true },
     ];
   },

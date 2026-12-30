@@ -47,7 +47,7 @@ const groups = {
   },
   async demos() {
     const p = await open("/work"); const l = p.locator(".di-row"); check("work: five demos listed", (await l.count()) === 5); const hrefs = await l.evaluateAll((a) => a.map((x) => x.getAttribute("href"))); await p.locator(".di").scrollIntoViewIfNeeded(); await p.locator(".di").screenshot({ path: `${OUT}/demos.png` }); const v = await axe(p, "section[aria-labelledby=demos-title]"); check("work: demo list axe", !v.length, v[0]); await done(p, "work");
-    await Promise.all(hrefs.map(async (h) => { const q = await open("/work"); await q.locator(`.di-row[href="${h}"]`).click(); await q.waitForURL("**" + h); await q.waitForTimeout(1500); const y = await q.locator("#demo").evaluate((e) => e.getBoundingClientRect().top); check(`${h}: opens at the demo`, y > -20 && y < 260 && (await q.locator(".md-window").count()) === 1, `${Math.round(y)}px`); await done(q, h); }));
+    await Promise.all(hrefs.map(async (h) => { const q = await open("/work"); await q.locator(`.di-row[href="${h}"]`).click(); await q.waitForURL("**" + h); await q.waitForTimeout(1500); const y = await q.locator("#demo").evaluate((e) => e.getBoundingClientRect().top); check(`${h}: opens at the demo`, y > -20 && y < 260 && (await q.locator(".md-window, .ax-stage").count()) === 1, `${Math.round(y)}px`); await done(q, h); }));
     const e = await open("/services/ecommerce-solutions"); await e.getByRole("link", { name: "Try the shopping demo" }).click(); await e.waitForURL("**/work/aurelle#demo"); check("ecommerce: link opens the shopping demo", true); await done(e, "ecommerce");
   },
   async events() {
