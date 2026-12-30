@@ -76,3 +76,8 @@ export function AlertIcon({ size = 18, ...props }: IconProps) {
     </svg>
   );
 }
+
+/** Filled five point star. */
+export function StarIcon({ size = 20, className }: { size?: number; className?: string }) {
+  return <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" className={className}><path d="M12 1.8l3.15 6.4 7.05 1.02-5.1 4.97 1.2 7.02L12 17.9l-6.3 3.31 1.2-7.02-5.1-4.97 7.05-1.02z" /></svg>;
+}

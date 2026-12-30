@@ -1,0 +1,15 @@
+/* Public review cards (components/ui/ReviewCard.tsx): compact, whole card opens the original */
+.rc-list { display: grid; gap: .9rem; margin-top: 1.75rem; } .rc-list > li { display: flex; min-width: 0; }
+@media (min-width: 44rem) { .rc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2.25rem; } }
+@media (min-width: 68rem) { .rc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rc, .rc-more { position: relative; display: flex; flex-direction: column; width: 100%; padding: 1.15rem 1.2rem; border: 1px solid var(--color-border-strong); border-radius: 1rem; background: var(--color-surface); color: var(--color-text); transition: border-color .2s; }
+.rc:hover, .rc-more:hover { border-color: var(--color-accent-bright); }
+.rc-stars { display: flex; align-items: center; gap: .22rem; height: 1.25rem; font-size: .85rem; font-weight: 600; line-height: 1.25rem; } .rc-stars svg { flex: none; color: #f5a623; } .rc-stars svg:only-of-type { margin-right: .15rem; }
+.rc blockquote { flex: 1; margin-top: .75rem; font-size: .96rem; line-height: 1.5; text-wrap: pretty; }
+.rc figcaption { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; }
+.rc-photo { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; overflow: hidden; border: 2px solid color-mix(in srgb, var(--color-accent-bright) 45%, transparent); border-radius: 99px; background: var(--color-accent-deep); color: var(--color-accent-bright); font-size: .9rem; font-weight: 700; } .rc-photo img { width: 100%; height: 100%; object-fit: cover; }
+.rc-who { min-width: 0; font-size: .84rem; line-height: 1.4; color: var(--color-text-muted); } .rc-who > * { display: block; } .rc-who b { font-size: .95rem; color: var(--color-text); }
+.rc-who a { line-height: 1.5rem; color: var(--color-accent-bright); } .rc-who a::after { content: ""; position: absolute; inset: 0; border-radius: 1rem; } .rc:hover .rc-who a { text-decoration: underline; text-underline-offset: 3px; }
+.rc-who a:focus-visible { outline: none; } .rc-who a:focus-visible::after, .rc-more:focus-visible { outline: 2px solid var(--color-accent-bright); outline-offset: 3px; }
+.rc-more { justify-content: space-between; gap: 1.25rem; background: linear-gradient(140deg, color-mix(in srgb, var(--color-accent) 24%, var(--color-surface)), var(--color-surface)); }
+.rc-more b { max-width: 16rem; font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -.015em; } .rc-more svg { width: 1.5rem; height: 1.5rem; color: var(--color-accent-bright); }

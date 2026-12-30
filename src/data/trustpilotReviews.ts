@@ -15,6 +15,7 @@ export interface TrustpilotReview {
   service: string;
   /** Link to the review itself, where known. */
   url?: string;
+  photo?: string;
 
 }
 
@@ -23,6 +24,7 @@ export const trustpilotReviews: TrustpilotReview[] = [
     title: "Highly Recommended",
     text: "Really good experience with them, absolutely loved the communication with the founder and the website with the ai automations was mind blowing totally worth it to start your business and take it to heights",
     name: "Cavance",
+    photo: "/reviews/people/cavance.png",
     country: "IN",
     date: "2026-12-26",
     stars: 5,

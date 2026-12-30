@@ -164,7 +164,7 @@ const topics: Topic[] = [
   {
     id: "reviews",
     terms: ["reviews", "review", "testimonials", "feedback from clients", "trust", "rating", "legit", "client reviews"],
-    answer: { text: ["Thank you for asking. Our reviews are public on Trustpilot and Facebook. You can also see our work in the case studies."], links: [link.work] },
+    answer: { text: ["Thank you for asking. You can read client reviews on our reviews page. Each one links to the original on Facebook or Trustpilot."], links: [{ label: "Read client reviews", href: "/reviews" }, link.work] },
   },
   {
     id: "insights",
