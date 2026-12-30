@@ -32,7 +32,6 @@ const explore = [
   { label: "Marketing Studio", href: "/marketing-studio" },
   { label: "Pricing", href: "/pricing" },
   { label: "Meet the Team", href: "/team" },
-  { label: "Client Reviews", href: "/reviews" },
   { label: "Careers & Partners", href: "/careers" },
 ];
 

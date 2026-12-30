@@ -164,7 +164,7 @@ const topics: Topic[] = [
   {
     id: "reviews",
     terms: ["reviews", "review", "testimonials", "feedback from clients", "trust", "rating", "legit", "client reviews"],
-    answer: { text: ["Thank you for asking. You can read client reviews on our reviews page, including screenshots of the original messages."], links: [{ label: "Read client reviews", href: "/reviews" }, link.work] },
+    answer: { text: ["Thank you for asking. Our reviews are public on Trustpilot and Facebook. You can also see our work in the case studies."], links: [link.work] },
   },
   {
     id: "insights",
@@ -444,6 +444,6 @@ export function startersFor(path: string): string[] {
   const slug = serviceFromPath(path);
   if (slug) return services.find((s) => s.slug === slug)!.answer.suggestions ?? [];
   if (path === "/contact") return ["What information do I need to provide?", "When will I hear back?", "The form is not working"];
-  if (path.startsWith("/work")) return ["How do I start a project?", "How much does it cost?", "Can I read client reviews?"];
+  if (path.startsWith("/work")) return ["How do I start a project?", "How much does it cost?", "Where can I find your reviews?"];
   return ["What services do you offer?", "How much does it cost?", "Book a free call", "Help me find a page"];
 }

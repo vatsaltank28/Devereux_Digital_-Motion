@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { AI_HUB, aiSolutions, ctaExplores, solutionEnquiry as contact, solutionHref, type AiSolution } from "@/data/aiSolutions";
-import { getReviews } from "@/data/reviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { AI_NAV_LABEL, ctaLabels } from "@/lib/site";
 import { cn } from "@/lib/cn";
@@ -11,7 +10,6 @@ import { BookCallLink } from "@/components/ui/BookCallLink";
 import { ArrowRight, CheckIcon } from "@/components/ui/Icons";
 import { SplitHeading } from "@/components/motion/SplitHeading";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
-import { ReviewWall } from "@/components/services/ReviewWall";
 import { AiGlyph } from "@/components/services/ai/AiGlyph";
 import { SolutionDemo } from "./SolutionDemo";
 import { SolutionCalculator } from "./SolutionCalculator";
@@ -202,7 +200,6 @@ export function SolutionPage({ solution: s }: { solution: AiSolution }) {
         </div>
       </section>
 
-      <ReviewWall reviews={getReviews("ai-business-solutions")} serviceTitle="AI Agents & Business Automation" />
 
       <section id="faqs" aria-labelledby="faq-title" className="ai-section border-t border-line">
         <div className="wrap-wide grid gap-8 lg:grid-cols-12 lg:gap-16">

@@ -6,7 +6,6 @@ import { getPricing } from "@/data/pricing";
 import {
   aiHero, aiCapabilities, aiProcess, aiIndustries, aiWhy, aiSafeguards, aiFaqs,
 } from "@/data/aiAutomation";
-import { trustpilotReviews } from "@/data/trustpilotReviews";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -15,15 +14,12 @@ import { BookCallLink } from "@/components/ui/BookCallLink";
 import { ctaLabels } from "@/lib/site";
 import { ArrowRight } from "@/components/ui/Icons";
 import { SplitHeading } from "@/components/motion/SplitHeading";
-import { Stars, ReviewWall } from "@/components/services/ReviewWall";
-import { getReviews } from "@/data/reviews";
 import { ToolMark } from "@/components/services/ToolLogos";
 import { toolsForService } from "@/data/tools";
 import { AiPricingGuide } from "./AiPricingGuide";
 import { ServicePricing } from "@/components/services/ServicePricing";
 import { RelatedServices } from "../RelatedServices";
 import { FAQAccordion } from "@/components/services/FAQAccordion";
-import { TrustpilotLink, TrustpilotStar } from "@/components/trustpilot/TrustpilotLink";
 import { UseCaseInfographics } from "@/components/solutions/UseCaseInfographics";
 import { AiGlyph } from "./AiGlyph";
 import { AiServiceGroups } from "./AiServiceGroups";
@@ -58,7 +54,6 @@ function SectionHead({ id, label, title, text, center }: { id: string; label: st
 export function AiAutomationPage({ service }: { service: Service }) {
   const price = getPricing(SLUG);
   const crm = serviceWork[SLUG]?.find((m) => m.src.endsWith("04.jpg"));
-  const aiReview = trustpilotReviews.find((r) => /automat/i.test(r.title));
 
   return (
     <div className="ai-page">
@@ -217,7 +212,7 @@ export function AiAutomationPage({ service }: { service: Service }) {
       {/* 8. Proof */}
       <section id="ai-proof" aria-labelledby="ai-proof-title" className="ai-section border-t border-line">
         <div className="wrap-wide">
-          <SectionHead id="ai-proof-title" label="Proof" title="See what intelligent systems can do" text="Real work and real feedback first. Anything shown as a demonstration is labelled as one." />
+          <SectionHead id="ai-proof-title" label="Proof" title="See what intelligent systems can do" text="Real work first. Anything shown as a demonstration is labelled as one." />
           <div className="ai-proof mt-10">
             {crm && (
               <Link href="/work/custom-crm-dashboard" className="ai-proof-card ai-proof-work group">
@@ -233,20 +228,6 @@ export function AiAutomationPage({ service }: { service: Service }) {
               </Link>
             )}
             <div className="grid gap-4">
-              {aiReview && (
-                <figure className="ai-proof-card p-5 md:p-6">
-                  <div className="flex items-center justify-between gap-3">
-                    <Stars size={18} />
-                    <span className="ai-tag ai-tag-real">Client review</span>
-                  </div>
-                  <h3 className="mt-4 font-display text-lg font-semibold leading-snug">{aiReview.title}</h3>
-                  <blockquote className="mt-2 text-[0.98rem] leading-relaxed">“{aiReview.text}”</blockquote>
-                  <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm">
-                    <span className="font-semibold">{aiReview.name}, {aiReview.country}</span>
-                    <TrustpilotLink href={aiReview.url} className="tp-source"><TrustpilotStar size={14} />Review on Trustpilot</TrustpilotLink>
-                  </figcaption>
-                </figure>
-              )}
               <figure className="ai-proof-card p-5 md:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="font-display text-lg font-semibold">Lead capture workflow</h3>
@@ -267,7 +248,6 @@ export function AiAutomationPage({ service }: { service: Service }) {
       </section>
 
       {/* Existing service testimonials (kept from the previous page) */}
-      <ReviewWall reviews={getReviews(SLUG)} serviceTitle={service.shortTitle} />
 
       {/* Pricing (kept from the previous page) */}
       <AiPricingGuide />

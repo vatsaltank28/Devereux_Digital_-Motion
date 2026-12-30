@@ -98,7 +98,7 @@
 
 /* Proof */
 .ai-page .ai-proof { display: grid; gap: 1rem; }
-@media (min-width: 64rem) { .ai-page .ai-proof { grid-template-columns: 1.15fr 1fr; } }
+@media (min-width: 64rem) { .ai-page .ai-proof { grid-template-columns: 1.15fr 1fr; align-items: center; } }
 .ai-page .ai-proof-card { display: block; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
 .ai-page .ai-proof-work { transition: border-color .25s; }
 .ai-page .ai-proof-work:hover { border-color: var(--color-border-strong); }

@@ -1,8 +1,7 @@
 /**
  * Client approved Trustpilot reviews, quoted verbatim from the public profile (checked Dec 2026).
- * Each links to its own review on Trustpilot. Only add reviews that are about working with us and
- * are publicly visible on the profile; never edit the wording. The official TrustBox widgets,
- * once configured (src/lib/trustpilot.ts), replace these cards.
+ * Only add reviews that are about working with us and
+ * are publicly visible on the profile; never edit the wording.
  */
 export interface TrustpilotReview {
   title: string;
@@ -14,10 +13,21 @@ export interface TrustpilotReview {
   stars: 5;
   /** The service the review itself talks about. */
   service: string;
-  url: string;
+  /** Link to the review itself, where known. */
+  url?: string;
+
 }
 
 export const trustpilotReviews: TrustpilotReview[] = [
+  {
+    title: "Highly Recommended",
+    text: "Really good experience with them, absolutely loved the communication with the founder and the website with the ai automations was mind blowing totally worth it to start your business and take it to heights",
+    name: "Cavance",
+    country: "IN",
+    date: "2026-12-26",
+    stars: 5,
+    service: "Web Design & Development",
+  },
   {
     title: "Smarter Business Operations with automated systems by Devereux Team",
     text: "We were looking for ways to simplify our operations, and Devereux Digitals helped us explore practical AI automation solutions. Their understanding of technology and business processes was impressive.",

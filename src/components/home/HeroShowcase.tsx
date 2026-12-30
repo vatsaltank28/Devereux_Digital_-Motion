@@ -6,7 +6,7 @@ const crm = serviceWork["ai-business-solutions"]!.find((m) => m.src.endsWith("04
 
 /**
  * Hero visual: a client website, a client dashboard and a sample AI workflow in browser frames. Each opens the
- * related page, and each result chip opens the client message it comes from. Server rendered; motion is CSS only and off for reduced motion.
+ * related page. The result chips are plain text. Server rendered; motion is CSS only and off for reduced motion.
  */
 const CARDS = [
   { href: "/work/apparelnbags", src: "/work/case-studies/apparelnbags/still-1.jpg", alt: "ApparelnBags case study", label: "Ecommerce", cls: "hs-card--a", w: 1920, h: 1200, priority: true },
@@ -27,9 +27,9 @@ const ICONS = {
 } as const;
 
 const CHIPS = [
-  { text: "“Orders doubled this month”", sub: "Marketing client’s message", tone: "pink", icon: "trend", cls: "hs-chip--1", href: "/reviews#review-digital-marketing" },
-  { text: "5 star reviews", sub: "Public on Trustpilot", tone: "white", icon: "star", cls: "hs-chip--2", href: "/reviews" },
-  { text: "$20K client deal from ads", sub: "Advertising client’s message", tone: "cobalt", icon: "deal", cls: "hs-chip--3", href: "/reviews#review-paid-advertising" },
+  { text: "“Orders doubled this month”", sub: "Marketing client’s message", tone: "pink", icon: "trend", cls: "hs-chip--1" },
+  { text: "5 star reviews", sub: "Public on Trustpilot", tone: "white", icon: "star", cls: "hs-chip--2" },
+  { text: "$20K client deal from ads", sub: "Advertising client’s message", tone: "cobalt", icon: "deal", cls: "hs-chip--3" },
 ] as const;
 
 export function HeroShowcase() {
@@ -59,12 +59,12 @@ export function HeroShowcase() {
           </Link>
         </figure>
         {CHIPS.map((c) => (
-          <Link key={c.text} href={c.href} className={`hs-chip hs-chip-link hs-chip--${c.tone} ${c.cls}`}>
+          <p key={c.text} className={`hs-chip hs-chip--${c.tone} ${c.cls}`}>
             <span aria-hidden="true" className="hs-chip-ico">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{ICONS[c.icon]}</svg>
             </span>
             <span><span className="block">{c.text}</span><span className="hs-chip-sub">{c.sub}</span></span>
-          </Link>
+          </p>
         ))}
       </div>
     </div>

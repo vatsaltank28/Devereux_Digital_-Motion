@@ -33,7 +33,7 @@ export function BookCall() {
             </ul>
             <p className="call-next">Next step: pick a time that suits you.</p>
             <BookCallLink className="btn call-btn" location="home-call">{ctaLabels.call} <ArrowRight /></BookCallLink>
-            <RatingLine className="mt-1" />
+            <RatingLine className="mt-4" />
             <p className="call-mail">Or email <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
           </div>
         </div>

@@ -29,7 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/guides", 0.8),
     ...articles.map((a) => entry(`/insights/${a.slug}`, 0.6)),
     entry("/pricing", 0.9),
-    entry("/reviews", 0.6),
     entry("/faq", 0.6),
     entry("/contact", 0.9),
     entry("/privacy", 0.3),

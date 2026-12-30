@@ -26,7 +26,7 @@ export function HomeHero() {
           <div className="mt-8">
             <BookCallLink cta className="max-sm:w-full" location="hero">{ctaLabels.call}</BookCallLink>
             <p className="mt-4 text-muted max-sm:text-center">Next step: pick a time for your free call.</p>
-            <RatingLine className="max-sm:w-full max-sm:justify-center" />
+            <RatingLine className="mt-2 max-sm:text-center" />
             <div className="mt-3 flex flex-wrap gap-x-7 gap-y-1 max-sm:justify-center">
               <Link href="/contact" className="link-arrow inline-flex min-h-11 items-center">Start a Project <ArrowRight /></Link>
               <Link href="/work" className="link-arrow inline-flex min-h-11 items-center">Explore Our Work <ArrowRight /></Link>

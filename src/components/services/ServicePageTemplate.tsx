@@ -1,6 +1,5 @@
 import type { Service } from "@/data/types";
 import { getFaqs } from "@/data/faqs";
-import { getReviews } from "@/data/reviews";
 import { included } from "@/data/included";
 import { serviceWork } from "@/data/media";
 import { breadcrumbJsonLd, serviceJsonLd } from "@/lib/seo";
@@ -8,7 +7,6 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { ServiceHero } from "./ServiceHero";
 import { IncludedList } from "./IncludedList";
 import { WorkGallery } from "./WorkGallery";
-import { ReviewWall } from "./ReviewWall";
 import { DemoNote } from "@/components/ui/DemoNote";
 import { ProcessSteps } from "./ProcessSteps";
 import { WhatToExpect } from "./WhatToExpect";
@@ -32,11 +30,10 @@ import { PaidAdsDemo } from "@/components/work/demos/PaidAdsDemo";
  * sequence follows DESIGN.md §5.2. Sections without content (e.g. testimonials) are omitted, never faked.
  */
 export function ServicePageTemplate({ service }: { service: Service }) {
-  const reviews = getReviews(service.slug);
   const work = serviceWork[service.slug] ?? [];
   // Services with live case studies lead with them; their feature image moves underneath.
   const hasLiveWork = service.slug === "digital-marketing" || projectsForService(service.slug).some((p) => p.caseStudy);
-  // Editing is delivered by Devereux Edits: per the client, show only what's included, reviews and the link.
+  // Editing is delivered by Devereux Edits: per the client, show only what's included and the link.
   const isEditing = service.slug === "video-content";
   const faqs = getFaqs(service.slug);
   const price = getPricing(service.slug);
@@ -49,7 +46,6 @@ export function ServicePageTemplate({ service }: { service: Service }) {
     gallery.length > 0 && { id: "work", label: "Work" },
     price && { id: "pricing", label: "Pricing" },
     service.processSteps.length > 0 && { id: "process", label: "Process" },
-    reviews.length > 0 && { id: "reviews", label: "Reviews" },
     faqs.length > 0 && { id: "faqs", label: "FAQs" },
   ].filter((x): x is SectionLink => Boolean(x));
 
@@ -125,7 +121,6 @@ export function ServicePageTemplate({ service }: { service: Service }) {
       {price && <ServicePricing pricing={price} slug={service.slug} serviceTitle={service.shortTitle} />}
       {service.processSteps.length > 0 && <ProcessSteps steps={service.processSteps} />}
       <WhatToExpect />
-      <ReviewWall reviews={reviews} serviceTitle={service.shortTitle} />
       {faqs.length > 0 && (
         <ServiceSection id="faqs" label="FAQs" title="Questions, answered">
           <FAQAccordion faqs={faqs} initialCount={2} />
