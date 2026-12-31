@@ -15,6 +15,8 @@ export const team: TeamMember[] = [
   { name: "Johnrie Ellaga", role: "Web Developer & Software Engineer", location: "Philippines" },
   { name: "Ekram Shemsu", role: "Web Developer", location: "Ethiopia" },
   { name: "Pranjal Sharma", role: "Sales & Digital Marketing Specialist", location: "India", photo: "/team/pranjal-sharma.jpg" },
+  { name: "Jeel Patel", role: "Senior Sales & Marketing Specialist", photo: "/team/jeel-patel.jpg" },
+  { name: "Arthveer Singh Chauhan", role: "Sales & Digital Marketing Specialist", photo: "/team/arthveer-singh-chauhan.jpg" },
 ];
 
 export const homeTeam = team.slice(0, 3);

@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { PublicReview } from "@/data/publicReviews";
 import { StarIcon } from "./Icons";
 
-const fmt = new Intl.DateTimeFormat("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 /**
@@ -20,7 +19,7 @@ export function ReviewCard({ r }: { r: PublicReview }) {
         <span className="rc-who">
           <b>{r.name}</b>
           <a href={r.url} target="_blank" rel="noopener noreferrer">{r.exact ? `See the review on ${r.source}` : `See our reviews on ${r.source}`}<span className="sr-only"> from {r.name} (opens in a new tab)</span></a>
-          <span>{[r.location, fmt.format(new Date(r.date))].filter(Boolean).join(", ")}</span>
+          {r.location && <span>{r.location}</span>}
         </span>
       </figcaption>
     </figure>
