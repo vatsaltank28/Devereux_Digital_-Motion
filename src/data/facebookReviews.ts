@@ -1,5 +1,5 @@
 /**
- * Public recommendations from the agency's Facebook page, copied word for word (checked 30 December 2026).
+ * Public recommendations from the agency's Facebook page, copied word for word (all nine, checked 31 December 2026).
  * Never edit the wording. Each links to its own post. Facebook shows no job title or location, so none is given here.
  */
 export interface FacebookReview {
@@ -15,6 +15,7 @@ export interface FacebookReview {
 const post = (story: string, id: string) => `https://www.facebook.com/permalink.php?story_fbid=pfbid${story}&id=${id}`;
 
 export const facebookReviews: FacebookReview[] = [
+  { name: "Sophie Reynolds", photo: "/reviews/people/sophie-reynolds.jpg", url: post("02gwb3gFxW7GhDqqe5GxeMFE7VpuUNPo9abRAm1c8rN2ouLG7eRD3RsPqKsfLvAD6Ml", "61598470282103"), date: "2026-12-31", text: "Absolutely loved how the website turned out! I had a pretty clear idea of what I wanted, and the team managed to bring it together beautifully. Communication was great throughout the project" },
   { name: "Jack Thompson", photo: "/reviews/people/jack-thompson.jpg", url: post("0S9R2CSsSjXRZmbdnZHfWjzkLqYy4zDdqJG6s4ek2QyFxKPkX5yCF9u3gzACQiABkl", "61598104388201"), date: "2026-12-30", text: "Really impressed with the overall service. The website management and automated workflows have made things much easier on my end. Would happily recommend their work." },
   { name: "Cavance AI", photo: "/reviews/people/cavance-ai.jpg", url: post("0V3VMmb3hLDZEnYPyCwvwDmHCa3HnQvLwKdhKmCscMLNohnQWF2QnbM8y7vrZB4XYl", "61597613634672"), date: "2026-12-26", text: "Really good experience with them, absolutely loved the communication with the founder and the website with the ai automations was mind blowing totally worth it to start your business and take it to heights" },
   { name: "Brandon Hayes", photo: "/reviews/people/brandon-hayes.jpg", url: post("02ca7MKPwPgX3sPmLtveUGV1gmjqp7zYRKbzJ6vZjUdHwJmVWqukkwUqGo1UEZhjMHl", "61598199572119"), date: "2026-12-29", text: "Not going to write a whole essay, but these guys delivered. Good website, smooth process and they actually listened to the changes I requested. Solid experience overall" },
