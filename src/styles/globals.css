@@ -1125,6 +1125,12 @@ html.js .stats-grid.is-in .stat-cell dd { opacity: 1; transform: none;
 @media (prefers-reduced-motion: reduce) { .client-row { animation: none; } }
 @media (prefers-reduced-motion: reduce) and (max-width: 767px) { .client-marquee > .client-row { width: 100%; overflow-x: auto; } .client-track + .client-track { display: none; } }
 
+/* Platforms & Technology: the client logo row with a name under each tile. */
+.platform-item { display: grid; flex: 1 0 8.5rem; gap: .6rem; min-width: 0; text-align: center; }
+.platform-item .client-logo { width: 100%; padding: .7rem 1rem; }
+.platform-name { font-size: .93rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) { .platform-item { flex: 1 1 0; } }
+
 /* ---------- Homepage knowledge hub ---------- */
 .hub-card { position: relative; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface-2); transition: border-color .3s; }
 .hub-card:hover { border-color: var(--color-border-strong); }

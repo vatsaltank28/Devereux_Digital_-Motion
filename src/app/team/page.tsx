@@ -28,7 +28,7 @@ const principles = [
   { title: "Progress", body: "Digital experiences should evolve as businesses, technologies and customer expectations change." },
 ];
 
-function Person({ name, role, location, photo }: TeamMember) {
+function Person({ name, role, photo }: TeamMember) {
   return (
     <li>
       <figure>
@@ -37,7 +37,7 @@ function Person({ name, role, location, photo }: TeamMember) {
             ? <Image src={photo} alt="" fill sizes="(max-width: 640px) 45vw, 20rem" className="object-cover" />
             : <span aria-hidden="true">{initials(name)}</span>}
         </div>
-        <figcaption><b>{name}</b>{role && <span>{role}</span>}{location && <small>{location}</small>}</figcaption>
+        <figcaption><b>{name}</b>{role && <span>{role}</span>}</figcaption>
       </figure>
     </li>
   );

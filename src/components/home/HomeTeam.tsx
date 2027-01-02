@@ -17,7 +17,7 @@ export function HomeTeam() {
           {homeTeam.map((p) => (
             <li key={p.name}>
               <span aria-hidden="true" className="ht-photo">{p.photo ? <Image src={p.photo} alt="" width={192} height={192} /> : initials(p.name)}</span>
-              <span className="ht-who"><b>{p.name}</b><span>{p.role}</span>{p.location && <small>{p.location}</small>}</span>
+              <span className="ht-who"><b>{p.name}</b><span>{p.role}</span></span>
             </li>
           ))}
         </ul>
